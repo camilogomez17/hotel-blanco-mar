@@ -1319,3 +1319,7 @@ main .button{font-size:var(--type-md);padding-block:8px;padding-inline:24px}
 .hotel-policy-accordion summary{font-weight:700;line-height:24px;letter-spacing:normal}
 .hotel-policy-accordion-content{line-height:1.5}
 :where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--blue-mid);outline-offset:3px}
+
+/* Full-width white band while retaining the centered overview grid. */
+main.hotel-home > .hotel-overview-split{--page-band:#fff;background-color:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+main.hotel-home > .hotel-overview-split .hotel-overview-info,main.hotel-home > .hotel-overview-split .filmstrip-intro,main.hotel-home > .hotel-overview-split .services-section{background-color:#fff}
