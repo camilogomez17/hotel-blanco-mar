@@ -1202,3 +1202,17 @@ img,video,iframe{max-width:100%}
 .footer-breadcrumbs a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .footer-breadcrumbs a:hover{color:var(--blue-mid)}
 @media(max-width:767px){.site-footer .footer-inner{padding:44px 22px 0}.footer-breadcrumbs-inner{padding:14px 22px}}
+
+/* Footer contact and navigation share one horizontal layout. */
+.footer-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,64px);align-items:start;padding-bottom:40px}
+.footer-split .footer-main{grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:0;gap:24px}
+.footer-split .footer-column:last-child{grid-column:auto}
+.footer-split .services-page-contact{background:transparent;border:0;border-right:1px solid #ffffff45;padding:0 24px 0 0;min-width:0}
+.footer-split .hotel-information-contact{display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:0;margin:0}
+.footer-split .hotel-information-contact-channels,.footer-split .hotel-information-contact-actions{flex-direction:column;align-items:flex-start;gap:16px}
+.footer-split .hotel-information-phone{color:#fff}
+.footer-split .hotel-information-contact-actions .button-dark{background:#fff;color:var(--blue)}
+.footer-split .hotel-information-contact-actions .button-outline{background:transparent;color:#fff;border-color:#fff}
+.footer-split .hotel-information-contact a:focus-visible{outline-color:#fff}
+@media(max-width:900px){.footer-split{grid-template-columns:1fr}.footer-split .services-page-contact{border-right:0;border-bottom:1px solid #ffffff45;padding:0 0 24px}.footer-split .hotel-information-contact{flex-direction:row;flex-wrap:wrap;align-items:center}.footer-split .hotel-information-contact-actions{flex-direction:row}}
+@media(max-width:600px){.footer-split .footer-main{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-split .hotel-information-contact{flex-direction:column;align-items:flex-start}}
