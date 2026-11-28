@@ -1347,3 +1347,6 @@ main.hotel-home .filmstrip-intro p{font-size:16px;line-height:22px}
 .home-policies-section .home-policies-more{margin:0;padding:24px 0;justify-content:center}
 .home-policies-section .home-policies-more .button{display:inline-block;text-align:center;background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:4px;padding:8px 24px;font-size:16px;font-weight:700;line-height:24px;text-decoration:none}
 .home-policies-section .home-policies-more .button:hover{background:var(--blue-dark);border-color:var(--blue-dark);text-decoration:underline}
+
+/* Title Case for page headings, including shared page sections. */
+main h1, main h2 { text-transform: capitalize; }
