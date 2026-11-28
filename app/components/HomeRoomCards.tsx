@@ -17,12 +17,12 @@ export default function HomeRoomCards() {
     <section className="home-room-showcase section-wrap" id="habitaciones" aria-labelledby="home-room-heading">
       <h2 id="home-room-heading">Habitaciones y suites</h2>
       <div className="home-room-cards" aria-label="Habitaciones y suites">
-        {rooms.map((room, index) => (
+        {[...rooms].reverse().map((room, index) => (
           <article className="home-room-card" key={room.src}>
             <div className="home-room-image"><Image width={1200} height={800} src={room.src} alt={room.name} loading="lazy" /></div>
             <div className="home-room-card-body">
               <h3>{room.name}</h3>
-              <button type="button" className="home-room-details" onClick={() => setSelected(index)}>Ver detalles de la habitación</button>
+              <button type="button" className="home-room-details" onClick={() => setSelected(rooms.length - 1 - index)}>Ver detalles de la habitación</button>
               <div className="home-room-highlights">
                 <strong>{room.features.find((feature) => feature.includes("cama")) ?? "Habitación"}</strong>
                 <ul>
