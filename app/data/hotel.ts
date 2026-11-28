@@ -81,6 +81,7 @@ export const rooms = [
     "features": [
       "1 cama de 2½ plazas",
       "1 cama de 1½ plazas",
+      "3 adultos + 2 niños (menores de 18 años)",
       "Jacuzzi",
       "Balcón y vista panorámica",
       "Smart TV 42 pulgadas",
@@ -107,6 +108,7 @@ export const rooms = [
     "features": [
       "1 cama de 2½ plazas",
       "1 cama de 1½ plazas",
+      "3 adultos + 2 niños (menores de 18 años)",
       "Jacuzzi",
       "Balcón y vista panorámica",
       "Smart TV 42 pulgadas",
