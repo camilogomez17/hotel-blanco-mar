@@ -46,7 +46,7 @@ const salesPhotos = [
   { src: "/organized_photos/rooms/JacuzziRoomGardenView.jpeg", alt: "Room with jacuzzi and garden", title: "Garden suite" },
 ];
 
-const roomPhotos = salesPhotos;
+const roomPhotos = [...salesPhotos].reverse();
 const tripAdvisor = "https://www.tripadvisor.com/Hotel_Review-g2336594-d24005682-Reviews-Hotel_BlueThree_Chancay-Chancay_Lima_Region.html"
 
 function BookingLinks({ compact = false }: { compact?: boolean }) {
