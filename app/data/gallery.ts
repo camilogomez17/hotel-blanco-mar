@@ -1,9 +1,10 @@
-export type GalleryCategory = "hotel" | "rooms" | "dining" | "amenities" | "events";
+export type GalleryCategory = "hotel" | "rooms" | "dining" | "amenities" | "events" | "decorated";
 
 export type GalleryPhoto = {
   src: string;
   name: string;
   category: GalleryCategory;
+  decorated?: boolean;
 };
 
 type Locale = "es" | "en";
@@ -91,6 +92,7 @@ export function getGallery(locale: Locale, rooms: { src: string; name: string }[
   const photos = [...hotelPhotos, ...legacyPhotos].map(([file, category, es, en]) => ({
     src: `/organized_photos/${file}`,
     category,
+    decorated: /bed-with-decorative-petal-arrangement|LoveorAnniversaryOrBirthdayDecorationServices/.test(file),
     name: locale === "es" ? es : en,
   }));
   return [...photos, ...rooms.map(({ src, name }): GalleryPhoto => ({ src, name, category: "rooms" }))];
