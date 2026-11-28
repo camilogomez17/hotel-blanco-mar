@@ -1337,3 +1337,6 @@ main.hotel-home .filmstrip-intro p{font-size:16px;line-height:22px}
 /* Keep homepage booking buttons aligned despite different room title and feature lengths. */
 .home-room-cards{align-items:stretch}
 .home-room-card-body > .home-room-book{margin-top:auto;flex-shrink:0;display:flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;line-height:22px;padding:13px 12px}
+
+/* Capitalize every word in room and suite titles across both languages. */
+.room-card h3,.blue-room-body h2,.home-room-card h3,.home-room-modal h3,.blue-rooms-page h3{text-transform:capitalize}
