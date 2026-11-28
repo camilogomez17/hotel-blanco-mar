@@ -13,7 +13,7 @@ const information = {
     { icon: "♢", title: "Pets", rows: [["Pets", "Allowed"]] },
   ],
   es: [
-    { icon: "P", title: "Estacionamiento", rows: [["Estacionamiento propio", "Gratuito"], ["Servicio de valet", "Sí disponible"], ["Carga de vehículos eléctricos", "No disponible"], ["Vigilado", "Disponible"], ["Techado", "Disponible"], ["Entradas y salidas", "Disponibles"]] },
+    { icon: "P", title: "Estacionamiento", rows: [["Estacionamiento propio", "Gratuito"], ["Servicio de valet", "Disponible"], ["Carga de vehículos eléctricos", "No disponible"], ["Vigilado", "Disponible"], ["Techado", "Disponible"], ["Entradas y salidas", "Disponibles"]] },
     { icon: "↗", title: "Traslado al aeropuerto", rows: [["Aeropuerto Internacional Jorge Chávez", "Transporte privado previa solicitud; confirmar precio y disponibilidad"]] },
     { icon: "♧", title: "Servicios para niños", rows: [["Cunas", "Previa solicitud"], ["Cuidado infantil", "No disponible"], ["Menú infantil", "Consultar con cafetería"], ["Habitaciones comunicadas", "Disponibles"]] },
     { icon: "⊘", title: "Espacios libres de humo", rows: [["Habitaciones para fumadores", "No"], ["Política de fumadores", "Puede aplicarse una penalidad por fumar en habitaciones para no fumadores"]] },
