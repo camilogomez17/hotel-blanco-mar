@@ -3,6 +3,7 @@ export const tripAdvisor = "https://www.tripadvisor.com/Hotel_Review-g2336594-d2
 export const rooms = [
   {
     "src": "/organized_photos/rooms/JuniorSuite.jpeg",
+    "quantity": 4,
     "name": "Suite junior",
     "description": "Suite junior para dos personas con escritorio, minibar y Smart TV de 32 pulgadas.",
     "features": [
@@ -26,6 +27,7 @@ export const rooms = [
   },
   {
     "src": "/organized_photos/rooms/DeluxeJuniorSuite.jpeg",
+    "quantity": 4,
     "name": "Deluxe Junior",
     "description": "Deluxe Junior con escritorio, minibar, aire acondicionado y Smart TV de 32 pulgadas.",
     "features": [
@@ -49,6 +51,7 @@ export const rooms = [
   },
   {
     "src": "/organized_photos/rooms/DeluxeSuiteTwoBed.jpeg",
+    "quantity": 1,
     "name": "Suite deluxe",
     "description": "Suite deluxe con cama de 2 plazas, Smart TV de 42 pulgadas, minibar y caja fuerte.",
     "features": [
@@ -72,6 +75,7 @@ export const rooms = [
   },
   {
     "src": "/organized_photos/rooms/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg",
+    "quantity": 3,
     "name": "Jacuzzi con dos camas, balcón y vista panorámica",
     "description": "Habitación con dos camas de distinto tamaño, jacuzzi, balcón y vista panorámica.",
     "features": [
@@ -97,6 +101,7 @@ export const rooms = [
   },
   {
     "src": "/organized_photos/rooms/GardenViewRoomWithJacuzzi.jpeg",
+    "quantity": 1,
     "name": "Jacuzzi tántrica con vista al jardín",
     "description": "Habitación para dos personas con jacuzzi, silla tántrica y vista al jardín.",
     "features": [
@@ -123,6 +128,7 @@ export const rooms = [
   },
   {
     "src": "/organized_photos/rooms/JacuzziBalconyGardenViewSuite.jpeg",
+    "quantity": 1,
     "name": "Jacuzzi y balcón con vista al jardín",
     "description": "Habitación con jacuzzi, balcón con vista al jardín y Smart TV de 42 pulgadas.",
     "features": [
@@ -148,6 +154,7 @@ export const rooms = [
   },
   {
     "src": "/organized_photos/rooms/JacuzziBalconyRoomPanoramicView.jpeg",
+    "quantity": 2,
     "name": "Jacuzzi y balcón con vista panorámica",
     "description": "Habitación para dos personas con jacuzzi, balcón panorámico y Smart TV de 42 pulgadas.",
     "features": [
@@ -173,6 +180,7 @@ export const rooms = [
   },
   {
     "src": "/organized_photos/rooms/JacuzziRoomGardenView.jpeg",
+    "quantity": 1,
     "name": "Jacuzzi tántrica con vista al jardín",
     "description": "Habitación para dos personas con jacuzzi, silla tántrica y vista al jardín.",
     "features": [
