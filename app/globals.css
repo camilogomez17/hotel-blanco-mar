@@ -1190,3 +1190,15 @@ img,video,iframe{max-width:100%}
 .home-faq{padding-block:clamp(32px,5vw,64px)}
 .home-faq h2{margin:0 0 24px;color:var(--blue-dark);font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1.2}
 .home-faq .hotel-policy-accordion-content p{margin:0}
+
+/* Breadcrumb strip above the existing footer columns. */
+.site-footer{padding:0}
+.site-footer .footer-inner{box-sizing:border-box;max-width:calc(var(--shell-max) + 64px);padding:60px 32px 0}
+.footer-breadcrumbs{background:#fff;color:var(--blue);border-top:1px solid var(--line);width:100%}
+.footer-breadcrumbs-inner{max-width:calc(var(--shell-max) + 64px);margin:0 auto;padding:16px 32px;box-sizing:border-box}
+.footer-breadcrumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;list-style:none;margin:0;padding:0;font-size:14px;line-height:1.5}
+.footer-breadcrumbs li{display:flex;align-items:center;gap:8px}
+.footer-breadcrumbs li+li{margin-left:8px}
+.footer-breadcrumbs a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.footer-breadcrumbs a:hover{color:var(--blue-mid)}
+@media(max-width:767px){.site-footer .footer-inner{padding:44px 22px 0}.footer-breadcrumbs-inner{padding:14px 22px}}
