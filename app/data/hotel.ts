@@ -2,28 +2,6 @@ export const whatsapp = "https://wa.me/message/IPFK3E5CKTNGK1";
 export const tripAdvisor = "https://www.tripadvisor.com/Hotel_Review-g2336594-d24005682-Reviews-Hotel_BlueThree_Chancay-Chancay_Lima_Region.html";
 export const rooms = [
   {
-    "src": "/organized_photos/rooms/StandardRoom.jpeg",
-    "name": "Habitación estándar",
-    "description": "Habitación con cama de 2 plazas, Smart TV de 32 pulgadas, minibar y escritorio.",
-    "features": [
-      "1 cama de 2 plazas",
-      "2 personas",
-      "Smart TV 32 pulgadas",
-      "Wi-Fi",
-      "Aire acondicionado",
-      "Calefacción",
-      "Minibar",
-      "Intercomunicador",
-      "Plancha",
-      "Jarra eléctrica",
-      "Secadora de pelo",
-      "Champú y jabón",
-      "Toallas",
-      "No fumar",
-      "Estacionamiento incluido"
-    ]
-  },
-  {
     "src": "/organized_photos/rooms/JuniorSuite.jpeg",
     "name": "Suite junior",
     "description": "Suite junior para dos personas con escritorio, minibar y Smart TV de 32 pulgadas.",
@@ -48,8 +26,8 @@ export const rooms = [
   },
   {
     "src": "/organized_photos/rooms/DeluxeJuniorSuite.jpeg",
-    "name": "Junior suite deluxe",
-    "description": "Suite junior deluxe con escritorio, minibar, aire acondicionado y Smart TV de 32 pulgadas.",
+    "name": "Deluxe Junior",
+    "description": "Deluxe Junior con escritorio, minibar, aire acondicionado y Smart TV de 32 pulgadas.",
     "features": [
       "1 cama de 2 plazas",
       "2 personas",
