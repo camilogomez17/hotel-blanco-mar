@@ -106,6 +106,6 @@ export default function RoomsCatalog({ language = "es" }: { language?: "es" | "e
         </ul>
       </div>
     </section>
-    <footer className="section-wrap blue-rooms-footer"><a href={tripAdvisor} target="_blank" rel="noopener noreferrer">{en ? "View Hotel BlueThree on Tripadvisor ↗" : "Ver Hotel BlueThree en Tripadvisor ↗"}</a></footer>
+    <footer className="section-wrap blue-rooms-footer"><a href={mapsUrl} target="_blank" rel="noopener noreferrer">{en ? "View Hotel BlueThree On Google Maps ↗" : "Ver Hotel BlueThree En Google Maps ↗"}</a></footer>
   </main>;
 }
