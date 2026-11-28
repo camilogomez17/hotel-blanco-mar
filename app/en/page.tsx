@@ -47,6 +47,11 @@ const salesPhotos = [
 ];
 
 const roomPhotos = [...salesPhotos].reverse();
+const balcony = roomPhotos.findIndex(room => room.src.endsWith('/JacuzziBalconyGardenViewSuite.jpeg'));
+const tantric = roomPhotos.findIndex(room => room.src.endsWith('/JacuzziRoomGardenView.jpeg'));
+if (balcony >= 0 && tantric >= 0) {
+  [roomPhotos[balcony], roomPhotos[tantric]] = [roomPhotos[tantric], roomPhotos[balcony]];
+}
 const tripAdvisor = "https://www.tripadvisor.com/Hotel_Review-g2336594-d24005682-Reviews-Hotel_BlueThree_Chancay-Chancay_Lima_Region.html"
 
 function BookingLinks({ compact = false }: { compact?: boolean }) {
