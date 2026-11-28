@@ -1,5 +1,6 @@
 "use client";
 import StayCalendar from "./StayCalendar";
+import HotelInformationContact from "./HotelInformationContact";
 import { useEffect, useState } from "react";
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
@@ -128,16 +129,9 @@ export function SiteFooter() {
           </nav>
         </div>
         <div className="footer-inner">
+          <div className="footer-split">
+          <HotelInformationContact language="es" />
           <div className="footer-main">
-            <div className="footer-about">
-              <Link className="brand footer-brand" href="/" aria-label="Hotel BlueThree, volver al inicio">
-                <Image className="brand-logo" src="/organized_photos/brand/logo2.jpeg" alt="" width={88} height={88} onError={(event) => { event.currentTarget.style.display = "none"; event.currentTarget.nextElementSibling?.classList.remove("brand-fallback-hidden"); }} /><span className="brand-mark brand-fallback-hidden" aria-hidden="true">B<span>3</span></span>
-                
-              </Link>
-              <p>Descubre Chancay. Descansa en BlueThree.</p>
-              <address>{address}</address>
-              <Link className="footer-map-link" href="/ubicacion" target="_blank" rel="noopener noreferrer">Ver ubicación ↗</Link>
-            </div>
             <div className="footer-column">
               <h3>Explora</h3>
               {links.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
@@ -153,6 +147,7 @@ export function SiteFooter() {
               <h3>Síguenos</h3>
               {socials.map(([name, href]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}
             </div>
+          </div>
           </div>
           <div className="footer-bottom">
             <Link href="/">Volver arriba ↑</Link>
