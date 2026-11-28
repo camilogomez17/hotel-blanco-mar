@@ -1263,7 +1263,7 @@ img,video,iframe{max-width:100%}
 .site-footer .footer-help .hotel-information-contact-actions .button{font-size:12px;min-height:32px;padding:7px 12px}
 
 /* Alternating page bands: count major content blocks, not nested cards or controls. */
-main:is(.hotel-home,.template-page,.hotel-location-page,.blue-rooms-page) > :nth-child(odd of section, .hotel-overview-split),
+main:is(.template-page,.hotel-location-page,.blue-rooms-page) > :nth-child(odd of section, .hotel-overview-split),
 main.services-page > .services-page-banner,
 main.services-page .hotel-policies-page > .featured-amenities,
 main.services-page .hotel-policies-page > .for-your-stay,
@@ -1273,7 +1273,7 @@ main.template-page .hotel-policies-page > .featured-amenities{
   box-shadow:0 0 0 100vmax var(--page-band);
   clip-path:inset(0 -100vmax);
 }
-main:is(.hotel-home,.template-page,.hotel-location-page,.blue-rooms-page) > :nth-child(even of section, .hotel-overview-split),
+main:is(.template-page,.hotel-location-page,.blue-rooms-page) > :nth-child(even of section, .hotel-overview-split),
 main.services-page .hotel-policies-page > .hotel-amenities,
 main.services-page > .hotel-information-policies,
 main.template-page .hotel-policies-page > .hotel-amenities,
@@ -1323,3 +1323,13 @@ main .button{font-size:var(--type-md);padding-block:8px;padding-inline:24px}
 /* Full-width white band while retaining the centered overview grid. */
 main.hotel-home > .hotel-overview-split{--page-band:#fff;background-color:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
 main.hotel-home > .hotel-overview-split .hotel-overview-info,main.hotel-home > .hotel-overview-split .filmstrip-intro,main.hotel-home > .hotel-overview-split .services-section{background-color:#fff}
+
+/* Homepage surfaces follow the reference's semantic bands, not child parity. */
+main.hotel-home{background:#fff}
+main.hotel-home > :is(.hotel-overview-split,.intro,.home-policies-section,.home-dining-feature,.home-location,.home-faq){background-color:#fff;box-shadow:none;clip-path:none}
+main.hotel-home > .hotel-overview-split{box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+main.hotel-home > :is(.home-room-showcase,.rooms-section){background-color:#e6e8ed;box-shadow:0 0 0 100vmax #e6e8ed;clip-path:inset(0 -100vmax);padding-block:40px}
+main.hotel-home > :is(.bluethree-benefits,.bluethree-events){background-color:#07385f;color:#fff}
+main.hotel-home :is(.filmstrip-intro,.services-section,.home-room-showcase,.home-policies-section,.home-dining-feature,.home-location,.home-faq,.bluethree-events,.bluethree-benefits) h2{font-size:30px;line-height:1.3;font-weight:700}
+main.hotel-home .filmstrip-intro p{font-size:16px;line-height:22px}
+@media(max-width:767px){main.hotel-home :is(.filmstrip-intro,.services-section,.home-room-showcase,.home-policies-section,.home-dining-feature,.home-location,.home-faq,.bluethree-events,.bluethree-benefits) h2{font-size:24px}main.hotel-home > :is(.home-room-showcase,.rooms-section){padding-block:32px}}
