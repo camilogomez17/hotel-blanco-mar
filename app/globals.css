@@ -13,7 +13,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:110px}
-body{margin:0;background:var(--white);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55}
+body{margin:0;background:var(--white);color:#0a0a0a;font-family:var(--site-font);font-size:16px;font-weight:400;line-height:22px;letter-spacing:normal}
 a{color:inherit;text-decoration:none}
 .topline{height:30px;background:var(--blue-dark);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-size:11px;letter-spacing:.7px;font-weight:600}
 .topline span{color:#8fc5e8}
@@ -37,7 +37,7 @@ a{color:inherit;text-decoration:none}
 .hero-content{position:absolute;left:max(calc((100% - 1120px)/2),8%);top:50%;transform:translateY(-48%);max-width:680px}
 .eyebrow{font-size:12px;letter-spacing:1.3px;font-weight:700;color:var(--blue);margin:0 0 16px;text-transform:uppercase}
 .eyebrow.light{color:#fff}
-.hero h1,.contact-copy h2{font-family:Arial,Helvetica,sans-serif;font-size:clamp(38px,4.5vw,58px);font-weight:700;line-height:1.12;letter-spacing:-1.1px;margin:0}
+.hero h1,.contact-copy h2{font-family:var(--site-font);font-size:clamp(38px,4.5vw,58px);font-weight:700;line-height:1.12;letter-spacing:-1.1px;margin:0}
 .hero h1 em,.intro h2 em,.section-heading h2 em,.stay-card h2 em,.location-copy h2 em,.contact-copy h2 em{font-style:normal;color:#b9e1fa}
 .hero-copy{font-size:17px;line-height:1.65;max-width:470px;color:#fff;margin:22px 0 28px}
 .button{display:inline-flex;align-items:center;gap:22px;padding:13px 19px;font-size:15px;font-weight:700;letter-spacing:0;transition:background .2s,color .2s;border-radius:2px}
@@ -54,7 +54,7 @@ a{color:inherit;text-decoration:none}
 .intro-label{font-size:12px;letter-spacing:1px;font-weight:700;color:var(--blue);display:flex;align-items:center;gap:12px}
 .rule{width:30px;height:2px;background:var(--blue-mid)}
 .intro-copy{display:grid;grid-template-columns:1fr 1fr;gap:8%;margin:28px 0 0}
-.intro h2,.section-heading h2,.stay-card h2,.location-copy h2{font-family:Arial,Helvetica,sans-serif;font-size:clamp(30px,3.3vw,42px);line-height:1.2;font-weight:700;letter-spacing:-.5px;margin:0;color:var(--blue-dark)}
+.intro h2,.section-heading h2,.stay-card h2,.location-copy h2{font-family:var(--site-font);font-size:clamp(30px,3.3vw,42px);line-height:1.2;font-weight:700;letter-spacing:-.5px;margin:0;color:var(--blue-dark)}
 .intro h2 em,.section-heading h2 em,.stay-card h2 em,.location-copy h2 em{color:var(--blue-mid)}
 .intro-copy>div{max-width:500px;padding-top:2px}
 .lead{font-size:20px;line-height:1.45;font-weight:700;margin:0 0 12px;color:var(--ink)}
@@ -138,7 +138,7 @@ a{color:inherit;text-decoration:none}
 .thumbnail{height:82px;padding:0;border:2px solid transparent;background:#eaf0f4;cursor:pointer;overflow:hidden}
 .thumbnail.active{border-color:var(--blue)}
 .thumbnail img{width:100%;height:100%;object-fit:cover}
-.intro h1{font-family:Arial,Helvetica,sans-serif;font-size:clamp(32px,3.3vw,43px);line-height:1.2;font-weight:700;letter-spacing:-.5px;margin:0;color:var(--blue-dark)}
+.intro h1{font-family:var(--site-font);font-size:clamp(32px,3.3vw,43px);line-height:1.2;font-weight:700;letter-spacing:-.5px;margin:0;color:var(--blue-dark)}
 .intro h1 em{font-style:normal;color:var(--blue-mid)}
 .booking-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .booking-links .button{font-size:14px;padding:12px 15px}
@@ -268,7 +268,7 @@ a{color:inherit;text-decoration:none}
 .hotel-search-widget{position:relative;z-index:30;background:#fff;border-bottom:1px solid #e5e5e5;padding:24px 32px 17px}
 .hotel-search-inner{max-width:1280px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:32px}
 .hotel-search-identity{min-width:240px;flex:1 1 310px}
-.hotel-search-identity h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:#003b71;font-size:clamp(23px,2vw,30px);line-height:1.25;margin:0 0 10px}
+.hotel-search-identity h1{font-family:var(--site-font);font-weight:700;color:#003b71;font-size:clamp(23px,2vw,30px);line-height:1.25;margin:0 0 10px}
 .hotel-search-identity a{font-size:13px;color:#003b71;text-decoration:underline;text-underline-offset:3px;line-height:1.5}
 .hotel-search-form{display:flex;align-items:end;justify-content:flex-end;flex-wrap:wrap;gap:10px;flex:2 1 750px}
 .hotel-date-fields,.hotel-search-selects{display:flex;gap:8px}
@@ -297,7 +297,7 @@ a{color:inherit;text-decoration:none}
 .filmstrip-arrow:hover{background:#fff}
 .filmstrip-count{position:absolute;right:14px;bottom:12px;z-index:6;background:#fff;color:#172b40;border:0;border-radius:4px;padding:5px 12px;font-size:13px;cursor:pointer}
 .filmstrip-intro{position:relative;z-index:7;max-width:1120px;margin:-110px auto 0;padding:56px 70px 60px;text-align:center;background:#fff;border-radius:10px;box-shadow:0 12px 35px rgba(0,0,0,.13)}
-.filmstrip-intro h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(30px,4vw,48px);line-height:1.16;color:#202b36;margin:0 0 24px}
+.filmstrip-intro h2{font-family:var(--site-font);font-weight:500;font-size:clamp(30px,4vw,48px);line-height:1.16;color:#202b36;margin:0 0 24px}
 .filmstrip-intro p{font-size:clamp(15px,1.6vw,19px);line-height:1.65;color:#3f4b56;max-width:970px;margin:0 auto}
 .filmstrip-thumbnails{max-width:1120px;margin:25px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .filmstrip-thumb{padding:0;border:3px solid transparent;border-radius:6px;overflow:hidden;aspect-ratio:3/2;background:#e9edf0;cursor:pointer}
@@ -1140,16 +1140,16 @@ img,video,iframe{max-width:100%}
  .hotel-overview-split .hotel-amenity-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
-.hotel-overview-split .filmstrip-intro h2,.hotel-overview-split .services-section h2{font-family:Arial,Helvetica,sans-serif;font-weight:700;color:#003b71;font-size:clamp(24px,2.5vw,32px);line-height:1.2;letter-spacing:normal;margin:0 0 16px}
-.hotel-overview-split .filmstrip-intro p{font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:var(--ink);font-weight:400}
+.hotel-overview-split .filmstrip-intro h2,.hotel-overview-split .services-section h2{font-family:var(--site-font);font-weight:700;color:#003b71;font-size:clamp(24px,2.5vw,32px);line-height:1.2;letter-spacing:normal;margin:0 0 16px}
+.hotel-overview-split .filmstrip-intro p{font-family:var(--site-font);font-size:16px;line-height:22px;color:#0a0a0a;font-weight:400}
  
 
 .featured-amenity-dialog--event{width:min(480px,100%)}.featured-amenity-dialog--event img{display:block;width:100%;height:auto;aspect-ratio:2/3;max-height:none;object-fit:contain;background:#f5f8fa}
 
 /* Hotel information heading consistency and accessibility disclosure */
-.services-page .services-page-banner h1,.hotel-policies-page .hotel-amenities>h2,.hotel-policies-page .hotel-our-policies-heading,.hotel-policies-page .featured-amenities>h2,.hotel-policies-page .amenities-heading{font-family:Arial,Helvetica,sans-serif;font-size:clamp(28px,3.5vw,42px);font-weight:700;line-height:1.2;color:#003b71;text-align:center}
+.services-page .services-page-banner h1,.hotel-policies-page .hotel-amenities>h2,.hotel-policies-page .hotel-our-policies-heading,.hotel-policies-page .featured-amenities>h2,.hotel-policies-page .amenities-heading{font-family:var(--site-font);font-size:clamp(28px,3.5vw,42px);font-weight:700;line-height:1.2;color:#003b71;text-align:center}
 .hotel-accessibility-unavailable{text-align:left;margin:24px 0 0;color:#293e4e}
-.hotel-accessibility-unavailable h3{font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:700;color:#003b71;margin:0 0 16px;line-height:1.3}
+.hotel-accessibility-unavailable h3{font-family:var(--site-font);font-size:20px;font-weight:700;color:#003b71;margin:0 0 16px;line-height:1.3}
 .hotel-accessibility-unavailable ul{list-style:disc;padding-left:24px;margin:0}
 .hotel-accessibility-unavailable li{margin-bottom:10px;font-size:15px;line-height:1.5}
 
@@ -1161,7 +1161,7 @@ img,video,iframe{max-width:100%}
 @media(max-width:600px){.featured-service-gallery .filmstrip-slide{width:86vw}.featured-service-gallery .filmstrip-thumbnails{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .hotel-accessibility-details>button{padding:12px 26px;border:0;border-radius:6px;background:#003b71;color:#fff;font-weight:700;cursor:pointer;white-space:normal;max-width:100%}
-.hotel-accessibility-modal{position:fixed;inset:0;margin:auto;width:min(760px,calc(100% - 32px));height:fit-content;max-width:calc(100% - 32px);max-height:85vh;max-height:85dvh;overflow:hidden;box-sizing:border-box;padding:0;border:0;border-radius:8px;background:#fff;color:#293e4e;text-align:left;font-family:Arial,Helvetica,sans-serif;box-shadow:0 16px 64px #0004}
+.hotel-accessibility-modal{position:fixed;inset:0;margin:auto;width:min(760px,calc(100% - 32px));height:fit-content;max-width:calc(100% - 32px);max-height:85vh;max-height:85dvh;overflow:hidden;box-sizing:border-box;padding:0;border:0;border-radius:8px;background:#fff;color:#293e4e;text-align:left;font-family:var(--site-font);box-shadow:0 16px 64px #0004}
 .hotel-accessibility-modal::backdrop{background:rgba(0,0,0,.65)}
 .hotel-accessibility-modal[open]{display:flex;flex-direction:column}
 .hotel-accessibility-modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:24px 28px;border-bottom:1px solid #dce4eb;flex-shrink:0}
@@ -1177,7 +1177,7 @@ img,video,iframe{max-width:100%}
 @media(max-width:600px){.hotel-accessibility-modal-header{padding:18px 20px;gap:12px}.hotel-accessibility-modal-body{padding:20px}.hotel-accessibility-modal .hotel-accessibility-unavailable li{font-size:15px}}
 
 .hotel-policies-page .for-your-stay-top{display:flex;justify-content:space-between}
-.hotel-policies-page .for-your-stay-top h2{font-family:Arial,Helvetica,sans-serif;font-weight:700;color:#003b71;text-align:left}
+.hotel-policies-page .for-your-stay-top h2{font-family:var(--site-font);font-weight:700;color:#003b71;text-align:left}
 .hotel-policies-page .for-your-stay-contact{margin-bottom:24px}
 .hotel-policies-page .for-your-stay-links{align-items:center;gap:12px 20px;overflow-wrap:anywhere}
 .hotel-policies-page .for-your-stay-top>.button{margin-left:auto;align-self:flex-end}
@@ -1290,3 +1290,7 @@ main.services-page > .hotel-policies-page{
 
 /* Keep hotel policy accordion on a white background. */
 .hotel-policy-note,.hotel-policy-note .hotel-policy-accordion,.hotel-policy-note .hotel-policy-accordion details,.hotel-policy-note .hotel-policy-accordion summary,.hotel-policy-note .hotel-policy-accordion-content{background-color:#fff}
+
+/* Global reference typography; component hierarchy remains intact. */
+:root{--site-font:var(--font-noto-sans,"Noto Sans"),system-ui,-apple-system,BlinkMacSystemFont,Inter,Arial,"Helvetica Neue","Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"}
+button,input,select,textarea{font-family:inherit}
