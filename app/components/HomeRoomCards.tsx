@@ -31,9 +31,9 @@ export default function HomeRoomCards() {
               <h3>{room.name}</h3>
               <button type="button" className="home-room-details" onClick={() => setSelected(rooms.indexOf(room))}>Ver detalles de la habitación</button>
               <div className="home-room-highlights">
-                <strong>{room.features.find((feature) => feature.includes("cama")) ?? "Habitación"}</strong>
+                <strong>{room.features.filter(feature => /cama/i.test(feature)).join(" + ")}</strong>
                 <ul>
-                  {room.features.filter((feature) => feature.includes("personas") || feature.includes("Jacuzzi") || feature.includes("Balcón") || feature.includes("TV")).slice(0, 3).map((feature) => <li key={feature}>{feature}</li>)}
+                  {room.features.filter(feature => /personas|Aire acondicionado|Minibar/.test(feature)).map(feature => <li key={feature}>{feature}</li>)}
                 </ul>
               </div>
               <a className="home-room-book" href={whatsapp} target="_blank" rel="noopener noreferrer">Consultar tarifas</a>
