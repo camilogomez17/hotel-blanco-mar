@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const icons = [
   <><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6"/></>,
-  <><path d="m5 11 2-5h10l2 5M5 11h14a2 2 0 0 1 2 2v5H3v-5a2 2 0 0 1 2-2ZM5 18v2m14-2v2"/><path d="M7 14h2m6 0h2"/></>,
+  <><path d="M3 19V9m18 10v-6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2m0 4h18M7 11V8h4v3"/><path d="M16 7c-4-2.5-1-5 0-3 1-2 4 .5 0 3Z"/></>,
   <><path d="M3 10 12 3l9 7v10H3z"/><path d="M9 20v-7h6v7"/></>,
   <><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></>,
   <><path d="M4 8h16v12H4zM8 8V5h8v3M4 13h16"/><path d="M10 16h4"/></>,
@@ -13,14 +13,14 @@ export default function BlueThreeBenefits({language}:{language:"es"|"en"}) {
   const english=language==="en";
   const items=english?[
     ["Explore our rooms","/en/rooms"],
-    ["Private transport","/en/hotel-information#private-transport"],
+    ["Room decoration","/en/gallery#decorated"],
     ["Discover amenities","/en/hotel-information"],
     ["Explore our location","/en/location"],
     ["Ask about special stays","/en/contact"],
     ["Digital Key","/en/hotel-information#digital-key"]
   ]:[
     ["Explora nuestras habitaciones","/habitaciones"],
-    ["Transporte privado","/informacion-del-hotel#private-transport"],
+    ["Decoración de cuartos","/galeria#decorated"],
     ["Conoce los servicios","/informacion-del-hotel"],
     ["Descubre la ubicación","/ubicacion"],
     ["Consulta estadías especiales","/contacto"],
