@@ -201,9 +201,9 @@ export default function Home() {
       <BlueThreeBenefits language="en" />
 
       <section className="home-policies-section section-wrap" id="politicas">
-        <div className="section-heading"><div><p className="eyebrow">BEFORE YOUR ARRIVAL</p><h2>Information<br/>and <em>policies.</em></h2></div><p>Review fees, family policies, parking, pets, smoking and Wi-Fi before booking.</p></div>
+        <div className="section-heading"><h2>Information and policies.</h2></div>
         <PolicyTabs language="en" />
-        <div className="home-policies-more"><a className="room-explore-button" href="/en/policies">View all policies ↗</a></div>
+        <div className="home-policies-more"><a className="button button-dark" href="/en/policies">View all policies</a></div>
       </section>
 
       <HomeDiningFeature language="en" />
