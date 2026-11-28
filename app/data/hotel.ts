@@ -100,6 +100,32 @@ export const rooms = [
     ]
   },
   {
+    "src": "/organized_photos/rooms/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg",
+    "quantity": 1,
+    "name": "Jacuzzi con dos camas, balcón y vista panorámica (2)",
+    "description": "Habitación con dos camas de distinto tamaño, jacuzzi, balcón y vista panorámica.",
+    "features": [
+      "1 cama de 2½ plazas",
+      "1 cama de 1½ plazas",
+      "Jacuzzi",
+      "Balcón y vista panorámica",
+      "Smart TV 42 pulgadas",
+      "Wi-Fi",
+      "Caja fuerte",
+      "Aire acondicionado",
+      "Calefacción",
+      "Minibar",
+      "Intercomunicador",
+      "Plancha",
+      "Jarra eléctrica",
+      "Secadora de pelo",
+      "Champú y jabón",
+      "Toallas y batas",
+      "No fumar",
+      "Estacionamiento incluido"
+    ]
+  },
+  {
     "src": "/organized_photos/rooms/GardenViewRoomWithJacuzzi.jpeg",
     "quantity": 1,
     "name": "Jacuzzi tántrica con vista al jardín",
