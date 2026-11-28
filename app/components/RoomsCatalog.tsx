@@ -24,7 +24,7 @@ const translations: Record<string, string> = {
 export default function RoomsCatalog({ language = "es" }: { language?: "es" | "en" }) {
   const en = language === "en";
   const [category, setCategory] = useState("all");
-  const tabs = [{id:"all",es:"Todas",en:"All"},{id:"guest",es:"Habitaciones",en:"Guest rooms"},{id:"suites",es:"Suites",en:"Suites"},{id:"double",es:"Dobles",en:"Double rooms"}];
+  const tabs = [{id:"all",es:"Todas",en:"All"},{id:"guest",es:"Habitaciones con jacuzzi",en:"Jacuzzi rooms"},{id:"suites",es:"Suites",en:"Suites"},{id:"double",es:"Dobles con jacuzzi",en:"Double rooms with jacuzzi"}];
   const orderedRooms = [...rooms].reverse();
   const balcony = orderedRooms.findIndex(room => room.src.endsWith('/JacuzziBalconyGardenViewSuite.jpeg'));
   const tantric = orderedRooms.findIndex(room => room.src.endsWith('/JacuzziRoomGardenView.jpeg'));
@@ -90,6 +90,7 @@ export default function RoomsCatalog({ language = "es" }: { language?: "es" | "e
               <Image width={1200} height={800} className="aspect-7/4 w-full object-cover" src={room.src} alt={tr(room.name)} loading={index < 2 ? "eager" : "lazy"} />
               <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
                 <h3 className="text-lg leading-snug font-bold">{tr(room.name)}</h3>
+                <p className="text-sm text-[#52616f]">{room.quantity} {en ? (room.quantity === 1 ? "unit" : "units") : (room.quantity === 1 ? "unidad" : "unidades")}</p>
                 <details className="mb-3">
                   <summary className="cursor-pointer py-1 text-sm font-semibold text-[#003b71] underline">{en ? "View room details" : "Ver detalles de la habitación"}</summary>
                   <p className="my-2 text-sm">{en ? tr(room.name) : room.description}</p>
