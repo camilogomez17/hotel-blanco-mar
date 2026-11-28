@@ -5,6 +5,7 @@ import { rooms, tripAdvisor, whatsapp } from "../data/hotel";
 import Image from 'next/image'
 
 const translations: Record<string, string> = {
+  "3 adultos + 2 niños (menores de 18 años)": "3 adults + 2 children (under 18)",
   "Jacuzzi tántrica con dos camas vista jardín": "Tantric jacuzzi room with two beds and garden view",
   "Suite junior": "Junior suite", "Deluxe Junior": "Deluxe Junior",
   "Suite deluxe": "Deluxe suite", "Jacuzzi con dos camas, balcón y vista panorámica": "Two-bed room with jacuzzi, balcony and panoramic view",
@@ -86,7 +87,7 @@ export default function RoomsCatalog({ language = "es" }: { language?: "es" | "e
         {visibleRooms.length === 0 && <p className="py-8 text-center">{en ? "No rooms in this category." : "No hay habitaciones en esta categoría."}</p>}
         <ul className="blue-rooms-list grid! grid-cols-1! gap-4! p-0! md:grid-cols-2! lg:grid-cols-3! xl:grid-cols-4!">
           {visibleRooms.map((room, index) => {
-            const highlights = [room.features.filter(f => /cama/i.test(f)).map(tr).join(" + "), ...room.features.filter(f => /personas|Aire acondicionado|Minibar/.test(f)).map(tr)].filter(Boolean);
+            const highlights = [room.features.filter(f => /cama/i.test(f)).map(tr).join(" + "), ...room.features.filter(f => /personas|adultos|Aire acondicionado|Minibar/.test(f) && !(room.src.includes("DoubleBedRoomJacuzzi") && f === "Minibar")).map(tr)].filter(Boolean);
             return <li key={room.name + room.src} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-[#d7e0e8] bg-white">
               <Image width={1200} height={800} className="aspect-7/4 w-full object-cover" src={room.src} alt={tr(room.name)} loading={index < 2 ? "eager" : "lazy"} />
               <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
