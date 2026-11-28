@@ -1287,3 +1287,6 @@ main.services-page > .hotel-policies-page{
   box-shadow:none;
   clip-path:none;
 }
+
+/* Keep hotel policy accordion on a white background. */
+.hotel-policy-note,.hotel-policy-note .hotel-policy-accordion,.hotel-policy-note .hotel-policy-accordion details,.hotel-policy-note .hotel-policy-accordion summary,.hotel-policy-note .hotel-policy-accordion-content{background-color:#fff}
