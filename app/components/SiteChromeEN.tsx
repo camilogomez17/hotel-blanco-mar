@@ -113,8 +113,22 @@ export function SiteHeader() {
  </>;
 }
 export function SiteFooter() {
+ const pathname = usePathname().replace(/\/$/, "") || "/";
+ const home = "/en";
+ const links = [["/en","Home"],["/en/hotel-information","Hotel Information"],["/en/rooms","Rooms"],["/en/gallery","Gallery"],["/en/location","Location"],["/en/dining","Dining"],["/en/events","Meetings and events"],["/en/contact","Contact"]];
+ const current = links.find(([href]) => href === pathname);
+ const policy = pathname === "/en/policies";
+ const pageLabel = current?.[1] ?? (policy ? "Hotel policies" : pathname.split("/").filter(Boolean).pop()?.replace(/-/g, " "));
  return (
       <footer className="site-footer">
+        <div className="footer-breadcrumbs">
+          <nav aria-label="Breadcrumb" className="footer-breadcrumbs-inner">
+            <ol>
+              <li><a href={home} aria-current={pathname === home ? "page" : undefined}>Hotel BlueThree Chancay</a></li>
+              {pathname !== home && pageLabel && <li><span aria-hidden="true">/</span><span aria-current="page">{pageLabel}</span></li>}
+            </ol>
+          </nav>
+        </div>
         <div className="footer-inner">
           <div className="footer-main">
             <div className="footer-about">
@@ -128,16 +142,10 @@ export function SiteFooter() {
             </div>
             <div className="footer-column">
               <h3>Explore</h3>
-              <a href="/en/rooms">Rooms and suites</a>
-              <a href="/en/hotel-information">Hotel Information</a>
-              <a href="/en/gallery">Gallery</a>
-              <a href="/en/dining">Dining</a>
-              <a href="/en/events">Events</a>
-              <a href="/en/location">Location</a>
+              {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
             </div>
             <div className="footer-column">
               <h3>Your stay</h3>
-              <a href="/en/contact">Contact</a>
               <a href={tripAdvisor} target="_blank" rel="noopener noreferrer">Book on Tripadvisor ↗</a>
               <a href="https://www.booking.com/searchresults.html?aid=390156&amp;label=duc511jc-10CAsosQFCE3RyZXMtYXJib2xlcy1henVsZXNIM1gDaKcCiAEBmAEzuAEHyAEP2AED6AEB-AEBiAIBqAIBuAKmhYjYBsACAdICJGVlNTI4NjhkLTY0YTUtNDg3MS1hZGRlLWI3ZTEwYTE5YWVlZtgCAeACAQ&amp;redirected=1&amp;city=-341519&amp;highlighted_hotels=15241340&amp;hlrd=user_sh&amp;source=hotel&amp;keep_landing=1" target="_blank" rel="noopener noreferrer">Book on Booking.com ↗</a>
               <a href={linktree} target="_blank" rel="noopener noreferrer">Contact the hotel ↗</a>
