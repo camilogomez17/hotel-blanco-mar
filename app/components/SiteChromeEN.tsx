@@ -10,7 +10,6 @@ const linktree = "https://linktr.ee/bluethree";
 const mapsUrl = "https://www.google.com/maps/place/Hotel+BlueThree+Chancay+%7C+Hoteles+en+Chancay+%26+Huaral/@-11.5491071,-77.260408,15.39z/data=!4m9!3m8!1s0x91068921449d21a5:0x7351952174e4f1fe!5m2!4m1!1i2!8m2!3d-11.5453985!4d-77.2588947!16s%2Fg%2F11rsr5p47y?entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D";
 const address = "Residencial Buena Vista – Las Tres Pirámides, Chancay 15130, Perú";
 
-const socials = [["Instagram","https://www.instagram.com/hotelbluethreechancay/"],["Facebook","https://www.facebook.com/Hotelesenchancayhuaral/"],["TikTok","https://www.tiktok.com/@hotelbluethreechancay"]];
 
 const languageLabels = {es:"Español",en:"English"} as const;
 function LanguageChooser(){
@@ -132,23 +131,23 @@ export function SiteFooter() {
         </div>
         <div className="footer-inner">
           <div className="footer-split">
-          <HotelInformationContact language="en" />
+          <div className="footer-help">
+            <h2>How can we help?</h2>
+            <HotelInformationContact language="en" />
+          </div>
           <div className="footer-main">
             <div className="footer-column">
-              <h3>Explore</h3>
+
               {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
             </div>
             <div className="footer-column">
-              <h3>Your stay</h3>
+
               <a href={tripAdvisor} target="_blank" rel="noopener noreferrer">Book on Tripadvisor ↗</a>
               <a href="https://www.booking.com/searchresults.html?aid=390156&amp;label=duc511jc-10CAsosQFCE3RyZXMtYXJib2xlcy1henVsZXNIM1gDaKcCiAEBmAEzuAEHyAEP2AED6AEB-AEBiAIBqAIBuAKmhYjYBsACAdICJGVlNTI4NjhkLTY0YTUtNDg3MS1hZGRlLWI3ZTEwYTE5YWVlZtgCAeACAQ&amp;redirected=1&amp;city=-341519&amp;highlighted_hotels=15241340&amp;hlrd=user_sh&amp;source=hotel&amp;keep_landing=1" target="_blank" rel="noopener noreferrer">Book on Booking.com ↗</a>
               <a href={linktree} target="_blank" rel="noopener noreferrer">Contact the hotel ↗</a>
               <a href="/en/policies">Hotel policies</a>
             </div>
-            <div className="footer-column">
-              <h3>Follow us</h3>
-              {socials.map(([name, href]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}
-            </div>
+            
           </div>
           </div>
           <div className="footer-bottom">
