@@ -177,13 +177,13 @@ export default function Home() {
               <div className="room-card-content">
                 <h3>{photo.title}</h3>
                 <a className="room-details-link" href="/en/rooms">View room details</a>
-                <ul className="home-room-highlights">
+                <ul className="mb-4 grid grid-cols-2 gap-x-4 gap-y-1 pl-4 text-sm text-[#52616f]">
                   {(() => {
                     const room = rooms.find(item => item.src === photo.src);
                     if (!room) return null;
                     const labels: Record<string, string> = {"1 cama de 2 plazas":"1 double bed","1 cama de 2½ plazas":"1 large double bed","1 cama de 1½ plazas":"1 single bed","2 personas":"2 guests","Aire acondicionado":"Air conditioning","Minibar":"Minibar"};
                     const bed = room.features.filter(f => /cama/i.test(f)).map(f => labels[f] ?? f).join(" + ");
-                    return [bed, ...room.features.filter(f => /personas|Aire acondicionado|Minibar/.test(f)).map(f => labels[f] ?? f)].filter(Boolean).map(f => <li key={f}>{f}</li>);
+                    return [bed, ...room.features.filter(f => /personas|Aire acondicionado|Minibar/.test(f)).map(f => labels[f] ?? f)].filter(Boolean).map(f => <li className="list-disc wrap-break-word" key={f}>{f}</li>);
                   })()}
                 </ul>
                 <div className="room-card-spacer" />
