@@ -13,16 +13,23 @@ export default function HomeRoomCards() {
     return () => window.removeEventListener("keydown", close);
   }, [selected]);
 
+  const orderedRooms = [...rooms].reverse();
+  const balcony = orderedRooms.findIndex(room => room.src.endsWith('/JacuzziBalconyGardenViewSuite.jpeg'));
+  const tantric = orderedRooms.findIndex(room => room.src.endsWith('/JacuzziRoomGardenView.jpeg'));
+  if (balcony >= 0 && tantric >= 0) {
+    [orderedRooms[balcony], orderedRooms[tantric]] = [orderedRooms[tantric], orderedRooms[balcony]];
+  }
+
   return (
     <section className="home-room-showcase section-wrap" id="habitaciones" aria-labelledby="home-room-heading">
       <h2 id="home-room-heading">Habitaciones y suites</h2>
       <div className="home-room-cards" aria-label="Habitaciones y suites">
-        {[...rooms].reverse().map((room, index) => (
+        {orderedRooms.map((room) => (
           <article className="home-room-card" key={room.src}>
             <div className="home-room-image"><Image width={1200} height={800} src={room.src} alt={room.name} loading="lazy" /></div>
             <div className="home-room-card-body">
               <h3>{room.name}</h3>
-              <button type="button" className="home-room-details" onClick={() => setSelected(rooms.length - 1 - index)}>Ver detalles de la habitación</button>
+              <button type="button" className="home-room-details" onClick={() => setSelected(rooms.indexOf(room))}>Ver detalles de la habitación</button>
               <div className="home-room-highlights">
                 <strong>{room.features.find((feature) => feature.includes("cama")) ?? "Habitación"}</strong>
                 <ul>
