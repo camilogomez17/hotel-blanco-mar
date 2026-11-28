@@ -101,8 +101,8 @@ export const rooms = [
   },
   {
     "src": "/organized_photos/rooms/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg",
-    "quantity": 1,
-    "name": "Jacuzzi con dos camas, balcón y vista panorámica (2)",
+    "quantity": 2,
+    "name": "Jacuzzi tántrica con dos camas vista jardín",
     "description": "Habitación con dos camas de distinto tamaño, jacuzzi, balcón y vista panorámica.",
     "features": [
       "1 cama de 2½ plazas",
