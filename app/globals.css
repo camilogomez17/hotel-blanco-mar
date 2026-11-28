@@ -1247,3 +1247,5 @@ img,video,iframe{max-width:100%}
 .site-footer .footer-bottom{border-color:var(--line);color:var(--blue)}
 @media(max-width:900px){.site-footer .footer-split{grid-template-columns:1fr}.site-footer .hotel-information-contact{flex-direction:column;align-items:flex-start}}
 @media(max-width:480px){.site-footer .footer-split .footer-main{gap:20px}.site-footer .footer-column a{overflow-wrap:anywhere}}
+
+.site-footer .footer-column a:hover,.site-footer .footer-bottom a:hover{color:var(--blue-dark,#002b55);text-decoration:underline}
