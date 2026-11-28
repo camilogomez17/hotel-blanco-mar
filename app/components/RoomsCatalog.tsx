@@ -5,7 +5,7 @@ import { rooms, tripAdvisor, whatsapp } from "../data/hotel";
 import Image from 'next/image'
 
 const translations: Record<string, string> = {
-  "Jacuzzi con dos camas, balcón y vista panorámica (2)": "Two-bed room with jacuzzi, balcony and panoramic view (2)",
+  "Jacuzzi tántrica con dos camas vista jardín": "Tantric jacuzzi room with two beds and garden view",
   "Suite junior": "Junior suite", "Deluxe Junior": "Deluxe Junior",
   "Suite deluxe": "Deluxe suite", "Jacuzzi con dos camas, balcón y vista panorámica": "Two-bed room with jacuzzi, balcony and panoramic view",
   "Jacuzzi tántrica con vista al jardín": "Garden-view jacuzzi room",
