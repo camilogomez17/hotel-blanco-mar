@@ -25,7 +25,13 @@ export default function RoomsCatalog({ language = "es" }: { language?: "es" | "e
   const en = language === "en";
   const [category, setCategory] = useState("all");
   const tabs = [{id:"all",es:"Todas",en:"All"},{id:"guest",es:"Habitaciones",en:"Guest rooms"},{id:"suites",es:"Suites",en:"Suites"},{id:"accessible",es:"Accesibles",en:"Accessible"}];
-  const visibleRooms = rooms.filter(room => category === "all" || (category === "accessible" ? room.features.some(feature => /accesible|movilidad reducida/i.test(feature)) : category === "suites" ? /suite/i.test(room.name) : !/suite/i.test(room.name)));
+  const orderedRooms = [...rooms].reverse();
+  const balcony = orderedRooms.findIndex(room => room.src.endsWith('/JacuzziBalconyGardenViewSuite.jpeg'));
+  const tantric = orderedRooms.findIndex(room => room.src.endsWith('/JacuzziRoomGardenView.jpeg'));
+  if (balcony >= 0 && tantric >= 0) {
+    [orderedRooms[balcony], orderedRooms[tantric]] = [orderedRooms[tantric], orderedRooms[balcony]];
+  }
+  const visibleRooms = orderedRooms.filter(room => category === "all" || (category === "accessible" ? room.features.some(feature => /accesible|movilidad reducida/i.test(feature)) : category === "suites" ? /suite|deluxe junior/i.test(room.name) : !/suite|deluxe junior/i.test(room.name)));
   const tr = (s: string) => en ? (translations[s] ?? s) : s;
   const commonFeatures = ["Wi-Fi", "No fumar", "Estacionamiento incluido", "Aire acondicionado", "Calefacción", "Minibar"]
     .filter(feature => rooms.length > 0 && rooms.every(room => room.features.includes(feature)))
