@@ -29,7 +29,7 @@ export default function HomeRoomCards() {
             <div className="home-room-image"><Image width={1200} height={800} src={room.src} alt={room.name} loading="lazy" /></div>
             <div className="home-room-card-body">
               <h3>{room.name}</h3>
-              <p className="text-sm font-bold text-[#52616f]">{room.quantity} {room.quantity === 1 ? "unidad" : "unidades"}</p>
+              <p className="text-sm text-[#52616f]">{room.quantity} {room.quantity === 1 ? "unidad" : "unidades"}</p>
               <button type="button" className="home-room-details" onClick={() => setSelected(rooms.indexOf(room))}>Ver detalles de la habitación</button>
               <ul className="mb-4 grid grid-cols-2 gap-x-4 gap-y-1 pl-4 text-sm text-[#52616f]">
                 {[room.features.filter(feature => /cama/i.test(feature)).join(" + "), ...room.features.filter(feature => /personas|Aire acondicionado|Minibar/.test(feature))].filter(Boolean).map(feature => <li className="list-disc wrap-break-word" key={feature}>{feature}</li>)}
