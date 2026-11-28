@@ -1249,3 +1249,15 @@ img,video,iframe{max-width:100%}
 @media(max-width:480px){.site-footer .footer-split .footer-main{gap:20px}.site-footer .footer-column a{overflow-wrap:anywhere}}
 
 .site-footer .footer-column a:hover,.site-footer .footer-bottom a:hover{color:var(--blue-dark,#002b55);text-decoration:underline}
+
+/* Compact footer help, without changing contact sections elsewhere. */
+.site-footer .footer-breadcrumbs{border-bottom:1px solid var(--line)}
+.site-footer .footer-help h2{font-size:16px;margin-bottom:11px}
+.site-footer .footer-help .hotel-information-contact{gap:17px}
+.site-footer .footer-help .hotel-information-contact-channels{gap:11px}
+.site-footer .footer-help .hotel-information-phone{font-size:16px}
+.site-footer .footer-help .hotel-information-socials{gap:6px}
+.site-footer .footer-help .hotel-information-socials a{width:32px;height:32px}
+.site-footer .footer-help .hotel-information-socials svg{width:18px;height:18px}
+.site-footer .footer-help .hotel-information-contact-actions{gap:11px}
+.site-footer .footer-help .hotel-information-contact-actions .button{font-size:12px;min-height:32px;padding:7px 12px}
