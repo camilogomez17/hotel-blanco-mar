@@ -32,7 +32,7 @@ export default function HomeRoomCards() {
               <p className="text-sm text-[#52616f]">{room.quantity} {room.quantity === 1 ? "unidad" : "unidades"}</p>
               <button type="button" className="home-room-details" onClick={() => setSelected(rooms.indexOf(room))}>Ver detalles de la habitación</button>
               <ul className="mb-4 grid grid-cols-2 gap-x-4 gap-y-1 pl-4 text-sm text-[#52616f]">
-                {[room.features.filter(feature => /cama/i.test(feature)).join(" + "), ...room.features.filter(feature => /personas|adultos|Aire acondicionado|Minibar/.test(feature) && !(room.src.includes("DoubleBedRoomJacuzzi") && feature === "Minibar"))].filter(Boolean).map(feature => <li className="list-disc wrap-break-word" key={feature}>{feature}</li>)}
+                {[room.features.filter(feature => /cama/i.test(feature)).join(" + "), ...room.features.filter(feature => /personas|adultos|Aire acondicionado|Minibar/i.test(feature) && !(room.src.includes("DoubleBedRoomJacuzzi") && feature === "Minibar"))].filter(Boolean).map(feature => <li className="list-disc wrap-break-word" key={feature}>{feature}</li>)}
               </ul>
               <a className="home-room-book" href={whatsapp} target="_blank" rel="noopener noreferrer">Consultar tarifas</a>
             </div>
