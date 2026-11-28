@@ -183,9 +183,9 @@ export default function Home() {
                   {(() => {
                     const room = rooms.find(item => item.src === photo.src && item.name.includes("tántrica con dos camas") === photo.title.includes("Tantric jacuzzi room with two beds"));
                     if (!room) return null;
-                    const labels: Record<string, string> = {"2 adultos + 1 niño": "2 adults + 1 child", "3 adultos + 2 niños (menores de 18 años)":"3 adults + 2 children (under 18)","1 cama de 2 plazas":"1 double bed","1 cama de 2½ plazas":"1 large double bed","1 cama de 1½ plazas":"1 single bed","2 personas":"2 guests","Aire acondicionado":"Air conditioning","Minibar":"Minibar"};
+                    const labels: Record<string, string> = {"2 Adultos + 1 niño. (menores de 18 años)": "2 adults + 1 child (under 18)", "3 adultos + 1 niño. (menores de 18 años)": "3 adults + 1 child (under 18)","1 cama de 2 plazas":"1 double bed","1 cama de 2½ plazas":"1 large double bed","1 cama de 1½ plazas":"1 single bed","2 personas":"2 guests","Aire acondicionado":"Air conditioning","Minibar":"Minibar"};
                     const bed = room.features.filter(f => /cama/i.test(f)).map(f => labels[f] ?? f).join(" + ");
-                    return [bed, ...room.features.filter(f => /personas|adultos|Aire acondicionado|Minibar/.test(f) && !(room.src.includes("DoubleBedRoomJacuzzi") && f === "Minibar")).map(f => labels[f] ?? f)].filter(Boolean).map(f => <li className="list-disc wrap-break-word" key={f}>{f}</li>);
+                    return [bed, ...room.features.filter(f => /personas|adultos|Aire acondicionado|Minibar/i.test(f) && !(room.src.includes("DoubleBedRoomJacuzzi") && f === "Minibar")).map(f => labels[f] ?? f)].filter(Boolean).map(f => <li className="list-disc wrap-break-word" key={f}>{f}</li>);
                   })()}
                 </ul>
                 <div className="room-card-spacer" />
