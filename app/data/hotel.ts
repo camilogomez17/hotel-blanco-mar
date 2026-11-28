@@ -79,6 +79,7 @@ export const rooms = [
     "name": "Jacuzzi con dos camas, balcón y vista panorámica",
     "description": "Habitación con dos camas de distinto tamaño, jacuzzi, balcón y vista panorámica.",
     "features": [
+      "3 adultos + 2 niños (menores de 18 años)",
       "1 cama de 2½ plazas",
       "1 cama de 1½ plazas",
       "3 adultos + 2 niños (menores de 18 años)",
@@ -106,6 +107,7 @@ export const rooms = [
     "name": "Jacuzzi tántrica con dos camas vista jardín",
     "description": "Habitación con dos camas de distinto tamaño, jacuzzi, balcón y vista panorámica.",
     "features": [
+      "3 adultos + 2 niños (menores de 18 años)",
       "1 cama de 2½ plazas",
       "1 cama de 1½ plazas",
       "3 adultos + 2 niños (menores de 18 años)",
