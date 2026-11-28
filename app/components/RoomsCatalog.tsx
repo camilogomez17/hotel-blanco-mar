@@ -24,7 +24,7 @@ const translations: Record<string, string> = {
 export default function RoomsCatalog({ language = "es" }: { language?: "es" | "en" }) {
   const en = language === "en";
   const [category, setCategory] = useState("all");
-  const tabs = [{id:"all",es:"Todas",en:"All"},{id:"guest",es:"Habitaciones",en:"Guest rooms"},{id:"suites",es:"Suites",en:"Suites"},{id:"double",es:"Dobles",en:"Double rooms"},{id:"accessible",es:"Accesibles",en:"Accessible"}];
+  const tabs = [{id:"all",es:"Todas",en:"All"},{id:"guest",es:"Habitaciones",en:"Guest rooms"},{id:"suites",es:"Suites",en:"Suites"},{id:"double",es:"Dobles",en:"Double rooms"}];
   const orderedRooms = [...rooms].reverse();
   const balcony = orderedRooms.findIndex(room => room.src.endsWith('/JacuzziBalconyGardenViewSuite.jpeg'));
   const tantric = orderedRooms.findIndex(room => room.src.endsWith('/JacuzziRoomGardenView.jpeg'));
@@ -35,7 +35,6 @@ export default function RoomsCatalog({ language = "es" }: { language?: "es" | "e
     const isDouble = room.features.reduce((count, feature) => count + Number(feature.match(/^(\d+) camas?\b/i)?.[1] ?? 0), 0) >= 2;
     const isSuite = /suite|deluxe junior/i.test(room.name);
     if (category === "all") return true;
-    if (category === "accessible") return room.features.some(feature => /accesible|movilidad reducida/i.test(feature));
     if (category === "double") return isDouble;
     if (category === "suites") return isSuite && !isDouble;
     return !isSuite && !isDouble;
@@ -83,7 +82,7 @@ export default function RoomsCatalog({ language = "es" }: { language?: "es" | "e
       </div>
       <div id="room-category-panel" role="tabpanel" aria-labelledby={"room-tab-" + category} tabIndex={0} className="section-wrap py-5">
         <p className="mb-4 text-sm" aria-live="polite">{en ? "Room options: " : "Opciones de alojamiento: "}{visibleRooms.length}</p>
-        {visibleRooms.length === 0 && <p className="py-8 text-center">{en ? "Contact the hotel to confirm accessibility options." : "Contacta al hotel para confirmar las opciones de accesibilidad."}</p>}
+        {visibleRooms.length === 0 && <p className="py-8 text-center">{en ? "No rooms in this category." : "No hay habitaciones en esta categoría."}</p>}
         <ul className="blue-rooms-list grid! grid-cols-1! gap-4! p-0! md:grid-cols-2! lg:grid-cols-3! xl:grid-cols-4!">
           {visibleRooms.map((room, index) => {
             const highlights = [room.features.filter(f => /cama/i.test(f)).map(tr).join(" + "), ...room.features.filter(f => /personas|Aire acondicionado|Minibar/.test(f)).map(tr)].filter(Boolean);
