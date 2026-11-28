@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { rooms, tripAdvisor, whatsapp } from "../data/hotel";
+import { rooms, whatsapp } from "../data/hotel";
+
+const mapsUrl = "https://www.google.com/maps/search/?api=1&query=Hotel%20BlueThree%20Chancay";
 import Image from 'next/image'
 
 const translations: Record<string, string> = {
