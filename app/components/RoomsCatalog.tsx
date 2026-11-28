@@ -5,7 +5,7 @@ import { rooms, tripAdvisor, whatsapp } from "../data/hotel";
 import Image from 'next/image'
 
 const translations: Record<string, string> = {
-  "3 adultos + 2 niños (menores de 18 años)": "3 adults + 2 children (under 18)",
+  "2 adultos + 1 niño": "2 adults + 1 child", "3 adultos + 2 niños (menores de 18 años)": "3 adults + 2 children (under 18)",
   "Jacuzzi tántrica con dos camas vista jardín": "Tantric jacuzzi room with two beds and garden view",
   "Suite junior": "Junior suite", "Deluxe Junior": "Deluxe Junior",
   "Suite deluxe": "Deluxe suite", "Jacuzzi con dos camas, balcón y vista panorámica": "Two-bed room with jacuzzi, balcony and panoramic view",
