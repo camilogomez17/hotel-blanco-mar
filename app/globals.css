@@ -1261,3 +1261,29 @@ img,video,iframe{max-width:100%}
 .site-footer .footer-help .hotel-information-socials svg{width:18px;height:18px}
 .site-footer .footer-help .hotel-information-contact-actions{gap:11px}
 .site-footer .footer-help .hotel-information-contact-actions .button{font-size:12px;min-height:32px;padding:7px 12px}
+
+/* Alternating page bands: count major content blocks, not nested cards or controls. */
+main:is(.hotel-home,.template-page,.hotel-location-page,.blue-rooms-page) > :nth-child(odd of section, .hotel-overview-split),
+main.services-page > .services-page-banner,
+main.services-page .hotel-policies-page > .featured-amenities,
+main.services-page .hotel-policies-page > .for-your-stay,
+main.template-page .hotel-policies-page > .featured-amenities{
+  --page-band:var(--surface,#f5f8fa);
+  background-color:var(--page-band);
+  box-shadow:0 0 0 100vmax var(--page-band);
+  clip-path:inset(0 -100vmax);
+}
+main:is(.hotel-home,.template-page,.hotel-location-page,.blue-rooms-page) > :nth-child(even of section, .hotel-overview-split),
+main.services-page .hotel-policies-page > .hotel-amenities,
+main.services-page > .hotel-information-policies,
+main.template-page .hotel-policies-page > .hotel-amenities,
+main.template-page .hotel-policies-page > .for-your-stay{
+  background-color:#fff;
+}
+/* Policy wrappers contain independently alternating content bands. */
+main.template-page > .hotel-policies-page,
+main.services-page > .hotel-policies-page{
+  background-color:#fff;
+  box-shadow:none;
+  clip-path:none;
+}
