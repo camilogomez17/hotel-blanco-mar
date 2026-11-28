@@ -40,7 +40,7 @@ const salesPhotos = [
   { src: "/organized_photos/rooms/DeluxeJuniorSuite.jpeg", alt: "Deluxe Junior", title: "Deluxe Junior" },
   { src: "/organized_photos/rooms/DeluxeSuiteTwoBed.jpeg", alt: "Deluxe suite with two beds", title: "Deluxe suite" },
   { src: "/organized_photos/rooms/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg", alt: "Double room with jacuzzi and balcony", title: "Double room with jacuzzi" },
-  { src: "/organized_photos/rooms/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg", alt: "Double room with jacuzzi and balcony", title: "Double room with jacuzzi (2)" },
+  { src: "/organized_photos/rooms/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg", alt: "Double room with jacuzzi and balcony", title: "Tantric jacuzzi room with two beds and garden view" },
   { src: "/organized_photos/rooms/GardenViewRoomWithJacuzzi.jpeg", alt: "Room with jacuzzi and garden view", title: "Garden view" },
   { src: "/organized_photos/rooms/JacuzziBalconyGardenViewSuite.jpeg", alt: "Suite with jacuzzi, balcony and garden view", title: "Suite with balcony" },
   { src: "/organized_photos/rooms/JacuzziBalconyRoomPanoramicView.jpeg", alt: "Room with jacuzzi, balcony and panoramic view", title: "Panoramic view" },
@@ -177,11 +177,11 @@ export default function Home() {
               <Image width={1200} height={800} src={photo.src} alt={photo.alt} loading="lazy" />
               <div className="room-card-content">
                 <h3>{photo.title}</h3>
-                <p className="text-sm text-[#52616f]">{rooms.find(room => room.src === photo.src && room.name.endsWith("(2)") === photo.title.endsWith("(2)"))?.quantity} {rooms.find(room => room.src === photo.src && room.name.endsWith("(2)") === photo.title.endsWith("(2)"))?.quantity === 1 ? "unit" : "units"}</p>
+                <p className="text-sm text-[#52616f]">{rooms.find(room => room.src === photo.src && room.name.includes("tántrica con dos camas") === photo.title.includes("Tantric jacuzzi room with two beds"))?.quantity} {rooms.find(room => room.src === photo.src && room.name.includes("tántrica con dos camas") === photo.title.includes("Tantric jacuzzi room with two beds"))?.quantity === 1 ? "unit" : "units"}</p>
                 <a className="room-details-link" href="/en/rooms">View room details</a>
                 <ul className="mb-4 grid grid-cols-2 gap-x-4 gap-y-1 pl-4 text-sm text-[#52616f]">
                   {(() => {
-                    const room = rooms.find(item => item.src === photo.src && item.name.endsWith("(2)") === photo.title.endsWith("(2)"));
+                    const room = rooms.find(item => item.src === photo.src && item.name.includes("tántrica con dos camas") === photo.title.includes("Tantric jacuzzi room with two beds"));
                     if (!room) return null;
                     const labels: Record<string, string> = {"1 cama de 2 plazas":"1 double bed","1 cama de 2½ plazas":"1 large double bed","1 cama de 1½ plazas":"1 single bed","2 personas":"2 guests","Aire acondicionado":"Air conditioning","Minibar":"Minibar"};
                     const bed = room.features.filter(f => /cama/i.test(f)).map(f => labels[f] ?? f).join(" + ");
