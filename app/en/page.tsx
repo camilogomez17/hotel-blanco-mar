@@ -201,7 +201,7 @@ export default function Home() {
       <BlueThreeBenefits language="en" />
 
       <section className="home-policies-section section-wrap" id="politicas">
-        <div className="section-heading"><h2>Information and policies.</h2></div>
+        <div className="section-heading"><h2>Policies</h2></div>
         <PolicyTabs language="en" />
         <div className="home-policies-more"><a className="button button-dark" href="/en/policies">View all policies</a></div>
       </section>
