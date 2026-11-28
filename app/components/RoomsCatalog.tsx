@@ -5,6 +5,7 @@ import { rooms, tripAdvisor, whatsapp } from "../data/hotel";
 import Image from 'next/image'
 
 const translations: Record<string, string> = {
+  "Jacuzzi con dos camas, balcón y vista panorámica (2)": "Two-bed room with jacuzzi, balcony and panoramic view (2)",
   "Suite junior": "Junior suite", "Deluxe Junior": "Deluxe Junior",
   "Suite deluxe": "Deluxe suite", "Jacuzzi con dos camas, balcón y vista panorámica": "Two-bed room with jacuzzi, balcony and panoramic view",
   "Jacuzzi tántrica con vista al jardín": "Garden-view jacuzzi room",
@@ -86,11 +87,11 @@ export default function RoomsCatalog({ language = "es" }: { language?: "es" | "e
         <ul className="blue-rooms-list grid! grid-cols-1! gap-4! p-0! md:grid-cols-2! lg:grid-cols-3! xl:grid-cols-4!">
           {visibleRooms.map((room, index) => {
             const highlights = [room.features.filter(f => /cama/i.test(f)).map(tr).join(" + "), ...room.features.filter(f => /personas|Aire acondicionado|Minibar/.test(f)).map(tr)].filter(Boolean);
-            return <li key={room.src} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-[#d7e0e8] bg-white">
+            return <li key={room.name + room.src} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-[#d7e0e8] bg-white">
               <Image width={1200} height={800} className="aspect-7/4 w-full object-cover" src={room.src} alt={tr(room.name)} loading={index < 2 ? "eager" : "lazy"} />
               <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
                 <h3 className="text-lg leading-snug font-bold">{tr(room.name)}</h3>
-                <p className="text-sm text-[#52616f]">{room.quantity} {en ? (room.quantity === 1 ? "unit" : "units") : (room.quantity === 1 ? "unidad" : "unidades")}</p>
+                <p className="text-sm font-bold text-[#52616f]">{room.quantity} {en ? (room.quantity === 1 ? "unit" : "units") : (room.quantity === 1 ? "unidad" : "unidades")}</p>
                 <details className="mb-3">
                   <summary className="cursor-pointer py-1 text-sm font-semibold text-[#003b71] underline">{en ? "View room details" : "Ver detalles de la habitación"}</summary>
                   <p className="my-2 text-sm">{en ? tr(room.name) : room.description}</p>
