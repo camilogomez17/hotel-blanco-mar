@@ -35,9 +35,8 @@ const photos = [
 ];
 
 const salesPhotos = [
-  { src: "/organized_photos/rooms/StandardRoom.jpeg", alt: "Standard room", title: "Standard room" },
   { src: "/organized_photos/rooms/JuniorSuite.jpeg", alt: "Junior suite", title: "Junior suite" },
-  { src: "/organized_photos/rooms/DeluxeJuniorSuite.jpeg", alt: "Deluxe junior suite", title: "Deluxe junior suite" },
+  { src: "/organized_photos/rooms/DeluxeJuniorSuite.jpeg", alt: "Deluxe Junior", title: "Deluxe Junior" },
   { src: "/organized_photos/rooms/DeluxeSuiteTwoBed.jpeg", alt: "Deluxe suite with two beds", title: "Deluxe suite" },
   { src: "/organized_photos/rooms/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg", alt: "Double room with jacuzzi and balcony", title: "Double room with jacuzzi" },
   { src: "/organized_photos/rooms/GardenViewRoomWithJacuzzi.jpeg", alt: "Room with jacuzzi and garden view", title: "Garden view" },
