@@ -117,7 +117,7 @@ export default function HotelAmenities({ language }: { language: Language }) {
             <span className="hotel-amenities-icon" aria-hidden="true"><ServiceIcon icon={category.icon} /></span>
             <div>
               <h3>{category.title}</h3>
-              <ul>{category.items.map((item) => <li key={item}>{item}</li>)}</ul>
+              <ul>{category.items.map((item) => <li key={item} id={/^(Llave digital|Digital Key)$/i.test(item) ? "digital-key" : /^(Traslados al aeropuerto y locales|Airport and local transfers)$/.test(item) ? "private-transport" : undefined} style={/^(Llave digital|Digital Key|Traslados al aeropuerto y locales|Airport and local transfers)$/i.test(item) ? {scrollMarginTop: "160px"} : undefined}>{item}</li>)}</ul>
             </div>
           </div>
         ))}
