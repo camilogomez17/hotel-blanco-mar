@@ -177,7 +177,7 @@ export default function Home() {
               <Image width={1200} height={800} src={photo.src} alt={photo.alt} loading="lazy" />
               <div className="room-card-content">
                 <h3>{photo.title}</h3>
-                <p className="text-sm font-bold text-[#52616f]">{rooms.find(room => room.src === photo.src && room.name.endsWith("(2)") === photo.title.endsWith("(2)"))?.quantity} {rooms.find(room => room.src === photo.src && room.name.endsWith("(2)") === photo.title.endsWith("(2)"))?.quantity === 1 ? "unit" : "units"}</p>
+                <p className="text-sm text-[#52616f]">{rooms.find(room => room.src === photo.src && room.name.endsWith("(2)") === photo.title.endsWith("(2)"))?.quantity} {rooms.find(room => room.src === photo.src && room.name.endsWith("(2)") === photo.title.endsWith("(2)"))?.quantity === 1 ? "unit" : "units"}</p>
                 <a className="room-details-link" href="/en/rooms">View room details</a>
                 <ul className="mb-4 grid grid-cols-2 gap-x-4 gap-y-1 pl-4 text-sm text-[#52616f]">
                   {(() => {
