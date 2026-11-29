@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { whatsapp } from "../data/hotel";
 
 export const metadata: Metadata = {
-  title: "Gastronomía | Hotel BlueThree Chancay",
+  title: "Cafetería | Hotel BlueThree Chancay",
   description: "Consulta el menú de Cafetería BlueThree: desayunos, jugos naturales, bebidas y más.",
 };
 
@@ -53,7 +53,7 @@ function MenuSection({ title, note, items }: { title: string; note?: string; ite
 
 export default function Gastronomia() {
   return <main className="template-page">
-    <section className="template-page-hero"><p className="eyebrow">HOTEL BLUETHREE CHANCAY</p><h1>Gastronomía</h1><p>Descubre el menú de Cafetería BlueThree. Desayunos, jugos y bebidas para acompañar tu estadía.</p></section>
+    <section className="template-page-hero"><p className="eyebrow">HOTEL BLUETHREE CHANCAY</p><h1>Cafetería</h1><p>Descubre el menú de Cafetería BlueThree. Desayunos, jugos y bebidas para acompañar tu estadía.</p></section>
     <section className="section-wrap cafe-menu" aria-label="Menú de Cafetería BlueThree">
       <div className="cafe-menu-intro"><p className="eyebrow">MENÚ · CAFETERÍA BLUETHREE</p><h2>Descubre nuestra carta</h2><p>Precios expresados en soles peruanos (S/).</p></div>
       <div className="cafe-menu-grid">
