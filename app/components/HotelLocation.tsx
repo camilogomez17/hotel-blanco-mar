@@ -1,17 +1,11 @@
 import { whatsapp } from "../data/hotel";
 import HotelMap from './HotelMapLoader'
 
-const address = "Residencial Buena Vista – Las Tres Pirámides, Chancay 15130, Perú";
-const mapsUrl = "https://www.google.com/maps/dir/?api=1&destination=-11.5453985,-77.2588947";
-
 export default function HotelLocation({ language = "es" }: { language?: "es" | "en" }) {
   const en = language === "en";
   return <main className="hotel-location-page">
-    <section className="section-wrap hotel-location-intro">
-      <p className="eyebrow">HOTEL BLUETHREE CHANCAY</p>
+    <section className="section-wrap hotel-location-intro" style={{ textAlign: "center" }}>
       <h1>{en ? "Location and transportation" : "Ubicación y transporte"}</h1>
-      <p>{address}</p>
-      <a href={mapsUrl} target="_blank" rel="noopener noreferrer">{en ? "Get directions ↗" : "Cómo llegar ↗"}</a>
     </section>
     <section className="hotel-location-wide">
       <div className="hotel-map-frame"><HotelMap language={language} /></div>
