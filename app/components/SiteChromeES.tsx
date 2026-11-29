@@ -124,7 +124,10 @@ export function SiteFooter() {
         <div className="footer-breadcrumbs">
           <nav aria-label="Ruta de navegación" className="footer-breadcrumbs-inner">
             <ol>
-              <li><Link href={home} aria-current={pathname === home ? "page" : undefined}>Hotel BlueThree Chancay</Link></li>
+              <li><a href="/ubicacion">Ubicación</a></li>
+              <li><span aria-hidden="true">/</span><span>Perú</span></li>
+              <li><span aria-hidden="true">/</span><span>Región Lima</span></li>
+              <li><span aria-hidden="true">/</span><Link href={home} aria-current={pathname === home ? "page" : undefined}>Hotel BlueThree Chancay</Link></li>
               {pathname !== home && pageLabel && <li><span aria-hidden="true">/</span><span aria-current="page">{pageLabel}</span></li>}
             </ol>
           </nav>
