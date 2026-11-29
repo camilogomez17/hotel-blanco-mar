@@ -1398,6 +1398,43 @@ main .button-outline:hover{background:var(--ref-panel)}
 main h1, main h2 { text-transform: capitalize; }
 
 /* Café page: centered introduction, alternating overview band and existing menu. */
+main.cafe-page > .cafe-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(200px, 36vw, 520px);
+}
+.cafe-hero img {
+  object-fit: cover;
+  object-position: center;
+}
+.cafe-breakfast-summary {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+.cafe-breakfast-summary svg {
+  color: var(--blue);
+  margin-bottom: 4px;
+}
+.cafe-breakfast-summary p {
+  margin: 0;
+}
+@media (max-width: 767px) {
+  .cafe-breakfast-summary {
+    justify-items: center;
+    text-align: center;
+  }
+  .cafe-overview-grid ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    gap: 12px;
+  }
+  .cafe-overview-grid li {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
 main.cafe-page > .cafe-overview-heading{background:#fff;box-shadow:none;clip-path:none;text-align:center;padding-block:32px}
 .cafe-overview-heading h1{color:var(--blue);margin:0 0 16px;font-weight:700}
 .cafe-overview-heading p{max-width:850px;margin:0 auto;line-height:1.5}
@@ -1406,10 +1443,7 @@ main.cafe-page > .cafe-overview-band{background:#e6e8ed;box-shadow:none;clip-pat
 .cafe-overview-grid>div{min-width:0;padding-inline:32px}
 .cafe-overview-grid>div+div{border-inline-start:1px solid #cbd2da}
 .cafe-overview-grid h2{color:var(--blue);font-size:30px;font-weight:700;margin:0 0 32px}
-.cafe-overview-grid dl,.cafe-overview-grid ul{margin:0;padding:0;list-style:none}
-.cafe-overview-grid dl>div{display:flex;gap:12px;align-items:baseline;margin-bottom:16px}
-.cafe-overview-grid dt{font-weight:700;flex-shrink:0}
-.cafe-overview-grid dd{margin:0}
+.cafe-overview-grid ul{margin:0;padding:0;list-style:none}
 .cafe-overview-grid li{display:flex;gap:12px;align-items:center;margin-bottom:16px}
 .cafe-overview-grid li svg{flex-shrink:0;color:var(--blue)}
 main.cafe-page > .cafe-menu{background:#fff;box-shadow:none;clip-path:none;padding-block:40px 64px}

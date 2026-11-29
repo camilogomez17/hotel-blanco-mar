@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { whatsapp } from "../data/hotel";
+import CafeOverview from "../../components/CafeOverview";
+import { whatsapp } from "../../data/hotel";
 
 export const metadata: Metadata = {
   title: "Café | Hotel BlueThree Chancay",
@@ -53,17 +54,7 @@ function MenuSection({ title, note, items }: { title: string; note?: string; ite
 
 export default function Gastronomia() {
   return <main className="template-page cafe-page">
-    <section className="cafe-overview-heading section-wrap"><h1>Café and drinks</h1><p>Discover the BlueThree Café menu: breakfasts, juices and drinks to enjoy during your stay.</p></section>
-    <section className="cafe-overview-band" aria-label="Breakfast and dining amenities">
-      <div className="section-wrap cafe-overview-grid">
-        <div><h2>Breakfast</h2>
-          <dl><div><dt>Price:</dt><dd>Included in room rates</dd></div><div><dt>Details:</dt><dd>See breakfast options in our menu.</dd></div></dl>
-        </div>
-        <div><h2>Dining services and amenities</h2>
-          <ul><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>Café</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>Room service</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>Special diets (vegetarian, vegan, etc.)</span></li></ul>
-        </div>
-      </div>
-    </section>
+    <CafeOverview language="en" />
     <section className="section-wrap cafe-menu" aria-label="BlueThree Café menu">
       <div className="cafe-menu-intro"><p className="eyebrow">MENU · BLUETHREE CAFÉ</p><h2>Explore our menu</h2><p>Prices in Peruvian soles (S/).</p></div>
       <div className="cafe-menu-grid">
