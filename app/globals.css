@@ -2192,3 +2192,27 @@ main.hotel-home .home-faq .hotel-policy-accordion-content { color: #000; }
 main.hotel-home > :is(section, .hotel-overview-split, .hotel-utility-rail, .hotel-utility-mobile) {
   border-bottom: 1px solid #d7e2eb;
 }
+
+/* Swipeable mobile benefits list; desktop and tablet layouts unchanged. */
+@media (max-width: 767px) {
+  .bluethree-benefits .bluethree-benefits-list {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(145px, 46%);
+    justify-content: start;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+    padding-block: 8px 16px;
+  }
+  .bluethree-benefits .bluethree-benefits-list li {
+    scroll-snap-align: start;
+  }
+  .bluethree-benefits .bluethree-benefits-list li a {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+}
