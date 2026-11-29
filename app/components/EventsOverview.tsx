@@ -1,8 +1,11 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
+import { getGallery } from "../data/gallery";
 import { whatsapp } from "../data/hotel";
 
 const eventPhotos = {
-  meeting: "/organized_photos/events/CorporateEvents.jpeg",
   celebration: "/organized_photos/events/LoveorAnniversaryOrBirthdayDecorationServices.jpeg",
 };
 
@@ -10,11 +13,9 @@ const copy = {
   es: {
     title: "Reuniones y eventos",
     intro: "Organiza una reunión de trabajo o celebra una ocasión especial en Hotel BlueThree Chancay. Cuéntanos qué tienes en mente para consultar espacios, servicios y cotizaciones.",
-    photo: "Espacio para eventos corporativos en Hotel BlueThree Chancay",
     celebrationPhoto: "Habitación decorada para una celebración en Hotel BlueThree Chancay",
     options: "Planifica tu evento",
     venueFacts: ["Salón de reuniones", "Habitaciones para huéspedes", "Montaje más amplio", "Espacio total para eventos"],
-    inquire: "Consultar",
     cards: [
       { title: "Organiza un evento", description: "Consulta opciones para reuniones empresariales y eventos corporativos.", action: "Solicitar cotización" },
       { title: "Encuentra un espacio", description: "Cuéntanos la fecha, el número de invitados y el montaje que necesitas.", action: "Consultar espacios" },
@@ -27,11 +28,9 @@ const copy = {
   en: {
     title: "Meetings and events",
     intro: "Plan a business meeting or celebrate a special occasion at Hotel BlueThree Chancay. Tell us what you have in mind and ask about venues, services, and pricing.",
-    photo: "Corporate event space at Hotel BlueThree Chancay",
     celebrationPhoto: "Guest room decorated for a celebration at Hotel BlueThree Chancay",
     options: "Plan your event",
     venueFacts: ["Meeting room", "Guest rooms", "Largest room setup", "Total event space"],
-    inquire: "Ask the hotel",
     cards: [
       { title: "Host an event", description: "Ask about options for business meetings and corporate events.", action: "Request a quote" },
       { title: "Find a meeting space", description: "Tell us your date, guest count, and preferred room setup.", action: "Ask about venues" },
@@ -63,13 +62,24 @@ function ContactLink({ label }: { label: string }) {
 
 export default function EventsOverview({ language }: { language: keyof typeof copy }) {
   const text = copy[language];
+  const es = language === "es";
+  const photos = getGallery(language, []).filter(photo => photo.category === "events" && !photo.decorated);
+  const [activePhoto, setActivePhoto] = useState(0);
+  const [areaUnit, setAreaUnit] = useState<"m²" | "ft²">("m²");
+  const photo = photos[activePhoto];
+  const venueValues = [1, 16, 150, 100];
+  const format = new Intl.NumberFormat(es ? "es-PE" : "en-US");
+  const movePhoto = (offset: number) => setActivePhoto(current => (current + offset + photos.length) % photos.length);
 
   return (
     <main className="template-page events-page">
       <div className="section-wrap events-hero-wrap">
-        <div className="events-hero">
-          <Image src={eventPhotos.meeting} alt={text.photo} fill sizes="(max-width: 1200px) 100vw, 1200px" loading="eager" />
-        </div>
+        <section className="events-hero" aria-label={es ? "Fotografías de eventos" : "Event photos"}>
+          <Image key={photo.src} src={photo.src} alt={photo.name} fill sizes="(max-width: 1200px) 100vw, 1200px" loading="eager" />
+          <button className="events-carousel-button events-carousel-prev" type="button" onClick={() => movePhoto(-1)} aria-label={es ? "Foto anterior" : "Previous photo"}>‹</button>
+          <button className="events-carousel-button events-carousel-next" type="button" onClick={() => movePhoto(1)} aria-label={es ? "Foto siguiente" : "Next photo"}>›</button>
+          <span className="events-carousel-count" aria-live="polite">{activePhoto + 1} / {photos.length}<span className="sr-only"> · {photo.name}</span></span>
+        </section>
       </div>
       <section className="section-wrap events-intro" aria-labelledby="events-title">
         <h1 id="events-title">{text.title}</h1>
@@ -82,12 +92,17 @@ export default function EventsOverview({ language }: { language: keyof typeof co
                 <path d={venueIcons[index]} />
               </svg>
               <dt>{label}</dt>
-              <dd>{index === 0
-                ? <a className="events-room-count" href="#events-capacity-title">1</a>
-                : <a href={whatsapp} target="_blank" rel="noopener noreferrer">{text.inquire}</a>}</dd>
+              <dd>
+                {format.format(index > 1 && areaUnit === "ft²" ? Math.round(venueValues[index] / 0.09290304) : venueValues[index])}
+                {index > 1 && <span className="events-area-unit"> {areaUnit}</span>}
+              </dd>
             </div>
           ))}
         </dl>
+        <div className="events-area-switch" role="group" aria-label={es ? "Unidades de superficie" : "Area units"}>
+          <button type="button" aria-pressed={areaUnit === "m²"} onClick={() => setAreaUnit("m²")}>m²</button>
+          <button type="button" aria-pressed={areaUnit === "ft²"} onClick={() => setAreaUnit("ft²")}>ft²</button>
+        </div>
       </section>
       <section className="events-planning" aria-labelledby="events-options">
         <div className="section-wrap">
