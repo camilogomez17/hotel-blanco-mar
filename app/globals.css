@@ -2175,3 +2175,20 @@ main.hotel-home section.home-room-showcase .section-heading h2 {
     margin-top: 8px;
   }
 }
+
+/* Homepage client styling revisions */
+main.hotel-home .home-room-showcase .section-heading {
+  display: block;
+  text-align: center;
+}
+main.hotel-home .home-room-showcase .section-heading > p {
+  margin-inline: auto;
+}
+main.hotel-home #home-room-heading { text-align: center; }
+main.hotel-home #bluethree-benefits-title { color: #fff; }
+main.hotel-home #home-faq-heading,
+main.hotel-home .home-faq .hotel-policy-accordion summary,
+main.hotel-home .home-faq .hotel-policy-accordion-content { color: #000; }
+main.hotel-home > :is(section, .hotel-overview-split, .hotel-utility-rail, .hotel-utility-mobile) {
+  border-bottom: 1px solid #d7e2eb;
+}
