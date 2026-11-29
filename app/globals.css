@@ -1263,7 +1263,7 @@ img,video,iframe{max-width:100%}
 .site-footer .footer-help .hotel-information-contact-actions .button{font-size:12px;min-height:32px;padding:7px 12px}
 
 /* Alternating page bands: count major content blocks, not nested cards or controls. */
-main:is(.template-page,.hotel-location-page,.blue-rooms-page):where(:not(.cafe-page)) > :nth-child(odd of section, .hotel-overview-split),
+main:is(.template-page,.hotel-location-page,.blue-rooms-page):where(:not(.cafe-page, .events-page)) > :nth-child(odd of section, .hotel-overview-split),
 main.services-page > .services-page-banner,
 main.services-page .hotel-policies-page > .featured-amenities,
 main.services-page .hotel-policies-page > .for-your-stay,
@@ -1273,7 +1273,7 @@ main.template-page .hotel-policies-page > .featured-amenities{
   box-shadow:0 0 0 100vmax var(--page-band);
   clip-path:inset(0 -100vmax);
 }
-main:is(.template-page,.hotel-location-page,.blue-rooms-page):where(:not(.cafe-page)) > :nth-child(even of section, .hotel-overview-split),
+main:is(.template-page,.hotel-location-page,.blue-rooms-page):where(:not(.cafe-page, .events-page)) > :nth-child(even of section, .hotel-overview-split),
 main.services-page .hotel-policies-page > .hotel-amenities,
 main.services-page > .hotel-information-policies,
 main.template-page .hotel-policies-page > .hotel-amenities,
@@ -1508,13 +1508,48 @@ main.cafe-page > .cafe-menu{background:#fff;box-shadow:none;clip-path:none;paddi
   max-width: 68ch;
   margin: 0 auto;
 }
-.events-planning,
-.events-capacity {
+.events-page {
+  background: #fff;
+}
+.events-intro {
+  max-width: none;
   background: #eef3f7;
+}
+.events-room-count {
+  display: inline-grid;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 12px 24px;
+  color: var(--blue);
+  border-bottom: 2px solid var(--blue);
+  text-underline-offset: 4px;
+}
+.events-room-count strong {
+  font-size: 2rem;
+  line-height: 1;
+}
+.events-capacity-table {
+  width: 100%;
+  margin: 28px auto 0;
+  border-collapse: collapse;
+  text-align: start;
+}
+.events-capacity-table th,
+.events-capacity-table td {
+  padding: clamp(8px, 2vw, 18px);
+  border-bottom: 1px solid #d9dfe4;
+  text-align: start;
+}
+.events-capacity-table thead {
+  color: var(--blue);
+  background: #eef3f7;
+}
+.events-capacity-table tbody th {
+  font-weight: 700;
 }
 .events-planning-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(16px, 2vw, 28px);
   margin-top: 28px;
 }
@@ -1551,7 +1586,12 @@ main.cafe-page > .cafe-menu{background:#fff;box-shadow:none;clip-path:none;paddi
 .events-capacity .button {
   margin-top: 24px;
 }
-@media (max-width: 767px) {
+@media (max-width: 1050px) {
+  .events-planning-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
   .events-planning-grid,
   .events-celebration {
     grid-template-columns: 1fr;

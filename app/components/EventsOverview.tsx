@@ -13,13 +13,15 @@ const copy = {
     photo: "Espacio para eventos corporativos en Hotel BlueThree Chancay",
     celebrationPhoto: "Habitación decorada para una celebración en Hotel BlueThree Chancay",
     options: "Planifica tu evento",
+    roomCount: "Salón de eventos",
     cards: [
       { title: "Organiza un evento", description: "Consulta opciones para reuniones empresariales y eventos corporativos.", action: "Solicitar cotización" },
       { title: "Encuentra un espacio", description: "Cuéntanos la fecha, el número de invitados y el montaje que necesitas.", action: "Consultar espacios" },
       { title: "Hospeda a tu grupo", description: "Consulta disponibilidad de habitaciones para los asistentes a tu evento.", action: "Consultar alojamiento" },
+      { title: "Celebra una ocasión especial", description: "Pregunta por opciones de decoración para cumpleaños y aniversarios.", action: "Consultar decoraciones" },
     ],
     celebration: { title: "Celebraciones y decoraciones", description: "Consulta las opciones de decoración para cumpleaños, aniversarios y otras ocasiones especiales.", action: "Consultar decoraciones" },
-    capacity: { title: "Capacidad y montaje", description: "Indícanos la fecha, el número de invitados y el tipo de evento. El hotel te confirmará qué espacios y montajes están disponibles y cuántas personas pueden recibir.", action: "Consultar capacidad" },
+    capacity: { title: "Tabla de capacidad", description: "Consulta con el hotel el aforo del salón según el montaje que necesitas.", roomLabel: "Espacio", room: "Salón de eventos", setupLabel: "Montaje", guestsLabel: "Capacidad", confirm: "Por confirmar", action: "Consultar capacidad" },
   },
   en: {
     title: "Meetings and events",
@@ -27,13 +29,15 @@ const copy = {
     photo: "Corporate event space at Hotel BlueThree Chancay",
     celebrationPhoto: "Guest room decorated for a celebration at Hotel BlueThree Chancay",
     options: "Plan your event",
+    roomCount: "Event hall",
     cards: [
       { title: "Host an event", description: "Ask about options for business meetings and corporate events.", action: "Request a quote" },
       { title: "Find a meeting space", description: "Tell us your date, guest count, and preferred room setup.", action: "Ask about venues" },
       { title: "Stay as a group", description: "Ask about room availability for guests attending your event.", action: "Ask about guest rooms" },
+      { title: "Celebrate a special occasion", description: "Ask about decorations for birthdays and anniversaries.", action: "Ask about decorations" },
     ],
     celebration: { title: "Celebrations and decorations", description: "Ask about decorations for birthdays, anniversaries, and other special occasions.", action: "Ask about decorations" },
-    capacity: { title: "Capacity and room setup", description: "Share your date, guest count, and event type. The hotel will confirm which venues and setups are available and how many guests they can accommodate.", action: "Ask about capacity" },
+    capacity: { title: "Capacity chart", description: "Ask the hotel how many guests the event hall can accommodate for your preferred setup.", roomLabel: "Venue", room: "Event hall", setupLabel: "Room setup", guestsLabel: "Capacity", confirm: "Contact the hotel", action: "Ask about capacity" },
   },
 };
 
@@ -41,6 +45,7 @@ const planningIcons = [
   "M4 6h16v15H4zM8 3v6m8-6v6M4 11h16m-13 4h4m3 0h3",
   "M3 9h18v8H3zM6 17v4m12-4v4M7 5v4m5-4v4m5-4v4",
   "M3 18V6m0 10h18v4m0-4v-4a2 2 0 0 0-2-2h-9v6M6 12h1",
+  "M3 11h18v4H3zM5 15v6h14v-6M12 11v10m0-10c-6 0-7-6-3-5 2 0 3 3 3 5Zm0 0c6 0 7-6 3-5-2 0-3 3-3 5Z",
 ];
 
 function ContactLink({ label }: { label: string }) {
@@ -58,6 +63,7 @@ export default function EventsOverview({ language }: { language: keyof typeof co
       <section className="section-wrap events-intro" aria-labelledby="events-title">
         <h1 id="events-title">{text.title}</h1>
         <p>{text.intro}</p>
+        <a className="events-room-count" href="#events-capacity-title"><strong>1</strong><span>{text.roomCount}</span></a>
       </section>
       <section className="events-planning" aria-labelledby="events-options">
         <div className="section-wrap">
@@ -92,6 +98,22 @@ export default function EventsOverview({ language }: { language: keyof typeof co
         <div className="section-wrap">
           <h2 id="events-capacity-title">{text.capacity.title}</h2>
           <p>{text.capacity.description}</p>
+          <table className="events-capacity-table" aria-labelledby="events-capacity-title">
+            <thead>
+              <tr>
+                <th scope="col">{text.capacity.roomLabel}</th>
+                <th scope="col">{text.capacity.setupLabel}</th>
+                <th scope="col">{text.capacity.guestsLabel}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">{text.capacity.room}</th>
+                <td>{text.capacity.confirm}</td>
+                <td>{text.capacity.confirm}</td>
+              </tr>
+            </tbody>
+          </table>
           <ContactLink label={text.capacity.action} />
         </div>
       </section>
