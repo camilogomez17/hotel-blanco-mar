@@ -57,13 +57,17 @@ export default function EventsOverview({ language }: { language: keyof typeof co
 
   return (
     <main className="template-page events-page">
-      <div className="events-hero">
-        <Image src={eventPhotos.meeting} alt={text.photo} fill sizes="100vw" loading="eager" />
+      <div className="section-wrap events-hero-wrap">
+        <div className="events-hero">
+          <Image src={eventPhotos.meeting} alt={text.photo} fill sizes="(max-width: 1200px) 100vw, 1200px" loading="eager" />
+        </div>
       </div>
       <section className="section-wrap events-intro" aria-labelledby="events-title">
         <h1 id="events-title">{text.title}</h1>
         <p>{text.intro}</p>
-        <a className="events-room-count" href="#events-capacity-title"><strong>1</strong><span>{text.roomCount}</span></a>
+        <div className="events-room-summary">
+          <a className="events-room-count" href="#events-capacity-title"><strong>1</strong><span>{text.roomCount}</span></a>
+        </div>
       </section>
       <section className="events-planning" aria-labelledby="events-options">
         <div className="section-wrap">
@@ -75,23 +79,29 @@ export default function EventsOverview({ language }: { language: keyof typeof co
                   stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d={planningIcons[index]} />
                 </svg>
-                <h3>{card.title}</h3>
-                <p>{card.description}</p>
-                <ContactLink label={card.action} />
+                <div>
+                  <h3>{card.title}</h3>
+                  <p>{card.description}</p>
+                  {index === text.cards.length - 1
+                    ? <a className="events-planning-link" href="#events-celebration-title">{card.action}</a>
+                    : <a className="events-planning-link" href={whatsapp} target="_blank" rel="noopener noreferrer">{card.action}</a>}
+                </div>
               </article>
             ))}
           </div>
         </div>
       </section>
-      <section className="section-wrap events-celebration" aria-labelledby="events-celebration-title">
-        <div className="events-celebration-photo">
-          <Image src={eventPhotos.celebration} alt={text.celebrationPhoto} fill
-            sizes="(max-width: 767px) 100vw, 45vw" />
-        </div>
-        <div className="events-celebration-copy">
-          <h2 id="events-celebration-title">{text.celebration.title}</h2>
-          <p>{text.celebration.description}</p>
-          <ContactLink label={text.celebration.action} />
+      <section className="events-celebration" aria-labelledby="events-celebration-title">
+        <div className="section-wrap events-celebration-inner">
+          <div className="events-celebration-photo">
+            <Image src={eventPhotos.celebration} alt={text.celebrationPhoto} fill
+              sizes="(max-width: 767px) 100vw, 420px" />
+          </div>
+          <div className="events-celebration-copy">
+            <h2 id="events-celebration-title">{text.celebration.title}</h2>
+            <p>{text.celebration.description}</p>
+            <ContactLink label={text.celebration.action} />
+          </div>
         </div>
       </section>
       <section className="events-capacity" aria-labelledby="events-capacity-title">
