@@ -5,15 +5,10 @@ import { useState } from "react";
 import { getGallery } from "../data/gallery";
 import { whatsapp } from "../data/hotel";
 
-const eventPhotos = {
-  celebration: "/organized_photos/events/LoveorAnniversaryOrBirthdayDecorationServices.jpeg",
-};
-
 const copy = {
   es: {
     title: "Reuniones y eventos",
     intro: "Organiza una reunión de trabajo o celebra una ocasión especial en Hotel BlueThree Chancay. Cuéntanos qué tienes en mente para consultar espacios, servicios y cotizaciones.",
-    celebrationPhoto: "Habitación decorada para una celebración en Hotel BlueThree Chancay",
     options: "Planifica tu evento",
     venueFacts: ["Salón de reuniones", "Habitaciones para huéspedes", "Montaje más amplio", "Espacio total para eventos"],
     cards: [
@@ -28,7 +23,6 @@ const copy = {
   en: {
     title: "Meetings and events",
     intro: "Plan a business meeting or celebrate a special occasion at Hotel BlueThree Chancay. Tell us what you have in mind and ask about venues, services, and pricing.",
-    celebrationPhoto: "Guest room decorated for a celebration at Hotel BlueThree Chancay",
     options: "Plan your event",
     venueFacts: ["Meeting room", "Guest rooms", "Largest room setup", "Total event space"],
     cards: [
@@ -63,7 +57,14 @@ function ContactLink({ label }: { label: string }) {
 export default function EventsOverview({ language }: { language: keyof typeof copy }) {
   const text = copy[language];
   const es = language === "es";
-  const photos = getGallery(language, []).filter(photo => photo.category === "events" && !photo.decorated);
+  const gallery = getGallery(language, []);
+  const photos = gallery.filter(photo => photo.category === "events" && !photo.decorated);
+  const celebrationPhotos = gallery.filter(photo => photo.decorated).reverse();
+  const [activeCelebration, setActiveCelebration] = useState(0);
+  const celebrationPhoto = celebrationPhotos[activeCelebration];
+  const moveCelebration = (offset: number) => setActiveCelebration(current =>
+    (current + offset + celebrationPhotos.length) % celebrationPhotos.length
+  );
   const [activePhoto, setActivePhoto] = useState(0);
   const [areaUnit, setAreaUnit] = useState<"m²" | "ft²">("m²");
   const photo = photos[activePhoto];
@@ -132,9 +133,16 @@ export default function EventsOverview({ language }: { language: keyof typeof co
       </section>
       <section className="events-celebration" aria-labelledby="events-celebration-title">
         <div className="section-wrap events-celebration-inner">
-          <div className="events-celebration-photo">
-            <Image src={eventPhotos.celebration} alt={text.celebrationPhoto} fill
-              sizes="(max-width: 767px) 100vw, 420px" />
+          <div className="events-celebration-carousel" role="group" aria-label={es ? "Fotos de celebraciones" : "Celebration photos"}>
+            <div className="events-celebration-photo">
+              <Image key={celebrationPhoto.src} src={celebrationPhoto.src} alt={celebrationPhoto.name} fill
+                sizes="(max-width: 432px) 100vw, 360px" />
+            </div>
+            <div className="events-celebration-controls">
+              <button type="button" onClick={() => moveCelebration(-1)} aria-label={es ? "Foto anterior de celebraciones" : "Previous celebration photo"}>‹</button>
+              <span aria-live="polite">{activeCelebration + 1} / {celebrationPhotos.length}<span className="sr-only"> · {celebrationPhoto.name}</span></span>
+              <button type="button" onClick={() => moveCelebration(1)} aria-label={es ? "Siguiente foto de celebraciones" : "Next celebration photo"}>›</button>
+            </div>
           </div>
           <div className="events-celebration-copy">
             <h2 id="events-celebration-title">{text.celebration.title}</h2>
