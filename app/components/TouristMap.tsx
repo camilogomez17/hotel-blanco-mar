@@ -32,6 +32,7 @@ function TouristMarkers({ stops, en, requested, onSelect }: MapProps) {
     if (!marker) return;
     map.setView(marker.getLatLng(), requested.number === 7 ? 14 : 17, { animate: false });
     marker.openPopup();
+    marker.getPopup()?.getElement()?.scrollIntoView({ block: "nearest" });
   }, [map, requested]);
 
   return stops.map(stop => {

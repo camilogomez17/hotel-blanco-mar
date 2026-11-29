@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { getTouristStops } from "../data/touristGuide";
 import "./TouristGuide.css";
 
@@ -15,12 +15,10 @@ export default function TouristGuide({ language }: { language: "es" | "en" }) {
   const stops = getTouristStops(language);
   const [active, setActive] = useState<number | null>(null);
   const [requested, setRequested] = useState<{ number: number } | null>(null);
-  const mapPanel = useRef<HTMLDivElement>(null);
 
   function showOnMap(number: number) {
     setActive(number);
     setRequested({ number });
-    mapPanel.current?.scrollIntoView({ block: "nearest" });
   }
 
   return (
@@ -28,7 +26,7 @@ export default function TouristGuide({ language }: { language: "es" | "en" }) {
       <h2 id="tourist-attractions">{en ? "Tourist attractions near the hotel" : "Lugares turísticos cerca del hotel"}</h2>
       <p>{en ? "Explore Chancay and its surroundings from Hotel BlueThree." : "Descubra Chancay y sus alrededores desde Hotel BlueThree."}</p>
       <div className="tourist-guide-layout">
-        <div ref={mapPanel} className="tourist-map-panel" role="region" aria-label={en ? "Interactive map of Chancay" : "Mapa interactivo de Chancay"}>
+        <div className="tourist-map-panel" role="region" aria-label={en ? "Interactive map of Chancay" : "Mapa interactivo de Chancay"}>
           <TouristMap stops={stops} en={en} requested={requested} onSelect={setActive} />
         </div>
         <ol className="tourist-stop-list" role="list">

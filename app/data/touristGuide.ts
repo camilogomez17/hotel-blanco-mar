@@ -1,5 +1,5 @@
 import type { LatLngTuple } from "leaflet";
-import { drivingRoutes, formatDrivingDistance } from "./location";
+import { airportDistance, drivingRoutes, formatDrivingDistance } from "./location";
 
 export const hotelPosition: LatLngTuple = [-11.5453985, -77.2588947];
 
@@ -88,6 +88,9 @@ const attractionLocations: LatLngTuple[] = [
   [-11.41037, -77.38866],
 ];
 
+// E1 short-stay parking at the current terminal, OpenStreetMap way 1309877712.
+const airportPosition: LatLngTuple = [-12.03136, -77.11443];
+
 const colors = ["#253a92", "#ac460b", "#6724a0", "#886000", "#426a20", "#006796", "#9a317d", "#b32530"];
 
 export function getTouristStops(language: "es" | "en") {
@@ -101,6 +104,17 @@ export function getTouristStops(language: "es" | "en") {
     color: colors[0],
     mapNote: null,
     directions: "https://www.google.com/maps/dir/?api=1&destination=" + hotelPosition.join(","),
+  };
+
+  const airport = {
+    number: attractions.length + 2,
+    name: en ? "Jorge Chávez International Airport (LIM)" : "Aeropuerto Internacional Jorge Chávez (LIM)",
+    description: en ? "Access the passenger terminal in Callao via Avenida Morales Duárez." : "Acceso al terminal de pasajeros en el Callao por la avenida Morales Duárez.",
+    details: en ? `About ${formatDrivingDistance(airportDistance, language)} by road` : `Aproximadamente ${formatDrivingDistance(airportDistance, language)} por carretera`,
+    position: airportPosition,
+    color: "#245653",
+    mapNote: en ? "Marker shows the E1 passenger parking area." : "El marcador indica el estacionamiento E1 del terminal.",
+    directions: `https://www.google.com/maps/dir/?api=1&origin=${hotelPosition.join(",")}&destination=${airportPosition.join(",")}&travelmode=driving`,
   };
 
   return [hotel, ...attractions.map(([esName, enName, esDescription, enDescription, route, esPrice, enPrice], index) => {
@@ -125,7 +139,7 @@ export function getTouristStops(language: "es" | "en") {
           : null,
       directions: approximate ? null : `https://www.google.com/maps/dir/?api=1&origin=${hotelPosition.join(",")}&destination=${position.join(",")}&travelmode=driving`,
     };
-  })];
+  }), airport];
 }
 
 export type TouristStop = ReturnType<typeof getTouristStops>[number];
