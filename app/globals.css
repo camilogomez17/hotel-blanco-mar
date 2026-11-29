@@ -1263,7 +1263,7 @@ img,video,iframe{max-width:100%}
 .site-footer .footer-help .hotel-information-contact-actions .button{font-size:12px;min-height:32px;padding:7px 12px}
 
 /* Alternating page bands: count major content blocks, not nested cards or controls. */
-main:is(.template-page,.hotel-location-page,.blue-rooms-page) > :nth-child(odd of section, .hotel-overview-split),
+main:is(.template-page,.hotel-location-page,.blue-rooms-page):where(:not(.cafe-page)) > :nth-child(odd of section, .hotel-overview-split),
 main.services-page > .services-page-banner,
 main.services-page .hotel-policies-page > .featured-amenities,
 main.services-page .hotel-policies-page > .for-your-stay,
@@ -1273,7 +1273,7 @@ main.template-page .hotel-policies-page > .featured-amenities{
   box-shadow:0 0 0 100vmax var(--page-band);
   clip-path:inset(0 -100vmax);
 }
-main:is(.template-page,.hotel-location-page,.blue-rooms-page) > :nth-child(even of section, .hotel-overview-split),
+main:is(.template-page,.hotel-location-page,.blue-rooms-page):where(:not(.cafe-page)) > :nth-child(even of section, .hotel-overview-split),
 main.services-page .hotel-policies-page > .hotel-amenities,
 main.services-page > .hotel-information-policies,
 main.template-page .hotel-policies-page > .hotel-amenities,
@@ -1398,6 +1398,9 @@ main .button-outline:hover{background:var(--ref-panel)}
 main h1, main h2 { text-transform: capitalize; }
 
 /* Café page: centered introduction, alternating overview band and existing menu. */
+main.cafe-page {
+  background-color: #fff;
+}
 main.cafe-page > .cafe-hero {
   position: relative;
   width: 100%;
