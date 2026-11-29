@@ -88,7 +88,14 @@
     gap: clamp(24px, 3vw, 40px);
   }
   .tourist-map-panel {
-    position: sticky;
-    top: 110px;
+    position: relative;
+    align-self: stretch;
+  }
+  .tourist-map-panel .tourist-map,
+  .tourist-map-loading {
+    /* Let the list size the grid row, then fill the map column. */
+    position: absolute;
+    inset: 0;
+    height: 100%;
   }
 }

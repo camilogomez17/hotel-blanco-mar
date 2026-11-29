@@ -19,6 +19,12 @@ function TouristMarkers({ stops, en, requested, onSelect }: MapProps) {
   const [zoom, setZoom] = useState(11);
   const map = useMapEvents({ zoomend: () => setZoom(map.getZoom()) });
 
+  useEffect(() => {
+    const observer = new ResizeObserver(() => map.invalidateSize({ debounceMoveend: true }));
+    observer.observe(map.getContainer());
+    return () => observer.disconnect();
+  }, [map]);
+
   // A new request lets guests reopen the same popup after closing it.
   useEffect(() => {
     if (!requested) return;
