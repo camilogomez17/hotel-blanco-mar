@@ -52,8 +52,18 @@ function MenuSection({ title, note, items }: { title: string; note?: string; ite
 }
 
 export default function Gastronomia() {
-  return <main className="template-page">
-    <section className="template-page-hero"><p className="eyebrow">HOTEL BLUETHREE CHANCAY</p><h1>Cafetería</h1><p>Descubre el menú de Cafetería BlueThree. Desayunos, jugos y bebidas para acompañar tu estadía.</p></section>
+  return <main className="template-page cafe-page">
+    <section className="cafe-overview-heading section-wrap"><h1>Cafetería y bebidas</h1><p>Descubre el menú de Cafetería BlueThree. Desayunos, jugos y bebidas para acompañar tu estadía.</p></section>
+    <section className="cafe-overview-band" aria-label="Desayuno y servicios de cafetería">
+      <div className="section-wrap cafe-overview-grid">
+        <div><h2>Desayuno</h2>
+          <dl><div><dt>Precio:</dt><dd>Incluido en la tarifa de habitación</dd></div><div><dt>Detalles:</dt><dd>Consulta las opciones de desayuno en nuestra carta.</dd></div></dl>
+        </div>
+        <div><h2>Servicios y comodidades para comer</h2>
+          <ul><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>Cafetería</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>Servicio a la habitación</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>Dietas especiales (vegetarianas, veganas, etc.)</span></li></ul>
+        </div>
+      </div>
+    </section>
     <section className="section-wrap cafe-menu" aria-label="Menú de Cafetería BlueThree">
       <div className="cafe-menu-intro"><p className="eyebrow">MENÚ · CAFETERÍA BLUETHREE</p><h2>Descubre nuestra carta</h2><p>Precios expresados en soles peruanos (S/).</p></div>
       <div className="cafe-menu-grid">
