@@ -1,5 +1,8 @@
 "use client";
+
+import { expediaUrl, hotelsUrl } from "../data/hotel";
 import StayCalendar from "./StayCalendar";
+import HotelInformationContact from "./HotelInformationContact";
 import { useEffect, useState } from "react";
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
@@ -11,7 +14,6 @@ const linktree = "https://linktr.ee/bluethree";
 const mapsUrl = "https://www.google.com/maps/place/Hotel+BlueThree+Chancay+%7C+Hoteles+en+Chancay+%26+Huaral/@-11.5491071,-77.260408,15.39z/data=!4m9!3m8!1s0x91068921449d21a5:0x7351952174e4f1fe!5m2!4m1!1i2!8m2!3d-11.5453985!4d-77.2588947!16s%2Fg%2F11rsr5p47y?entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D";
 const address = "Residencial Buena Vista – Las Tres Pirámides, Chancay 15130, Perú";
 
-const socials = [["Instagram","https://www.instagram.com/hotelbluethreechancay/"],["Facebook","https://www.facebook.com/Hotelesenchancayhuaral/"],["TikTok","https://www.tiktok.com/@hotelbluethreechancay"]];
 
 const languageLabels = {es:"Español",en:"English"} as const;
 function LanguageChooser(){
@@ -66,12 +68,12 @@ export function SiteHeader() {
           </Link>
           <nav className={menuOpen ? "main-nav is-open" : "main-nav"} id="main-navigation" aria-label="Navegación principal">
             <Link href="/" onClick={() => setMenuOpen(false)}>Inicio</Link>
-            <a href="/informacion-del-hotel" onClick={() => setMenuOpen(false)}>Información de Hotel</a>
             <a href="/habitaciones" onClick={() => setMenuOpen(false)}>Habitaciones</a>
+            <a href="/informacion-del-hotel" onClick={() => setMenuOpen(false)}>Información de Hotel</a>
             <a href="/galeria" onClick={() => setMenuOpen(false)}>Galería</a>
             <a href="/ubicacion" onClick={() => setMenuOpen(false)}>Ubicación</a>
-            <a href="/gastronomia" onClick={() => setMenuOpen(false)}>Gastronomía</a>
-            <a href="/eventos" onClick={() => setMenuOpen(false)}>Reuniones y eventos</a>
+            <a href="/gastronomia" onClick={() => setMenuOpen(false)}>Cafetería</a>
+            <a href="/eventos" onClick={() => setMenuOpen(false)}>Eventos</a>
             <a href="/contacto" onClick={() => setMenuOpen(false)}>Contacto</a>
           </nav>
           <div className="header-actions">
@@ -111,40 +113,47 @@ export function SiteHeader() {
  </>;
 }
 export function SiteFooter() {
+ const pathname = usePathname().replace(/\/$/, "") || "/";
+ const home = "/";
+ const links = [["/","Inicio"],["/habitaciones","Habitaciones"],["/informacion-del-hotel","Información de Hotel"],["/galeria","Galería"],["/ubicacion","Ubicación"],["/gastronomia","Cafetería"],["/eventos","Eventos"],["/contacto","Contacto"]];
+ const current = links.find(([href]) => href === pathname);
+ const policy = pathname === "/politicas";
+ const pageLabel = current?.[1] ?? (policy ? "Políticas del hotel" : pathname.split("/").filter(Boolean).pop()?.replace(/-/g, " "));
  return (
       <footer className="site-footer">
+        <div className="footer-breadcrumbs">
+          <nav aria-label="Ruta de navegación" className="footer-breadcrumbs-inner">
+            <ol>
+              <li><a href="/ubicacion">Ubicación</a></li>
+              <li><span aria-hidden="true">/</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Peru">Perú</a></li>
+              <li><span aria-hidden="true">/</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Chancay%2C%20Huaral%2C%20Peru">Chancay</a></li>
+              <li><span aria-hidden="true">/</span><Link href={home} aria-current={pathname === home ? "page" : undefined}>Hotel BlueThree Chancay</Link></li>
+              {pathname !== home && pageLabel && <li><span aria-hidden="true">/</span><span aria-current="page">{pageLabel}</span></li>}
+            </ol>
+          </nav>
+        </div>
         <div className="footer-inner">
+          <div className="footer-split">
+          <div className="footer-help">
+            <h2>¿En qué podemos ayudar?</h2>
+            <HotelInformationContact language="es" />
+          </div>
           <div className="footer-main">
-            <div className="footer-about">
-              <Link className="brand footer-brand" href="/" aria-label="Hotel BlueThree, volver al inicio">
-                <Image className="brand-logo" src="/organized_photos/brand/logo2.jpeg" alt="" width={88} height={88} onError={(event) => { event.currentTarget.style.display = "none"; event.currentTarget.nextElementSibling?.classList.remove("brand-fallback-hidden"); }} /><span className="brand-mark brand-fallback-hidden" aria-hidden="true">B<span>3</span></span>
-                
-              </Link>
-              <p>Descubre Chancay. Descansa en BlueThree.</p>
-              <address>{address}</address>
-              <Link className="footer-map-link" href="/ubicacion" target="_blank" rel="noopener noreferrer">Ver ubicación ↗</Link>
+            <div className="footer-column">
+
+              {links.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
             </div>
             <div className="footer-column">
-              <h3>Explora</h3>
-              <Link href="/habitaciones">Habitaciones y suites</Link>
-              <Link href="/informacion-del-hotel">Información de Hotel</Link>
-              <Link href="/galeria">Galería</Link>
-              <Link href="/gastronomia">Gastronomía</Link>
-              <Link href="/eventos">Eventos</Link>
-              <Link href="/ubicacion">Ubicación</Link>
-            </div>
-            <div className="footer-column">
-              <h3>Tu estadía</h3>
-              <a href="/contacto">Contacto</a>
+
               <a href={tripAdvisor} target="_blank" rel="noopener noreferrer">Reservar en Tripadvisor ↗</a>
               <a href="https://www.booking.com/searchresults.html?aid=390156&amp;label=duc511jc-10CAsosQFCE3RyZXMtYXJib2xlcy1henVsZXNIM1gDaKcCiAEBmAEzuAEHyAEP2AED6AEB-AEBiAIBqAIBuAKmhYjYBsACAdICJGVlNTI4NjhkLTY0YTUtNDg3MS1hZGRlLWI3ZTEwYTE5YWVlZtgCAeACAQ&amp;redirected=1&amp;city=-341519&amp;highlighted_hotels=15241340&amp;hlrd=user_sh&amp;source=hotel&amp;keep_landing=1" target="_blank" rel="noopener noreferrer">Reservar en Booking.com ↗</a>
+              <a href={expediaUrl} target="_blank" rel="noopener noreferrer">Reservar en Expedia ↗</a>
+              <a href={hotelsUrl} target="_blank" rel="noopener noreferrer">Reservar en Hotels.com ↗</a>
               <a href={linktree} target="_blank" rel="noopener noreferrer">Consultar al hotel ↗</a>
               <a href="/politicas">Políticas del hotel</a>
             </div>
-            <div className="footer-column">
-              <h3>Síguenos</h3>
-              {socials.map(([name, href]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}
-            </div>
+            
+          </div>
           </div>
           <div className="footer-bottom">
             <Link href="/">Volver arriba ↑</Link>

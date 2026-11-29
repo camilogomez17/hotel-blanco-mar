@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { whatsapp } from "../data/hotel";
+import CafeOverview from "../../components/CafeOverview";
+import { whatsapp } from "../../data/hotel";
 
 export const metadata: Metadata = {
-  title: "Dining | Hotel BlueThree Chancay",
+  title: "Café | Hotel BlueThree Chancay",
   description: "Explore the BlueThree Café menu: breakfasts, natural juices, drinks and more.",
 };
 
@@ -43,30 +44,33 @@ const alcoholicDrinks = [
 type MenuItem = { name: string; description?: string; portion?: string; price?: string };
 function MenuSection({ title, note, items }: { title: string; note?: string; items: MenuItem[] }) {
   return <section className="cafe-menu-section">
-    <div className="cafe-menu-section-head"><h3>{title}</h3>{note && <p>{note}</p>}</div>
+    <div className="cafe-menu-section-head"><h4>{title}</h4>{note && <p>{note}</p>}</div>
     <div className="cafe-menu-items">{items.map(item => <div className="cafe-menu-item" key={item.name}>
-      <div className="cafe-menu-item-main"><div className="cafe-menu-item-title"><h4>{item.name}</h4>{item.portion && <span>{item.portion}</span>}</div>{item.description && <p>{item.description}</p>}</div>
+      <div className="cafe-menu-item-main"><div className="cafe-menu-item-title"><h5>{item.name}</h5>{item.portion && <span>{item.portion}</span>}</div>{item.description && <p>{item.description}</p>}</div>
       {item.price && <strong className="cafe-menu-price">S/ {item.price}</strong>}
     </div>)}</div>
   </section>;
 }
 
 export default function Gastronomia() {
-  return <main className="template-page">
-    <section className="template-page-hero"><p className="eyebrow">HOTEL BLUETHREE CHANCAY</p><h1>Dining</h1><p>Discover the BlueThree Café menu: breakfasts, juices and drinks to enjoy during your stay.</p></section>
+  return <main className="template-page cafe-page">
+    <CafeOverview language="en" />
     <section className="section-wrap cafe-menu" aria-label="BlueThree Café menu">
       <div className="cafe-menu-intro"><p className="eyebrow">MENU · BLUETHREE CAFÉ</p><h2>Explore our menu</h2><p>Prices in Peruvian soles (S/).</p></div>
       <div className="cafe-menu-grid">
         <div className="cafe-menu-column">
-          <div className="cafe-menu-breakfast">
-            <MenuSection title="1 · Breakfast included per person" items={breakfast}/>
-            <MenuSection title="2 · Breakfast included per person" items={[{name:"Coffee",portion:"1 cup"},{name:"Oatmeal",portion:"1 cup"}]}/>
-          </div>
-          <MenuSection title="Drinks" items={drinks}/>
+          <section className="cafe-menu-included-items" aria-labelledby="cafe-included-breakfast">
+            <h3 className="cafe-menu-group-title" id="cafe-included-breakfast">Included Breakfast</h3>
+            <MenuSection title="Breakfast sandwiches" items={breakfast}/>
+            <MenuSection title="Coffee and oatmeal" items={[{name:"Coffee",portion:"1 cup"},{name:"Oatmeal",portion:"1 cup"}]}/>
+          </section>
+          <h3 className="cafe-menu-group-title">À la carte dishes</h3>
+          <MenuSection title="Omelettes" note="Served with bread, butter and jam." items={meals}/>
+          <MenuSection title="Fresh juices" items={juices}/>
         </div>
         <div className="cafe-menu-column">
-          <MenuSection title="Fresh juices" items={juices}/>
-          <MenuSection title="Omelettes" note="Served with bread, butter and jam." items={meals}/>
+          <h3 className="cafe-menu-group-title">Beverages</h3>
+          <MenuSection title="Soft drinks & water" items={drinks}/>
           <MenuSection title="Alcoholic beverages" items={alcoholicDrinks}/>
         </div>
       </div>

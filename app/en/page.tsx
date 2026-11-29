@@ -3,12 +3,13 @@
 import BlueThreeBenefits from "../components/BlueThreeBenefits";
 import HomeDiningFeature from "../components/HomeDiningFeature";
 import HomeFaq from "../components/HomeFaq";
-import HomeLocation from "../components/HomeLocation";
+import TouristGuide from "../components/TouristGuide";
 
 import { useState } from "react";
 import { ServicesGrid } from "./components/ServicesGrid";
 import PolicyTabs from "../components/PolicyTabs";
 
+import HomeRoomCards from "../components/HomeRoomCards";
 import Image from 'next/image'
 
 const photos = [
@@ -34,19 +35,6 @@ const photos = [
   },
 ];
 
-const salesPhotos = [
-  { src: "/organized_photos/rooms/StandardRoom.jpeg", alt: "Standard room", title: "Standard room" },
-  { src: "/organized_photos/rooms/JuniorSuite.jpeg", alt: "Junior suite", title: "Junior suite" },
-  { src: "/organized_photos/rooms/DeluxeJuniorSuite.jpeg", alt: "Deluxe junior suite", title: "Deluxe junior suite" },
-  { src: "/organized_photos/rooms/DeluxeSuiteTwoBed.jpeg", alt: "Deluxe suite with two beds", title: "Deluxe suite" },
-  { src: "/organized_photos/rooms/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg", alt: "Double room with jacuzzi and balcony", title: "Double room with jacuzzi" },
-  { src: "/organized_photos/rooms/GardenViewRoomWithJacuzzi.jpeg", alt: "Room with jacuzzi and garden view", title: "Garden view" },
-  { src: "/organized_photos/rooms/JacuzziBalconyGardenViewSuite.jpeg", alt: "Suite with jacuzzi, balcony and garden view", title: "Suite with balcony" },
-  { src: "/organized_photos/rooms/JacuzziBalconyRoomPanoramicView.jpeg", alt: "Room with jacuzzi, balcony and panoramic view", title: "Panoramic view" },
-  { src: "/organized_photos/rooms/JacuzziRoomGardenView.jpeg", alt: "Room with jacuzzi and garden", title: "Garden suite" },
-];
-
-const roomPhotos = salesPhotos;
 const tripAdvisor = "https://www.tripadvisor.com/Hotel_Review-g2336594-d24005682-Reviews-Hotel_BlueThree_Chancay-Chancay_Lima_Region.html"
 
 function BookingLinks({ compact = false }: { compact?: boolean }) {
@@ -138,14 +126,14 @@ export default function Home() {
       <div className="hotel-overview-info">
       <section className="filmstrip-intro" aria-label="About Hotel BlueThree">
         <h2>Hotel BlueThree Chancay</h2>
-        <p>Our hotel is 10 minutes away from Chancay Beach. Enjoy your stay in Chancay, near attractions such as Chancay Castle, Chancay Municipal Museum, Eco Truly Park and Lachay National Reserve. Explore our rooms and suites, some featuring a jacuzzi, balcony/panoramic views, prices with breakfast included, taxi services with private transport, corporate events, and decorations for hotel rooms.</p><div className="home-intro-actions"><a className="button button-dark" href="/en/rooms">Explore rooms</a><a className="button button-outline" href="/en/location">View location</a></div>
+        <p>Our hotel is 6 minutes away from Chancay Beach. Enjoy your stay in Chancay, near attractions such as Chancay Castle, Chancay Municipal Museum, Eco Truly Park and Lachay National Reserve. Explore our rooms and suites, some featuring a jacuzzi, balcony/panoramic views, prices with breakfast included, taxi services with private transport, corporate events, and decorations for hotel rooms.</p><div className="home-intro-actions"><a className="button button-dark" href="/en/rooms">Explore rooms</a><a className="button button-outline" href="/en/location">View location</a></div>
       </section>
 
       </div>
       <section className="services-section" id="servicios"><ServicesGrid /></section>
       </div>
 
-      <section className="intro section-wrap" id="habitaciones">
+      <section className="intro section-wrap">
         <div className="intro-label"><span className="rule" /> HOTEL BLUETHREE CHANCAY</div>
         <div className="intro-copy">
           <h1>Discover Chancay.<br/><em>Relax</em> at BlueThree.</h1>
@@ -163,38 +151,21 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="rooms-section section-wrap">
-        <div className="section-heading"><div><p className="eyebrow">ROOMS AND SUITES</p><h2>Find your space<br/>to <em>unwind.</em></h2></div><p>Browse photos of the available rooms.</p></div>
-        <div className="room-grid" aria-label="Available rooms and suites">
-          {roomPhotos.map((photo) => (
-            <article className="room-card" key={photo.src}>
-              <Image width={1200} height={800} src={photo.src} alt={photo.alt} loading="lazy" />
-              <div className="room-card-content">
-                <h3>{photo.title}</h3>
-                <a className="room-details-link" href="/en/rooms">View room details</a>
-                <div className="room-card-spacer" />
-                <a className="room-book-button" href="https://api.whatsapp.com/message/IPFK3E5CKTNGK1?autoload=1&app_absent=0" target="_blank" rel="noopener noreferrer">Check availability</a>
-                <p className="room-rate-note">Confirm rates, occupancy and amenities directly with the hotel.</p>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="room-more"><a className="room-explore-button" href="/en/rooms">Explore all rooms</a></div>
-      </section>
+      <HomeRoomCards language="en" />
 
       <BlueThreeBenefits language="en" />
 
       <section className="home-policies-section section-wrap" id="politicas">
-        <div className="section-heading"><div><p className="eyebrow">BEFORE YOUR ARRIVAL</p><h2>Information<br/>and <em>policies.</em></h2></div><p>Review fees, family policies, parking, pets, smoking and Wi-Fi before booking.</p></div>
+        <div className="section-heading"><h2>Policies</h2></div>
         <PolicyTabs language="en" />
-        <div className="home-policies-more"><a className="room-explore-button" href="/en/policies">View all policies ↗</a></div>
+        <div className="home-policies-more"><a className="button button-dark" href="/en/policies">View all policies</a></div>
       </section>
 
       <HomeDiningFeature language="en" />
 
       <section className="bluethree-events" aria-labelledby="bluethree-events-heading"><div className="bluethree-events-inner"><h2 id="bluethree-events-heading">Meetings and events</h2><p>Plan your next meeting, celebration, or special occasion at BlueThree in Chancay. Contact our team to discuss available spaces, event arrangements, and options for your group.</p><a href="/en/contact" className="bluethree-events-button">Plan an Event</a></div></section>
 
-      <HomeLocation language="en" />
+      <TouristGuide variant="home" language="en" />
       <HomeFaq language="en" />
 
     </main>

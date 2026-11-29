@@ -5,18 +5,18 @@ import { useState } from "react";
 type Language = "es" | "en";
 const policyContent = {
   es: [
-    { title: "Tarifas y cargos", icon: "S/", body: "Los precios se expresan en dólares estadounidenses (USD). Según la normativa peruana, se añade un IGV del 18 % a las facturas de residentes peruanos y de no residentes que permanezcan más de 60 días. El importe se cobra en el hotel y no está incluido en la tarifa anunciada. Las tasas aplicables pueden variar." },
-    { title: "Familias y niños", icon: "♧", body: "Los niños de hasta 12 años se alojan sin cargo adicional en la habitación de sus padres, compartiendo la cama con ellos." },
-    { title: "Estacionamiento", icon: "P", rows: [["Estacionamiento propio", "Gratuito"], ["Servicio de valet", "No disponible"], ["Carga de vehículos eléctricos", "No disponible"], ["Estacionamiento vigilado", "Disponible"], ["Estacionamiento techado", "No disponible"], ["Entradas y salidas múltiples", "No disponibles"], ["Información adicional", "Servicio las 24 horas"]] },
-    { title: "Mascotas", icon: "♧", body: "No se admiten mascotas." },
+    { title: "Tarifas y cargos", icon: "S/", body: "Los precios se expresan en Soles Peruanos." },
+    { title: "Familias y niños", icon: "♧", body: "Los niños de hasta 5 años se alojan sin cargo adicional en la habitación de sus padres, compartiendo la cama con ellos." },
+    { title: "Estacionamiento", icon: "P", rows: [["Estacionamiento propio", "Gratuito"], ["Servicio de valet", "Disponible"], ["Carga de vehículos eléctricos", "No disponible"], ["Estacionamiento vigilado", "Disponible"], ["Estacionamiento techado", "Disponible"], ["Entradas y salidas múltiples", "Disponible"], ["Información adicional", "Servicio las 24 horas"]] },
+    { title: "Mascotas", icon: "♧", body: "Sí se admiten mascotas." },
     { title: "Fumar", icon: "⊘", body: "Se puede aplicar una penalización por fumar en habitaciones para no fumadores." },
     { title: "Wi-Fi", icon: "⌁", body: "Wi-Fi gratuito en las habitaciones y en el vestíbulo." },
   ],
   en: [
-    { title: "Fees and charges", icon: "$", body: "All prices are quoted in USD. Under Peru's regulations, an 18% VAT is added to bills for Peruvian residents and non-residents staying longer than 60 days. This amount is charged at the hotel and is not included in the advertised rate. Applicable tax rates may change." },
-    { title: "Families and kids", icon: "♧", body: "Children up to 12 years old stay free in their parents' room when sharing a bed with their parents." },
-    { title: "Parking", icon: "P", rows: [["Self-parking", "Complimentary"], ["Valet parking", "Not available"], ["EV charging", "Not available"], ["Secured parking", "Available"], ["Covered parking", "Not available"], ["In/out privileges", "Not available"], ["Other parking information", "24-hour service"]] },
-    { title: "Pets", icon: "♧", body: "Pets are not allowed." },
+    { title: "Fees and charges", icon: "S/", body: "Prices are quoted in Peruvian soles." },
+    { title: "Families and kids", icon: "♧", body: "Children up to 5 years old stay free in their parents' room when sharing a bed with their parents." },
+    { title: "Parking", icon: "P", rows: [["Self-parking", "Complimentary"], ["Valet parking", "Available"], ["EV charging", "Not available"], ["Secured parking", "Available"], ["Covered parking", "Available"], ["In/out privileges", "Available"], ["Other parking information", "24-hour service"]] },
+    { title: "Pets", icon: "♧", body: "Pets are allowed." },
     { title: "Smoking", icon: "⊘", body: "A penalty may apply for smoking in non-smoking rooms." },
     { title: "Wi-Fi", icon: "⌁", body: "Free Wi-Fi in guest rooms and the lobby." },
   ],

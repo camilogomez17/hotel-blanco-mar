@@ -1,0 +1,111 @@
+.tourist-guide {
+  padding-block: 48px;
+}
+.tourist-guide h2 {
+  color: var(--blue-dark);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.tourist-guide-layout {
+  display: grid;
+  gap: 24px;
+  margin-top: 20px;
+}
+.tourist-map-panel {
+  min-width: 0;
+  align-self: start;
+  overflow: hidden;
+  border: 1px solid #d5dfe8;
+  border-radius: 10px;
+  background: #e8edf2;
+  scroll-margin-top: 100px;
+}
+.tourist-map-panel .tourist-map,
+.tourist-map-loading {
+  height: clamp(350px, 58vw, 560px);
+}
+.tourist-stop-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tourist-stop {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid #d5dfe8;
+}
+.tourist-stop.is-active {
+  background: #e8f1f8;
+}
+.tourist-stop h3 {
+  color: var(--blue-dark);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.tourist-stop p {
+  margin-block: 4px;
+  font-size: .9rem;
+}
+.tourist-details {
+  font-weight: 700;
+}
+.tourist-stop :is(a, button) {
+  display: inline-block;
+  padding-block: 6px;
+  margin-right: 14px;
+  color: var(--blue);
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.tourist-number {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid white;
+  border-radius: 50%;
+  color: white;
+  font: 700 14px/1 system-ui, sans-serif;
+}
+.tourist-marker .tourist-number {
+  box-shadow: 0 1px 4px #001e3966;
+}
+.tourist-marker .is-approximate {
+  border-style: dashed;
+}
+.tourist-guide-note {
+  margin-top: 16px;
+  font-size: .875rem;
+}
+@media (min-width: 800px) {
+  .tourist-guide--home .tourist-stop-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+  .tourist-guide--home .tourist-stop {
+    align-content: start;
+  }
+  .tourist-guide--home :is(.tourist-map-panel .tourist-map, .tourist-map-loading) {
+    height: clamp(350px, 32vw, 480px);
+  }
+  .tourist-guide--location .tourist-guide-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 3vw, 40px);
+  }
+  .tourist-guide--location .tourist-map-panel {
+    position: relative;
+    align-self: stretch;
+  }
+  .tourist-guide--location :is(.tourist-map-panel .tourist-map, .tourist-map-loading) {
+    /* Let the list size the grid row, then fill the map column. */
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+}

@@ -1,32 +1,31 @@
 "use client";
 
 import { useState } from "react";
-import { rooms, tripAdvisor, whatsapp } from "../data/hotel";
-import Image from 'next/image'
+import { rooms, whatsapp } from "../data/hotel";
+import { roomTranslations } from "../data/roomTranslations";
 
-const translations: Record<string, string> = {
-  "Habitación estándar": "Standard room", "Suite junior": "Junior suite", "Junior suite deluxe": "Deluxe junior suite",
-  "Suite deluxe": "Deluxe suite", "Jacuzzi con dos camas, balcón y vista panorámica": "Two-bed room with jacuzzi, balcony and panoramic view",
-  "Jacuzzi tántrica con vista al jardín": "Garden-view jacuzzi room",
-  "Jacuzzi y balcón con vista al jardín": "Jacuzzi room with garden-view balcony",
-  "Jacuzzi y balcón con vista panorámica": "Jacuzzi room with panoramic balcony",
-  "2 personas": "2 guests", "1 cama de 2 plazas": "1 double bed", "1 cama de 2½ plazas": "1 large double bed",
-  "1 cama de 1½ plazas": "1 single bed", "Smart TV 32 pulgadas": "32-inch Smart TV", "Smart TV 42 pulgadas": "42-inch Smart TV",
-  "Aire acondicionado": "Air conditioning", "Calefacción": "Heating", "Minibar": "Minibar",
-  "Intercomunicador": "Intercom", "Plancha": "Iron", "Jarra eléctrica": "Electric kettle",
-  "Secadora de pelo": "Hair dryer", "Champú y jabón": "Shampoo and soap", "Toallas": "Towels",
-  "No fumar": "Non-smoking", "Estacionamiento incluido": "Parking included", "Escritorio": "Desk",
-  "Caja fuerte": "Safe", "Silla tántrica": "Tantric chair", "Vista al jardín": "Garden view",
-  "Balcón y vista panorámica": "Balcony and panoramic view", "Balcón con vista al jardín": "Garden-view balcony",
-  "Toallas y batas": "Towels and robes"
-};
+const mapsUrl = "https://www.google.com/maps/search/?api=1&query=Hotel%20BlueThree%20Chancay";
+import Image from 'next/image'
 
 export default function RoomsCatalog({ language = "es" }: { language?: "es" | "en" }) {
   const en = language === "en";
   const [category, setCategory] = useState("all");
-  const tabs = [{id:"all",es:"Todas",en:"All"},{id:"guest",es:"Habitaciones",en:"Guest rooms"},{id:"suites",es:"Suites",en:"Suites"},{id:"accessible",es:"Accesibles",en:"Accessible"}];
-  const visibleRooms = rooms.filter(room => category === "all" || (category === "accessible" ? room.features.some(feature => /accesible|movilidad reducida/i.test(feature)) : category === "suites" ? /suite/i.test(room.name) : !/suite/i.test(room.name)));
-  const tr = (s: string) => en ? (translations[s] ?? s) : s;
+  const tabs = [{id:"all",es:"Todas",en:"All"},{id:"guest",es:"Habitaciones con jacuzzi",en:"Jacuzzi rooms"},{id:"suites",es:"Suites",en:"Suites"},{id:"double",es:"Dobles con jacuzzi",en:"Double rooms with jacuzzi"}];
+  const orderedRooms = [...rooms].reverse();
+  const balcony = orderedRooms.findIndex(room => room.src.endsWith('/JacuzziBalconyGardenViewSuite.jpeg'));
+  const tantric = orderedRooms.findIndex(room => room.src.endsWith('/JacuzziRoomGardenView.jpeg'));
+  if (balcony >= 0 && tantric >= 0) {
+    [orderedRooms[balcony], orderedRooms[tantric]] = [orderedRooms[tantric], orderedRooms[balcony]];
+  }
+  const visibleRooms = orderedRooms.filter(room => {
+    const isDouble = room.features.reduce((count, feature) => count + Number(feature.match(/^(\d+) camas?\b/i)?.[1] ?? 0), 0) >= 2;
+    const isSuite = /suite|deluxe junior/i.test(room.name);
+    if (category === "all") return true;
+    if (category === "double") return isDouble;
+    if (category === "suites") return isSuite && !isDouble;
+    return !isSuite && !isDouble;
+  });
+  const tr = (s: string) => en ? (roomTranslations[s] ?? s) : s;
   const commonFeatures = ["Wi-Fi", "No fumar", "Estacionamiento incluido", "Aire acondicionado", "Calefacción", "Minibar"]
     .filter(feature => rooms.length > 0 && rooms.every(room => room.features.includes(feature)))
     .map(feature => feature === "No fumar" ? (en ? "Non-smoking rooms" : "Habitaciones para no fumadores") : tr(feature));
@@ -69,20 +68,21 @@ export default function RoomsCatalog({ language = "es" }: { language?: "es" | "e
       </div>
       <div id="room-category-panel" role="tabpanel" aria-labelledby={"room-tab-" + category} tabIndex={0} className="section-wrap py-5">
         <p className="mb-4 text-sm" aria-live="polite">{en ? "Room options: " : "Opciones de alojamiento: "}{visibleRooms.length}</p>
-        {visibleRooms.length === 0 && <p className="py-8 text-center">{en ? "Contact the hotel to confirm accessibility options." : "Contacta al hotel para confirmar las opciones de accesibilidad."}</p>}
+        {visibleRooms.length === 0 && <p className="py-8 text-center">{en ? "No rooms in this category." : "No hay habitaciones en esta categoría."}</p>}
         <ul className="blue-rooms-list grid! grid-cols-1! gap-4! p-0! md:grid-cols-2! lg:grid-cols-3! xl:grid-cols-4!">
           {visibleRooms.map((room, index) => {
-            const highlights = room.features.filter(f => /personas|cama|Jacuzzi|Balcón|Vista|Escritorio|Minibar|Smart TV/.test(f)).slice(0, 4);
-            return <li key={room.src} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-[#d7e0e8] bg-white">
+            const highlights = [room.features.filter(f => /cama/i.test(f)).map(tr).join(" + "), ...room.features.filter(f => /personas|adultos|Aire acondicionado|Minibar/i.test(f) && !(room.src.includes("DoubleBedRoomJacuzzi") && f === "Minibar")).map(tr)].filter(Boolean);
+            return <li key={room.name + room.src} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-[#d7e0e8] bg-white">
               <Image width={1200} height={800} className="aspect-7/4 w-full object-cover" src={room.src} alt={tr(room.name)} loading={index < 2 ? "eager" : "lazy"} />
               <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
                 <h3 className="text-lg leading-snug font-bold">{tr(room.name)}</h3>
+                <p className="text-sm text-[#52616f]">{room.quantity} {en ? (room.quantity === 1 ? "unit" : "units") : (room.quantity === 1 ? "unidad" : "unidades")}</p>
                 <details className="mb-3">
                   <summary className="cursor-pointer py-1 text-sm font-semibold text-[#003b71] underline">{en ? "View room details" : "Ver detalles de la habitación"}</summary>
                   <p className="my-2 text-sm">{en ? tr(room.name) : room.description}</p>
                   <ul className="list-disc pl-5 text-sm">{room.features.map(feature => <li key={feature}>{tr(feature)}</li>)}</ul>
                 </details>
-                <ul className="mb-4 grid grid-cols-2 gap-x-4 gap-y-1 pl-4 text-sm text-[#52616f]">{highlights.map(feature => <li className="list-disc wrap-break-word" key={feature}>{tr(feature)}</li>)}</ul>
+                <ul className="mb-4 grid grid-cols-2 gap-x-4 gap-y-1 pl-4 text-sm text-[#52616f]">{highlights.map(feature => <li className="list-disc wrap-break-word" key={feature}>{feature}</li>)}</ul>
                 <a className="mt-auto block rounded bg-[#003b71] px-3 py-3 text-center text-sm font-bold text-white! hover:bg-[#002b55]" href={whatsapp} target="_blank" rel="noopener noreferrer">{en ? "Check availability" : "Consultar disponibilidad"}</a>
               </div>
             </li>;
@@ -90,6 +90,6 @@ export default function RoomsCatalog({ language = "es" }: { language?: "es" | "e
         </ul>
       </div>
     </section>
-    <footer className="section-wrap blue-rooms-footer"><a href={tripAdvisor} target="_blank" rel="noopener noreferrer">{en ? "View Hotel BlueThree on Tripadvisor ↗" : "Ver Hotel BlueThree en Tripadvisor ↗"}</a></footer>
+    <footer className="section-wrap blue-rooms-footer"><a href={mapsUrl} target="_blank" rel="noopener noreferrer">{en ? "View Hotel BlueThree On Google Maps ↗" : "Ver Hotel BlueThree En Google Maps ↗"}</a></footer>
   </main>;
 }

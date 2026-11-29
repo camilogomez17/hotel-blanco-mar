@@ -15,7 +15,7 @@ export default function HomeDiningFeature({ language }: { language: "es" | "en" 
         sizes="(max-width: 720px) 100vw, (max-width: 1200px) 50vw, 570px"
       />
       <div className="home-dining-feature-copy">
-        <h2 id="home-dining-heading">{es ? "Gastronomía y bebidas" : "Dining and drinks"}</h2>
+        <h2 id="home-dining-heading">{es ? "Cafetería y bebidas" : "Café and drinks"}</h2>
         <p>{es
           ? "Disfruta desayunos, jugos naturales y bebidas en Cafetería BlueThree."
           : "Enjoy breakfast, fresh juices, and drinks at BlueThree Café."}</p>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import HotelInformationContact from "../components/HotelInformationContact";
 import AdditionalPolicies from "../components/AdditionalPolicies";
 import HotelAmenities from "../components/HotelAmenities";
 import ForYourStay from "../components/ForYourStay";
@@ -27,6 +26,5 @@ export default function HotelInformationPage() {
       <h2 className="hotel-our-policies-heading" id="hotel-information-policies">Nuestras políticas</h2>
       <AdditionalPolicies language="es" />
     </section>
-    <HotelInformationContact language="es" />
   </main>;
 }

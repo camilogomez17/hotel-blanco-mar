@@ -1,6 +1,11 @@
 import { SiteHeader, SiteFooter } from "./components/SiteChrome";
 import type { Metadata } from "next";
 import "./globals.css";
+import { Noto_Sans, Roboto_Slab } from "next/font/google";
+
+const notoSans = Noto_Sans({ subsets: ["latin"], variable: "--font-noto-sans", display: "swap" });
+
+const hotelDisplay = Roboto_Slab({ subsets: ["latin"], weight: "900", variable: "--font-hotel-display", display: "swap", preload: false });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined);
 
@@ -39,7 +44,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es">
+    <html lang="es" className={`${notoSans.variable} ${hotelDisplay.variable}`}>
       <body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(hotelSchema).replace(/</g, "\\u003c") }} /><SiteHeader />{children}<SiteFooter /></body>
     </html>
   );

@@ -13,6 +13,7 @@ const labels = {
       dining: "Gastronomía",
       amenities: "Comodidades",
       events: "Eventos",
+      decorated: "Cuartos decorados",
     },
     filters: "Categorías de la galería",
     viewer: "Visor de fotografías",
@@ -30,6 +31,7 @@ const labels = {
       dining: "Dining",
       amenities: "Amenities",
       events: "Events",
+      decorated: "Decorated rooms",
     },
     filters: "Gallery categories",
     viewer: "Photo viewer",
@@ -42,7 +44,7 @@ const labels = {
 };
 
 const categories = [
-  "all", "hotel", "rooms", "dining", "amenities", "events",
+  "all", "hotel", "rooms", "dining", "amenities", "events", "decorated",
 ] as const;
 
 export function GalleryViewer({
@@ -54,10 +56,16 @@ export function GalleryViewer({
 }) {
   const [category, setCategory] = useState<GalleryCategory | "all">("all");
   const [selected, setSelected] = useState<number | null>(null);
+  useEffect(() => {
+    const sync = () => { if (window.location.hash === "#decorated") { setCategory("decorated"); setSelected(null); } };
+    const frame = requestAnimationFrame(sync);
+    window.addEventListener("hashchange", sync);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("hashchange", sync); };
+  }, []);
   const copy = labels[locale];
   const photos = category === "all"
     ? allPhotos
-    : allPhotos.filter((photo) => photo.category === category);
+    : allPhotos.filter((photo) => category === "decorated" ? photo.decorated : photo.category === category);
   const selectedPhoto = selected === null ? undefined : photos[selected];
 
   useEffect(() => {
@@ -79,7 +87,7 @@ export function GalleryViewer({
 
   return (
     <>
-      <div className="content-gallery-filters" role="group" aria-label={copy.filters}>
+      <div id="decorated" className="content-gallery-filters" role="group" aria-label={copy.filters}>
         {categories.map((id) => (
           <button
             key={id}

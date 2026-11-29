@@ -3,7 +3,7 @@
 import BlueThreeBenefits from "./components/BlueThreeBenefits";
 import HomeDiningFeature from "./components/HomeDiningFeature";
 import HomeFaq from "./components/HomeFaq";
-import HomeLocation from "./components/HomeLocation";
+import TouristGuide from "./components/TouristGuide";
 
 import { useState } from "react";
 import { ServicesGrid } from "./components/ServicesGrid";
@@ -119,7 +119,7 @@ export default function Home() {
       <div className="hotel-overview-info">
       <section className="filmstrip-intro" aria-label="Presentación de Hotel BlueThree">
         <h2>Hotel BlueThree Chancay</h2>
-        <p>Nuestro hotel está a 10 minutos de la playa de Chancay. Disfruta de una estadía en Chancay, cerca de atractivos como el Castillo de Chancay, el Museo Municipal de Chancay, Eco Truly Park y la Reserva Nacional de Lachay. Explora nuestras habitaciones y suites, algunas con jacuzzi, balcón, vistas panorámicas, precios con desayuno incluido, servicio de traslado con transporte privado, eventos corporativos, y servicio de decoraciones de habitaciones.</p><div className="home-intro-actions"><a className="button button-dark" href="/habitaciones">Explorar habitaciones</a><a className="button button-outline" href="/ubicacion">Ver ubicación</a></div>
+        <p>Nuestro hotel está a 6 minutos de la playa de Chancay. Disfruta de una estadía en Chancay, cerca de atractivos como el Castillo de Chancay, el Museo Municipal de Chancay, Eco Truly Park y la Reserva Nacional de Lachay. Explora nuestras habitaciones y suites, algunas con jacuzzi, balcón, vistas panorámicas, precios con desayuno incluido, servicio de traslado con transporte privado, eventos corporativos, y servicio de decoraciones de habitaciones.</p><div className="home-intro-actions"><a className="button button-dark" href="/habitaciones">Explorar habitaciones</a><a className="button button-outline" href="/ubicacion">Ver ubicación</a></div>
       </section>
 
       </div>
@@ -131,16 +131,16 @@ export default function Home() {
       <BlueThreeBenefits language="es" />
 
       <section className="home-policies-section section-wrap" id="politicas">
-        <div className="section-heading"><div><p className="eyebrow">ANTES DE TU LLEGADA</p><h2>Información<br/>y <em>políticas.</em></h2></div><p>Consulta tarifas, familias, estacionamiento, mascotas, fumar y Wi-Fi antes de reservar.</p></div>
+        <div className="section-heading"><h2>Políticas</h2></div>
         <PolicyTabs language="es" />
-        <div className="home-policies-more"><a className="room-explore-button" href="/politicas">Ver todas las políticas ↗</a></div>
+        <div className="home-policies-more"><a className="button button-dark" href="/politicas">Ver todas las políticas</a></div>
       </section>
 
       <HomeDiningFeature language="es" />
 
       <section className="bluethree-events" aria-labelledby="bluethree-events-heading"><div className="bluethree-events-inner"><h2 id="bluethree-events-heading">Reuniones y eventos</h2><p>Organiza tu próxima reunión, celebración u ocasión especial en BlueThree, Chancay. Comunícate con nuestro equipo para consultar los espacios disponibles, la organización y las opciones para tu grupo.</p><a href="/contacto" className="bluethree-events-button">Planificar un evento</a></div></section>
 
-      <HomeLocation language="es" />
+      <TouristGuide variant="home" language="es" />
       <HomeFaq language="es" />
 
     </main>

@@ -1,32 +1,29 @@
 import { whatsapp } from "../data/hotel";
+import { airportDistance, formatDrivingDistance, locationDescription, nearbyRoutes } from "../data/location";
 import HotelMap from './HotelMapLoader'
 
-const address = "Residencial Buena Vista – Las Tres Pirámides, Chancay 15130, Perú";
-const mapsUrl = "https://www.google.com/maps/dir/?api=1&destination=-11.5453985,-77.2588947";
+import TouristGuide from "./TouristGuide";
 
 export default function HotelLocation({ language = "es" }: { language?: "es" | "en" }) {
   const en = language === "en";
   return <main className="hotel-location-page">
-    <section className="section-wrap hotel-location-intro">
-      <p className="eyebrow">HOTEL BLUETHREE CHANCAY</p>
+    <section className="section-wrap hotel-location-intro" style={{ textAlign: "center" }}>
       <h1>{en ? "Location and transportation" : "Ubicación y transporte"}</h1>
-      <p>{address}</p>
-      <a href={mapsUrl} target="_blank" rel="noopener noreferrer">{en ? "Get directions ↗" : "Cómo llegar ↗"}</a>
     </section>
     <section className="hotel-location-wide">
       <div className="hotel-map-frame"><HotelMap language={language} /></div>
-      <p className="hotel-location-description">{en ? "Hotel BlueThree is located in Chancay, in the Buena Vista residential area near Las Tres Pirámides." : "Hotel BlueThree se encuentra en Chancay, en la zona residencial Buena Vista, cerca de Las Tres Pirámides."}</p>
+      <p className="hotel-location-description">{locationDescription[language]}</p>
       <div className="hotel-location-info">
         <section className="hotel-location-info-panel">
           <h2>{en ? "Parking" : "Estacionamiento"}</h2>
           <div className="hotel-location-panel-body">
             <dl className="hotel-location-facts">
               <div><dt>{en ? "Self-parking:" : "Estacionamiento propio:"}</dt><dd>{en ? "Complimentary" : "Gratuito"}</dd></div>
-              <div><dt>{en ? "Valet parking:" : "Servicio de valet:"}</dt><dd>{en ? "Confirm with hotel" : "Consultar al hotel"}</dd></div>
-              <div><dt>{en ? "EV charging:" : "Carga de vehículos eléctricos:"}</dt><dd>{en ? "Confirm with hotel" : "Consultar al hotel"}</dd></div>
-              <div><dt>{en ? "Secured:" : "Seguridad:"}</dt><dd>{en ? "Confirm with hotel" : "Consultar al hotel"}</dd></div>
-              <div><dt>{en ? "Covered:" : "Estacionamiento techado:"}</dt><dd>{en ? "Confirm with hotel" : "Consultar al hotel"}</dd></div>
-              <div><dt>{en ? "In/out privileges:" : "Entradas y salidas:"}</dt><dd>{en ? "Confirm with hotel" : "Consultar al hotel"}</dd></div>
+              <div><dt>{en ? "Valet parking:" : "Servicio de valet:"}</dt><dd>{en ? "Yes" : "Sí"}</dd></div>
+              <div><dt>{en ? "EV charging:" : "Carga de vehículos eléctricos:"}</dt><dd>{en ? "No" : "No"}</dd></div>
+              <div><dt>{en ? "Secured:" : "Seguridad:"}</dt><dd>{en ? "Yes" : "Sí"}</dd></div>
+              <div><dt>{en ? "Covered:" : "Estacionamiento techado:"}</dt><dd>{en ? "Yes" : "Sí"}</dd></div>
+              <div><dt>{en ? "In/out privileges:" : "Entradas y salidas:"}</dt><dd>{en ? "Yes" : "Sí"}</dd></div>
             </dl>
           </div>
         </section>
@@ -40,6 +37,7 @@ export default function HotelLocation({ language = "es" }: { language?: "es" | "
                   <strong>{en ? "Jorge Chávez International Airport (LIM)" : "Aeropuerto Internacional Jorge Chávez (LIM)"}</strong>
                 </div>
               </div>
+              <p>{formatDrivingDistance(airportDistance, language)} {en ? "by road to the passenger terminal (Av. Morales Duárez)" : "por carretera hasta el terminal de pasajeros (av. Morales Duárez)"}</p>
               <p>{en ? "Airport shuttle" : "Traslado al aeropuerto"}</p>
               <div className="hotel-location-airport-status">
                 <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -54,19 +52,18 @@ export default function HotelLocation({ language = "es" }: { language?: "es" | "
           <h2>{en ? "What's nearby" : "Lugares cercanos"}</h2>
           <div className="hotel-location-panel-body">
             <ul className="hotel-location-facts hotel-location-nearby">
-              {[
-                ["Castillo de Chancay", 16],
-                ["Museo Municipal de Chancay", 13],
-                ["Plaza de Armas de Chancay", 13],
-                ["Playa Chorrillos", 16],
-                ["Plaza de Armas de Huaral", 16],
-                ["Eco Truly Park", 26],
-              ].map(([name, minutes]) => <li key={name}><strong>{name}</strong><span>{en ? `${minutes} min drive` : `${minutes} min en auto`}</span></li>)}
+              {nearbyRoutes.map(({ name, distance, minutes }) => (
+                <li key={name}>
+                  <strong>{name}</strong>
+                  <span>{formatDrivingDistance(distance, language)} · {minutes} {en ? "min drive" : "min en auto"}</span>
+                </li>
+              ))}
             </ul>
-            <p className="hotel-location-nearby-note">{en ? "Approximate driving times; traffic may affect travel." : "Tiempos aproximados en auto; pueden variar según el tráfico."}</p>
+            <p className="hotel-location-nearby-note">{en ? "Approximate driving distances and times from the hotel." : "Distancias y tiempos aproximados en auto desde el hotel."}</p>
           </div>
         </section>
       </div>
     </section>
+    <TouristGuide language={language} />
   </main>;
 }

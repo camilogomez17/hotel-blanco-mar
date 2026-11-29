@@ -2,9 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { rooms, whatsapp } from "../data/hotel";
+import { roomTranslations } from "../data/roomTranslations";
+import Link from "next/link";
 import Image from 'next/image'
 
-export default function HomeRoomCards() {
+export default function HomeRoomCards({ language = "es" }: { language?: "es" | "en" }) {
+  const en = language === "en";
+  const roomPath = en ? "/en/rooms" : "/habitaciones";
+  const translate = (value: string) => en ? roomTranslations[value] ?? value : value;
   const [selected, setSelected] = useState<number | null>(null);
   useEffect(() => {
     if (selected === null) return;
@@ -13,28 +18,52 @@ export default function HomeRoomCards() {
     return () => window.removeEventListener("keydown", close);
   }, [selected]);
 
+  const orderedRooms = [...rooms].reverse();
+  const balcony = orderedRooms.findIndex(room => room.src.endsWith('/JacuzziBalconyGardenViewSuite.jpeg'));
+  const tantric = orderedRooms.findIndex(room => room.src.endsWith('/JacuzziRoomGardenView.jpeg'));
+  if (balcony >= 0 && tantric >= 0) {
+    [orderedRooms[balcony], orderedRooms[tantric]] = [orderedRooms[tantric], orderedRooms[balcony]];
+  }
+
   return (
-    <section className="home-room-showcase section-wrap" id="habitaciones" aria-labelledby="home-room-heading">
-      <h2 id="home-room-heading">Habitaciones y suites</h2>
-      <div className="home-room-cards" aria-label="Habitaciones y suites">
-        {rooms.map((room, index) => (
-          <article className="home-room-card" key={room.src}>
-            <div className="home-room-image"><Image width={1200} height={800} src={room.src} alt={room.name} loading="lazy" /></div>
-            <div className="home-room-card-body">
-              <h3>{room.name}</h3>
-              <button type="button" className="home-room-details" onClick={() => setSelected(index)}>Ver detalles de la habitación</button>
-              <div className="home-room-highlights">
-                <strong>{room.features.find((feature) => feature.includes("cama")) ?? "Habitación"}</strong>
-                <ul>
-                  {room.features.filter((feature) => feature.includes("personas") || feature.includes("Jacuzzi") || feature.includes("Balcón") || feature.includes("TV")).slice(0, 3).map((feature) => <li key={feature}>{feature}</li>)}
-                </ul>
-              </div>
-              <a className="home-room-book" href={whatsapp} target="_blank" rel="noopener noreferrer">Consultar tarifas</a>
-            </div>
-          </article>
-        ))}
+    <>
+    <section className="home-room-showcase rooms-section section-wrap" id="habitaciones" aria-labelledby="home-room-heading">
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">{en ? "ROOMS AND SUITES" : "HABITACIONES Y SUITES"}</p>
+          <h2 id="home-room-heading">{en ? "Find your space" : "Encuentra tu espacio"}<br />{en ? "to " : "para "}<em>{en ? "unwind." : "descansar."}</em></h2>
+        </div>
+        <p>{en ? "Browse photos of the available rooms." : "Explora las fotos de las habitaciones disponibles."}</p>
       </div>
-      <div className="home-room-all"><a href="/habitaciones">Explorar todas las habitaciones</a></div>
+      <div className="room-grid" aria-label={en ? "Available rooms and suites" : "Habitaciones y suites disponibles"}>
+        {orderedRooms.map((room) => {
+          const name = translate(room.name);
+          const beds = room.features.filter(feature => /cama/i.test(feature)).map(translate).join(" + ");
+          const highlights = room.features.filter(feature => /personas|adultos|Aire acondicionado|Minibar/i.test(feature) && !(room.src.includes("DoubleBedRoomJacuzzi") && feature === "Minibar"));
+          return (
+            <article className="room-card" key={room.name + room.src}>
+              <Image width={1200} height={800} src={room.src} alt={name} loading="lazy" />
+              <div className="room-card-content">
+                <h3>{name}</h3>
+                <p className="text-sm text-[#52616f]">{room.quantity} {en ? (room.quantity === 1 ? "unit" : "units") : (room.quantity === 1 ? "unidad" : "unidades")}</p>
+                {en ? <Link className="room-details-link" href={roomPath}>View room details</Link> : (
+                  <button type="button" className="room-details-link" onClick={() => setSelected(rooms.indexOf(room))}>Ver detalles de la habitación</button>
+                )}
+                <ul className="room-card-features flex flex-wrap gap-x-6 gap-y-1 pl-4 text-sm text-[#52616f]">
+                  {[beds, ...highlights.map(translate)].filter(Boolean).map(feature => <li className="list-disc wrap-break-word" key={feature}>{feature}</li>)}
+                </ul>
+                <div className="room-card-spacer" />
+                <a className="room-book-button" href={whatsapp} target="_blank" rel="noopener noreferrer">{en ? "Check availability" : "Consultar tarifas"}</a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <div className="room-more">
+        <Link className="room-explore-button" href={roomPath}>{en ? "Explore all rooms" : "Explorar todas las habitaciones"}</Link>
+        <p className="room-rate-note">{en ? "Confirm rates, occupancy and amenities with the hotel." : "Confirma tarifas, ocupación y servicios con el hotel."}</p>
+      </div>
+    </section>
       {selected !== null && (
         <div className="home-room-modal-backdrop" onClick={() => setSelected(null)}>
           <div className="home-room-modal" role="dialog" aria-modal="true" aria-label={rooms[selected].name} onClick={(event) => event.stopPropagation()}>
@@ -48,6 +77,6 @@ export default function HomeRoomCards() {
           </div>
         </div>
       )}
-    </section>
+    </>
   );
 }
