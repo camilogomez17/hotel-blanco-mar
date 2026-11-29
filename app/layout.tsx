@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   title: "Hotel BlueThree Chancay | Habitaciones y Suites en Chancay",
   keywords: ["Hotel BlueThree", "hotel en Chancay", "hoteles en Huaral", "habitaciones en Chancay", "alojamiento Chancay", "hotel Chancay Perú"],
-  icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }], shortcut: "/favicon.svg" },
+  icons: { icon: [{ url: "/favicon.svg?v=2", type: "image/svg+xml" }], shortcut: "/favicon.svg?v=2" },
   description: "Descubre Chancay y descansa en Hotel BlueThree. Consulta habitaciones, servicios, ubicación y canales oficiales de contacto.",
   robots: { index: true, follow: true },
   openGraph: {
