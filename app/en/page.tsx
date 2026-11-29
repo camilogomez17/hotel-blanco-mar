@@ -37,12 +37,6 @@ const photos = [
 
 const tripAdvisor = "https://www.tripadvisor.com/Hotel_Review-g2336594-d24005682-Reviews-Hotel_BlueThree_Chancay-Chancay_Lima_Region.html"
 
-function BookingLinks({ compact = false }: { compact?: boolean }) {
-  return <div className={compact ? "booking-links compact" : "booking-links"}>
-    <a className="button button-dark" href={tripAdvisor} target="_blank" rel="noreferrer">Book on Tripadvisor <span>↗</span></a>
-    <a className="button button-outline" href={"https://api.whatsapp.com/message/IPFK3E5CKTNGK1?autoload=1&app_absent=0"} target="_blank" rel="noreferrer">Contact the hotel <span>↗</span></a>
-  </div>;
-}
 
 export default function Home() {
   const [active, setActive] = useState(0);
@@ -133,23 +127,6 @@ export default function Home() {
       <section className="services-section" id="servicios"><ServicesGrid /></section>
       </div>
 
-      <section className="intro section-wrap">
-        <div className="intro-label"><span className="rule" /> HOTEL BLUETHREE CHANCAY</div>
-        <div className="intro-copy">
-          <h1>Discover Chancay.<br/><em>Relax</em> at BlueThree.</h1>
-          <div>
-            <p className="lead">Hospitality and relaxation on the Huaral coast.</p>
-            <p>Hotel BlueThree Chancay is an ideal starting point for exploring the city and its surroundings. Discover our rooms and amenities, and contact the hotel directly to plan your stay.</p>
-            <BookingLinks />
-          </div>
-        </div>
-        <div className="hotel-facts">
-          <div><span>CHECK-IN</span><strong>2:00 p. m.</strong></div>
-          <div><span>CHECK-OUT</span><strong>11:00 a. m.</strong></div>
-          <div><span>LOCATION</span><strong>Chancay, Huaral · Peru</strong></div>
-          <div><span>BOOKINGS</span><strong><a href={tripAdvisor} target="_blank" rel="noreferrer">Tripadvisor ↗</a></strong></div>
-        </div>
-      </section>
 
       <HomeRoomCards language="en" />
 
