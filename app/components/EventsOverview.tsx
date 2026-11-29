@@ -23,7 +23,7 @@ const copy = {
       { title: "Celebra una ocasión especial", description: "Pregunta por opciones de decoración para cumpleaños y aniversarios.", action: "Consultar decoraciones" },
     ],
     celebration: { title: "Celebraciones y decoraciones", description: "Consulta las opciones de decoración para cumpleaños, aniversarios y otras ocasiones especiales.", action: "Consultar decoraciones" },
-    capacity: { title: "Tabla de capacidad", description: "Consulta la capacidad del salón y confirma con el hotel el montaje que necesitas.", roomLabel: "Espacio", room: "Salón de eventos", setupLabel: "Montaje", guestsLabel: "Capacidad", banquetLabel: "Banquete", guests: "100 personas", confirm: "Por confirmar", action: "Consultar capacidad" },
+    capacity: { title: "Tabla de capacidad", description: "Consulta la capacidad del salón y confirma con el hotel el montaje que necesitas.", roomLabel: "Espacio", room: "Salón de eventos", setupLabel: "Montaje", guestsLabel: "Capacidad", banquetLabel: "Banquete", transferLabel: "Traslado", decorationLabel: "Decoración", serviceStatus: "Para confirmar", guests: "100 personas", confirm: "Por confirmar", action: "Consultar capacidad" },
   },
   en: {
     title: "Meetings and events",
@@ -38,7 +38,7 @@ const copy = {
       { title: "Celebrate a special occasion", description: "Ask about decorations for birthdays and anniversaries.", action: "Ask about decorations" },
     ],
     celebration: { title: "Celebrations and decorations", description: "Ask about decorations for birthdays, anniversaries, and other special occasions.", action: "Ask about decorations" },
-    capacity: { title: "Capacity chart", description: "See the event hall capacity and confirm your preferred setup with the hotel.", roomLabel: "Venue", room: "Event hall", setupLabel: "Room setup", guestsLabel: "Capacity", banquetLabel: "Banquet", guests: "100 people", confirm: "Contact the hotel", action: "Ask about capacity" },
+    capacity: { title: "Capacity chart", description: "See the event hall capacity and confirm your preferred setup with the hotel.", roomLabel: "Venue", room: "Event hall", setupLabel: "Room setup", guestsLabel: "Capacity", banquetLabel: "Banquet", transferLabel: "Transportation", decorationLabel: "Decoration", serviceStatus: "To be confirmed", guests: "100 people", confirm: "Contact the hotel", action: "Ask about capacity" },
   },
 };
 
@@ -147,24 +147,30 @@ export default function EventsOverview({ language }: { language: keyof typeof co
         <div className="section-wrap">
           <h2 id="events-capacity-title">{text.capacity.title}</h2>
           <p>{text.capacity.description}</p>
-          <table className="events-capacity-table" aria-labelledby="events-capacity-title">
-            <thead>
-              <tr>
-                <th scope="col">{text.capacity.roomLabel}</th>
-                <th scope="col">{text.capacity.setupLabel}</th>
-                <th scope="col">{text.capacity.guestsLabel}</th>
-                <th scope="col">{text.capacity.banquetLabel}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">{text.capacity.room}</th>
-                <td>{text.capacity.confirm}</td>
-                <td>{text.capacity.guests}</td>
-                <td>{text.capacity.guests}</td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="overflow-x-auto" role="region" aria-labelledby="events-capacity-title" tabIndex={0}>
+            <table className="events-capacity-table min-w-[38rem]" aria-labelledby="events-capacity-title">
+              <thead>
+                <tr>
+                  <th scope="col">{text.capacity.roomLabel}</th>
+                  <th scope="col">{text.capacity.setupLabel}</th>
+                  <th scope="col">{text.capacity.guestsLabel}</th>
+                  <th scope="col">{text.capacity.banquetLabel}</th>
+                  <th scope="col">{text.capacity.transferLabel}</th>
+                  <th scope="col">{text.capacity.decorationLabel}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">{text.capacity.room}</th>
+                  <td>{text.capacity.confirm}</td>
+                  <td>{text.capacity.guests}</td>
+                  <td>{text.capacity.guests}</td>
+                  <td>{text.capacity.serviceStatus}</td>
+                  <td>{text.capacity.serviceStatus}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <ContactLink label={text.capacity.action} />
         </div>
       </section>
