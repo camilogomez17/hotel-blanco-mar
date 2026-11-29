@@ -1989,3 +1989,127 @@ main.contact-page :is(h1,h2) {
     aspect-ratio: 16 / 10;
   }
 }
+
+/* Keep guest controls within the viewport on phones and narrow tablets. */
+@media (max-width: 767px) {
+  .hotel-search-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .hotel-search-form > :is(div, label, button) {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .hotel-search-form > div:first-child {
+    justify-self: center;
+    width: 100%;
+    max-width: 22rem;
+  }
+
+  .hotel-search-form > div:first-child > button {
+    min-width: 0;
+    flex: 1 1 0;
+    padding-inline: clamp(6px, 2vw, 14px);
+  }
+
+  .hotel-search-form .hotel-bed-choice select {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .hotel-search-form .hotel-search-submit {
+    min-height: 44px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .site-header .header-inner .main-nav {
+    overscroll-behavior-y: contain;
+  }
+
+  .content-gallery-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    scroll-margin-top: 0;
+  }
+
+  .content-gallery-filter {
+    min-width: 0;
+    padding-inline: 4px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .content-gallery-item img {
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .content-lightbox button,
+  .filmstrip-arrow {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .events-venue-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .events-room-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .events-planning-card {
+    padding: 16px;
+  }
+
+  .events-planning-link,
+  .site-footer .footer-column a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .site-footer .footer-help .hotel-information-contact-actions .button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-actions .button,
+  .contact-page-arrival .button {
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .cafe-overview-grid ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cafe-overview-grid li {
+    margin-bottom: 4px;
+  }
+
+  .footer-breadcrumbs ol {
+    font-size: 13px;
+  }
+
+  .footer-breadcrumbs li {
+    min-width: 0;
+  }
+
+  .footer-breadcrumbs :is(a, span) {
+    overflow-wrap: anywhere;
+  }
+}
