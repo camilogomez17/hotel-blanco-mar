@@ -1713,11 +1713,8 @@ main.hotel-home .home-room-card {
 main.hotel-home > :is(.bluethree-benefits,.bluethree-events) {
   padding-block: clamp(36px, 5vw, 68px);
 }
-main.hotel-home {
-  --home-events-heading-color: #bce2f6;
-}
 main.hotel-home > :is(.bluethree-benefits,.bluethree-events) h2 {
-  color: var(--home-events-heading-color);
+  color: #bce2f6;
   font-size: clamp(24px, 3vw, 40px);
 }
 
@@ -2099,8 +2096,9 @@ main.contact-page :is(h1,h2) {
 
 /* Shared home room showcase */
 main.hotel-home > .home-room-showcase {
-  background-color: var(--home-events-heading-color);
-  box-shadow: 0 0 0 100vmax var(--home-events-heading-color);
+  --room-showcase-background: #f2f2f2;
+  background-color: var(--room-showcase-background);
+  box-shadow: 0 0 0 100vmax var(--room-showcase-background);
   padding-block: 20px;
 }
 .home-room-showcase .section-heading {
