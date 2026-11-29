@@ -3,28 +3,28 @@ import { whatsapp } from "../data/hotel";
 
 const copy = {
   es: {
-    photoAlt: "Desayuno con huevos, tostadas y jugo de naranja",
+    photoAlt: "Bandeja de desayuno con café, fruta, pan y jugo de naranja",
     title: "Cafetería y bebidas",
     intro: "Descubre el menú de Cafetería BlueThree. Desayunos, jugos y bebidas para acompañar tu estadía.",
     breakfast: "Desayuno",
-    included: "Incluido en la tarifa de habitación",
+    price: "Disponible con cargo",
     priceLabel: "Precio",
     typeLabel: "Tipo",
-    type: "Cafetería",
+    type: "A la carta",
     detailsLabel: "Detalles",
     details: "Contacta directamente con el hotel para más información.",
     dining: "Servicios de cafetería",
     amenities: ["Cafetería", "Servicio a la habitación", "Dietas especiales (vegetarianas, veganas, etc.)", "Comida para niños", "Características de accesibilidad"],
   },
   en: {
-    photoAlt: "Breakfast with eggs, toast, and orange juice",
+    photoAlt: "Breakfast tray with coffee, fruit, bread, and orange juice",
     title: "Café and drinks",
     intro: "Discover the BlueThree Café menu: breakfasts, juices and drinks to enjoy during your stay.",
     breakfast: "Breakfast",
-    included: "Included in room rates",
+    price: "Available for a fee",
     priceLabel: "Price",
     typeLabel: "Type",
-    type: "Cafeteria",
+    type: "A la carta",
     detailsLabel: "Details",
     details: "Contact directly for more information.",
     dining: "Dining amenities",
@@ -59,7 +59,7 @@ export default function CafeOverview({ language }: { language: keyof typeof copy
     <>
       <div className="cafe-hero">
         <Image
-          src="/organized_photos/dining/eggs-toast-and-orange-juice-booking-775110956.jpg"
+          src="/organized_photos/dining/bluethree-breakfast-tray.jpg"
           alt={text.photoAlt}
           fill
           sizes="100vw"
@@ -77,7 +77,7 @@ export default function CafeOverview({ language }: { language: keyof typeof copy
             <div className="cafe-breakfast-summary">
               <DiningIcon name="breakfast" />
               <dl className="cafe-breakfast-details">
-                <div><dt>{text.priceLabel}:</dt><dd>{text.included}</dd></div>
+                <div><dt>{text.priceLabel}:</dt><dd>{text.price}</dd></div>
                 <div><dt>{text.typeLabel}:</dt><dd>{text.type}</dd></div>
                 <div>
                   <dt>{text.detailsLabel}:</dt>

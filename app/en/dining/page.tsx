@@ -60,8 +60,8 @@ export default function Gastronomia() {
       <div className="cafe-menu-grid">
         <div className="cafe-menu-column">
           <div className="cafe-menu-breakfast">
-            <MenuSection title="1 · Breakfast included per person" items={breakfast}/>
-            <MenuSection title="2 · Breakfast included per person" items={[{name:"Coffee",portion:"1 cup"},{name:"Oatmeal",portion:"1 cup"}]}/>
+            <MenuSection title="Breakfast sandwiches" items={breakfast}/>
+            <MenuSection title="Coffee and oatmeal" items={[{name:"Coffee",portion:"1 cup"},{name:"Oatmeal",portion:"1 cup"}]}/>
           </div>
           <MenuSection title="Drinks" items={drinks}/>
         </div>

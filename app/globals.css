@@ -1401,11 +1401,11 @@ main h1, main h2 { text-transform: capitalize; }
 main.cafe-page > .cafe-hero {
   position: relative;
   width: 100%;
-  height: clamp(200px, 36vw, 520px);
+  height: clamp(240px, 49vw, 680px);
 }
 .cafe-hero img {
   object-fit: cover;
-  object-position: center;
+  object-position: center 57%;
 }
 .cafe-breakfast-summary {
   display: grid;
