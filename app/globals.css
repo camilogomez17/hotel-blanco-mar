@@ -1517,7 +1517,7 @@ main.cafe-page > .cafe-menu{background:#fff;box-shadow:none;clip-path:none;paddi
 }
 .events-room-summary {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 1px;
   max-width: var(--content-max);
   margin: 32px auto 0;
@@ -1525,6 +1525,18 @@ main.cafe-page > .cafe-menu{background:#fff;box-shadow:none;clip-path:none;paddi
   border: 1px solid #d5dfe8;
   border-radius: 14px;
   background: #d5dfe8;
+}
+.events-venue-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+}
+.events-area-cell {
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  background: #fff;
 }
 .events-venue-fact {
   display: grid;
@@ -1544,7 +1556,7 @@ main.cafe-page > .cafe-menu{background:#fff;box-shadow:none;clip-path:none;paddi
 .events-venue-fact dd {grid-row:1;color:var(--blue);font-size:clamp(24px,3vw,40px);line-height:1.15}
 .events-venue-fact dt {grid-row:2}
 .events-area-unit {font-size:.55em}
-.events-area-switch {display:inline-flex;margin-top:12px;padding:3px;gap:3px;border:1px solid #d5dfe8;border-radius:8px;background:#fff}
+.events-area-switch {display:inline-flex;padding:3px;gap:3px;border:1px solid #d5dfe8;border-radius:8px;background:#fff}
 .events-area-switch button {min-width:56px;min-height:44px;border-radius:5px;color:var(--blue);cursor:pointer;font-weight:700}
 .events-area-switch button[aria-pressed="true"] {background:var(--blue);color:#fff}
 .events-carousel-button,.events-carousel-count {position:absolute;background:#07385fe8;color:#fff}
@@ -1567,7 +1579,13 @@ main.events-page :is(h1,h2,h3) {
 }
 @media (max-width: 680px) {
   .events-room-summary {
+    grid-template-columns: 1fr;
+  }
+  .events-venue-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .events-area-cell {
+    justify-items: end;
   }
 }
 .events-capacity-table {

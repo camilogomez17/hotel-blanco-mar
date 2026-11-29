@@ -67,7 +67,7 @@ export default function EventsOverview({ language }: { language: keyof typeof co
   const [activePhoto, setActivePhoto] = useState(0);
   const [areaUnit, setAreaUnit] = useState<"m²" | "ft²">("m²");
   const photo = photos[activePhoto];
-  const venueValues = [1, 16, 150, 100];
+  const venueValues = [1, 16, 150, 120];
   const format = new Intl.NumberFormat(es ? "es-PE" : "en-US");
   const movePhoto = (offset: number) => setActivePhoto(current => (current + offset + photos.length) % photos.length);
 
@@ -84,24 +84,28 @@ export default function EventsOverview({ language }: { language: keyof typeof co
       <section className="section-wrap events-intro" aria-labelledby="events-title">
         <h1 id="events-title">{text.title}</h1>
         <p>{text.intro}</p>
-        <dl className="events-room-summary">
-          {text.venueFacts.map((label, index) => (
-            <div className="events-venue-fact" key={label}>
-              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d={venueIcons[index]} />
-              </svg>
-              <dt>{label}</dt>
-              <dd>
-                {format.format(index > 1 && areaUnit === "ft²" ? Math.round(venueValues[index] / 0.09290304) : venueValues[index])}
-                {index > 1 && <span className="events-area-unit"> {areaUnit}</span>}
-              </dd>
+        <div className="events-room-summary">
+          <dl className="events-venue-facts">
+            {text.venueFacts.map((label, index) => (
+              <div className="events-venue-fact" key={label}>
+                <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                  <path d={venueIcons[index]} />
+                </svg>
+                <dt>{label}</dt>
+                <dd>
+                  {format.format(index > 1 && areaUnit === "ft²" ? Math.round(venueValues[index] / 0.09290304) : venueValues[index])}
+                  {index > 1 && <span className="events-area-unit"> {areaUnit}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className="events-area-cell">
+            <div className="events-area-switch" role="group" aria-label={es ? "Unidades de superficie" : "Area units"}>
+              <button type="button" aria-pressed={areaUnit === "m²"} onClick={() => setAreaUnit("m²")}>m²</button>
+              <button type="button" aria-pressed={areaUnit === "ft²"} onClick={() => setAreaUnit("ft²")}>ft²</button>
             </div>
-          ))}
-        </dl>
-        <div className="events-area-switch" role="group" aria-label={es ? "Unidades de superficie" : "Area units"}>
-          <button type="button" aria-pressed={areaUnit === "m²"} onClick={() => setAreaUnit("m²")}>m²</button>
-          <button type="button" aria-pressed={areaUnit === "ft²"} onClick={() => setAreaUnit("ft²")}>ft²</button>
+          </div>
         </div>
       </section>
       <section className="events-planning" aria-labelledby="events-options">
