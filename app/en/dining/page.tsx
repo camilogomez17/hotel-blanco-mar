@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { whatsapp } from "../data/hotel";
 
 export const metadata: Metadata = {
-  title: "Dining | Hotel BlueThree Chancay",
+  title: "Café | Hotel BlueThree Chancay",
   description: "Explore the BlueThree Café menu: breakfasts, natural juices, drinks and more.",
 };
 
@@ -53,7 +53,7 @@ function MenuSection({ title, note, items }: { title: string; note?: string; ite
 
 export default function Gastronomia() {
   return <main className="template-page">
-    <section className="template-page-hero"><p className="eyebrow">HOTEL BLUETHREE CHANCAY</p><h1>Dining</h1><p>Discover the BlueThree Café menu: breakfasts, juices and drinks to enjoy during your stay.</p></section>
+    <section className="template-page-hero"><p className="eyebrow">HOTEL BLUETHREE CHANCAY</p><h1>Café</h1><p>Discover the BlueThree Café menu: breakfasts, juices and drinks to enjoy during your stay.</p></section>
     <section className="section-wrap cafe-menu" aria-label="BlueThree Café menu">
       <div className="cafe-menu-intro"><p className="eyebrow">MENU · BLUETHREE CAFÉ</p><h2>Explore our menu</h2><p>Prices in Peruvian soles (S/).</p></div>
       <div className="cafe-menu-grid">
