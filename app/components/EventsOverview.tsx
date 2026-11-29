@@ -13,7 +13,8 @@ const copy = {
     photo: "Espacio para eventos corporativos en Hotel BlueThree Chancay",
     celebrationPhoto: "Habitación decorada para una celebración en Hotel BlueThree Chancay",
     options: "Planifica tu evento",
-    roomCount: "Salón de eventos",
+    venueFacts: ["Salón de reuniones", "Habitaciones para huéspedes", "Montaje más amplio", "Espacio total para eventos"],
+    inquire: "Consultar",
     cards: [
       { title: "Organiza un evento", description: "Consulta opciones para reuniones empresariales y eventos corporativos.", action: "Solicitar cotización" },
       { title: "Encuentra un espacio", description: "Cuéntanos la fecha, el número de invitados y el montaje que necesitas.", action: "Consultar espacios" },
@@ -29,7 +30,8 @@ const copy = {
     photo: "Corporate event space at Hotel BlueThree Chancay",
     celebrationPhoto: "Guest room decorated for a celebration at Hotel BlueThree Chancay",
     options: "Plan your event",
-    roomCount: "Event hall",
+    venueFacts: ["Meeting room", "Guest rooms", "Largest room setup", "Total event space"],
+    inquire: "Ask the hotel",
     cards: [
       { title: "Host an event", description: "Ask about options for business meetings and corporate events.", action: "Request a quote" },
       { title: "Find a meeting space", description: "Tell us your date, guest count, and preferred room setup.", action: "Ask about venues" },
@@ -40,6 +42,13 @@ const copy = {
     capacity: { title: "Capacity chart", description: "Ask the hotel how many guests the event hall can accommodate for your preferred setup.", roomLabel: "Venue", room: "Event hall", setupLabel: "Room setup", guestsLabel: "Capacity", confirm: "Contact the hotel", action: "Ask about capacity" },
   },
 };
+
+const venueIcons = [
+  "M3 5h18v12H3zm5 15h8m-4-3v3M7 9h10",
+  "M3 19V5m0 11h18v3m0-3v-5H10v5m-7-3h7M6 9h1",
+  "M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5m4-7 8 8m0-8-8 8",
+  "M4 4h16v16H4zm4 0v4m4-4v3m4-3v4M4 12h4m-4 4h3",
+];
 
 const planningIcons = [
   "M4 6h16v15H4zM8 3v6m8-6v6M4 11h16m-13 4h4m3 0h3",
@@ -65,9 +74,20 @@ export default function EventsOverview({ language }: { language: keyof typeof co
       <section className="section-wrap events-intro" aria-labelledby="events-title">
         <h1 id="events-title">{text.title}</h1>
         <p>{text.intro}</p>
-        <div className="events-room-summary">
-          <a className="events-room-count" href="#events-capacity-title"><strong>1</strong><span>{text.roomCount}</span></a>
-        </div>
+        <dl className="events-room-summary">
+          {text.venueFacts.map((label, index) => (
+            <div className="events-venue-fact" key={label}>
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d={venueIcons[index]} />
+              </svg>
+              <dt>{label}</dt>
+              <dd>{index === 0
+                ? <a className="events-room-count" href="#events-capacity-title">1</a>
+                : <a href={whatsapp} target="_blank" rel="noopener noreferrer">{text.inquire}</a>}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
       <section className="events-planning" aria-labelledby="events-options">
         <div className="section-wrap">
@@ -75,7 +95,7 @@ export default function EventsOverview({ language }: { language: keyof typeof co
           <div className="events-planning-grid">
             {text.cards.map((card, index) => (
               <article className="events-planning-card" key={card.title}>
-                <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                <svg className="events-planning-icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none"
                   stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d={planningIcons[index]} />
                 </svg>

@@ -1518,22 +1518,55 @@ main.cafe-page > .cafe-menu{background:#fff;box-shadow:none;clip-path:none;paddi
   background: #eef3f7;
 }
 .events-room-summary {
-  max-width: 48rem;
-  margin: 24px auto 0;
-  background: #fff;
-  border-radius: 12px;
-  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  max-width: var(--content-max);
+  margin: 32px auto 0;
+  overflow: hidden;
+  border: 1px solid #d5dfe8;
+  border-radius: 14px;
+  background: #d5dfe8;
 }
-.events-room-count {
-  display: inline-grid;
+.events-venue-fact {
+  display: grid;
+  justify-items: center;
+  align-content: start;
   gap: 8px;
-  padding: 8px 20px;
+  padding: clamp(14px, 2vw, 28px);
+  background: #fff;
+}
+.events-venue-fact svg {
+  color: var(--blue);
+}
+.events-venue-fact dd {
+  margin: 0;
+  font-weight: 700;
+}
+.events-venue-fact a {
   color: var(--blue);
   text-underline-offset: 4px;
 }
-.events-room-count strong {
+.events-room-count {
   font-size: 2rem;
   line-height: 1;
+}
+.events-planning-icon {
+  padding: 6px;
+  box-sizing: content-box;
+  border-radius: 10px;
+  background: #e8edf2;
+}
+main.events-page :is(h1,h2,h3) {
+  font-family: var(--font-hotel-display), Georgia, serif;
+  font-weight: 900;
+  letter-spacing: -.02em;
+  text-transform: none;
+}
+@media (max-width: 680px) {
+  .events-room-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .events-capacity-table {
   width: 100%;
