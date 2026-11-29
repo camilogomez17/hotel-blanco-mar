@@ -113,7 +113,7 @@ export function SiteHeader() {
 export function SiteFooter() {
  const pathname = usePathname().replace(/\/$/, "") || "/";
  const home = "/";
- const links = [["/","Inicio"],["/informacion-del-hotel","Información de Hotel"],["/habitaciones","Habitaciones"],["/galeria","Galería"],["/ubicacion","Ubicación"],["/gastronomia","Cafetería"],["/eventos","Reuniones y eventos"],["/contacto","Contacto"]];
+ const links = [["/","Inicio"],["/informacion-del-hotel","Información de Hotel"],["/habitaciones","Habitaciones"],["/galeria","Galería"],["/ubicacion","Ubicación"],["/gastronomia","Cafetería"],["/eventos","Eventos"],["/contacto","Contacto"]];
  const current = links.find(([href]) => href === pathname);
  const policy = pathname === "/politicas";
  const pageLabel = current?.[1] ?? (policy ? "Políticas del hotel" : pathname.split("/").filter(Boolean).pop()?.replace(/-/g, " "));
