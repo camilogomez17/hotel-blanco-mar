@@ -40,7 +40,7 @@ export default function HomeRoomCards({ language = "es" }: { language?: "es" | "
           const highlights = room.features.filter(feature => /personas|adultos|Aire acondicionado|Minibar/i.test(feature) && !(room.src.includes("DoubleBedRoomJacuzzi") && feature === "Minibar"));
           return (
             <article className="room-card" key={room.name + room.src}>
-              <h3 style={{ padding: "12px 16px", margin: 0 }}>{name}</h3>
+              <h3 className="flex min-h-[76px] shrink-0 items-center px-4 py-3" style={{ margin: 0 }}>{name}</h3>
               <Image width={1200} height={800} src={room.src} alt={name} loading="lazy" />
               <div className="room-card-content">
                 <p className="text-sm text-[#52616f]">{room.quantity} {en ? (room.quantity === 1 ? "unit" : "units") : (room.quantity === 1 ? "unidad" : "unidades")}</p>
