@@ -568,6 +568,10 @@ main .cafe-menu-intro h2,main .cafe-menu-group-title{font-family:Georgia,"Times 
 .cafe-menu-intro p{color:#52677a;margin:0}
 .cafe-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,56px);max-width:61rem;margin-inline:auto}
 .cafe-menu-column{min-width:0}
+.cafe-menu-included{grid-column:1 / -1}
+.cafe-menu-included-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,56px)}
+.cafe-menu-included-grid>.cafe-menu-section{margin-top:0}
+@media(max-width:670px){.cafe-menu-included-grid{grid-template-columns:1fr;gap:16px}}
 .cafe-menu-group-title{margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--blue);font-size:clamp(22px,3vw,28px)}
 .cafe-menu-section+.cafe-menu-section{margin-top:16px}
 .cafe-menu-section-head{margin-bottom:2px}
