@@ -562,31 +562,27 @@ a{color:inherit;text-decoration:none}
 @media(max-width:760px){.hotel-search-widget{padding:20px}.hotel-search-form{width:100%;gap:14px}.hotel-date-display{justify-content:center;width:100%}.hotel-bed-choice{flex:1 1 180px}.hotel-bed-choice select{width:100%}.hotel-search-form .hotel-search-submit{flex:1 1 180px}}
 
 /* Cafetería BlueThree digital menu */
-.cafe-menu{padding-top:24px;padding-bottom:90px}
-.cafe-menu-intro{text-align:center;max-width:700px;margin:0 auto 42px}
-.cafe-menu-intro h2{font-size:clamp(30px,4vw,48px);margin:12px 0}
-.cafe-menu-intro p:last-child{color:#64748b}
-.cafe-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px}
-.cafe-menu-column{display:flex;flex-direction:column;gap:38px;min-width:0}
-.cafe-menu-section{padding:28px;border:1px solid #d8e1e8;border-radius:14px;background:#fff}
-.cafe-menu-breakfast{border:1px solid #dc6b6b;border-radius:14px;padding:8px;background:#fff}
-.cafe-menu-breakfast .cafe-menu-section{border:0;padding:20px}
-.cafe-menu-breakfast .cafe-menu-section+.cafe-menu-section{border-top:1px solid #d8e1e8;border-radius:0}
-.cafe-menu-breakfast .cafe-menu-section-head h3{color:#d44b4b}
-.cafe-menu-section-head{border-top:2px solid #123c55;border-bottom:2px solid #123c55;padding:13px 0;margin-bottom:12px}
-.cafe-menu-section-head h3{font-size:clamp(17px,2vw,22px);font-weight:800;color:#123c55;margin:0;text-transform:uppercase}
-.cafe-menu-section-head p{margin:6px 0 0;font-size:13px;color:#52677a}
-.cafe-menu-item{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:13px 0}
-.cafe-menu-item+.cafe-menu-item{border-top:1px solid #edf0f3}
-.cafe-menu-item-main{min-width:0;flex:1}
-.cafe-menu-item-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.cafe-menu-item-title h4{font-size:15px;font-weight:750;margin:0;color:#172d3b}
-.cafe-menu-item-title span{font-size:12px;font-weight:700;color:#bd4343;white-space:nowrap}
-.cafe-menu-item-main p{font-size:13px;line-height:1.55;color:#596976;margin:5px 0 0}
-.cafe-menu-price{font-size:15px;color:#123c55;white-space:nowrap;font-variant-numeric:tabular-nums}
-.cafe-menu-footer{text-align:center;padding-top:38px}
-.cafe-menu-footer p{font-size:13px;color:#64748b;margin-bottom:20px}
-@media(max-width:800px){.cafe-menu-grid{grid-template-columns:1fr;gap:28px}.cafe-menu-column{gap:28px}.cafe-menu-section{padding:20px}.cafe-menu-breakfast .cafe-menu-section{padding:16px}.cafe-menu{padding-bottom:60px}}
+.cafe-menu-intro{text-align:center;max-width:40rem;margin:0 auto 24px}
+main .cafe-menu-intro h2,main .cafe-menu-group-title{font-family:Georgia,"Times New Roman",serif;color:var(--blue)}
+.cafe-menu-intro h2{font-size:clamp(30px,4vw,44px);margin:0 0 8px}
+.cafe-menu-intro p{color:#52677a;margin:0}
+.cafe-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,56px);max-width:61rem;margin-inline:auto}
+.cafe-menu-column{min-width:0}
+.cafe-menu-group-title{margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--blue);font-size:clamp(22px,3vw,28px)}
+.cafe-menu-section+.cafe-menu-section{margin-top:16px}
+.cafe-menu-section-head{margin-bottom:2px}
+.cafe-menu-section-head h4{font-size:13px;color:var(--blue);font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin:0}
+.cafe-menu-section-head p{margin:2px 0 0;font-size:13px;color:#52677a}
+.cafe-menu-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:5px 0}
+.cafe-menu-item+.cafe-menu-item{border-top:1px dotted #cbd5df}
+.cafe-menu-item-title{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+.cafe-menu-item-title h5{font-size:15px;font-weight:700;margin:0;color:#172d3b}
+.cafe-menu-item-title span{font-size:12px;color:#52677a}
+.cafe-menu-item-main p{font-size:13px;color:#52677a;margin:1px 0 0}
+.cafe-menu-price{font-size:14px;color:var(--blue);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:end}
+.cafe-menu-footer{text-align:center;padding-top:24px}
+.cafe-menu-footer p{font-size:13px;color:#52677a;margin-bottom:12px}
+@media(max-width:670px){.cafe-menu-grid{grid-template-columns:1fr;gap:22px}}
 
 /* Homepage cafeteria menu preview */
 .home-dining-section{padding-top:70px;padding-bottom:75px}
@@ -1386,9 +1382,6 @@ main .button-outline:hover{background:var(--ref-panel)}
 .content-gallery-filter{border-radius:var(--ref-radius);font-weight:700;line-height:1.5;min-height:44px}
 .content-gallery-item{border-radius:var(--ref-radius)}
 .hotel-location-info .hotel-location-facts>div,.hotel-location-info .hotel-location-nearby>li{line-height:1.5}
-.cafe-menu-section,.cafe-menu-breakfast{border-radius:var(--ref-radius)}
-.cafe-menu-section-head h3{font-weight:700;line-height:1.4}
-.cafe-menu-item-title h4{font-weight:700;line-height:1.4}
 .cafe-menu-item-main p{line-height:1.5}
 .content-card-body p{line-height:1.5}
 @media(min-width:768px){.template-page-hero{padding-block:48px}.content-card-body{padding:24px}}
@@ -1473,7 +1466,7 @@ main.cafe-page > .cafe-overview-band{background:#e6e8ed;box-shadow:none;clip-pat
 .cafe-overview-grid ul{margin:0;padding:0;list-style:none}
 .cafe-overview-grid li{display:flex;gap:12px;align-items:center;margin-bottom:16px}
 .cafe-overview-grid li svg{flex-shrink:0;color:var(--blue)}
-main.cafe-page > .cafe-menu{background:#fff;box-shadow:none;clip-path:none;padding-block:40px 64px}
+main.cafe-page > .cafe-menu{background:#fff;box-shadow:none;clip-path:none;padding-block:32px 44px}
 @media(max-width:767px){.cafe-overview-grid{grid-template-columns:1fr;padding-block:24px;gap:24px}.cafe-overview-grid>div{padding-inline:0}.cafe-overview-grid>div+div{border-inline-start:0;border-top:1px solid #cbd2da;padding-top:24px}.cafe-overview-grid h2{text-align:center;font-size:24px;margin-bottom:24px}}
 
 .events-hero,

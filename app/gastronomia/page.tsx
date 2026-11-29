@@ -44,9 +44,9 @@ const alcoholicDrinks = [
 type MenuItem = { name: string; description?: string; portion?: string; price?: string };
 function MenuSection({ title, note, items }: { title: string; note?: string; items: MenuItem[] }) {
   return <section className="cafe-menu-section">
-    <div className="cafe-menu-section-head"><h3>{title}</h3>{note && <p>{note}</p>}</div>
+    <div className="cafe-menu-section-head"><h4>{title}</h4>{note && <p>{note}</p>}</div>
     <div className="cafe-menu-items">{items.map(item => <div className="cafe-menu-item" key={item.name}>
-      <div className="cafe-menu-item-main"><div className="cafe-menu-item-title"><h4>{item.name}</h4>{item.portion && <span>{item.portion}</span>}</div>{item.description && <p>{item.description}</p>}</div>
+      <div className="cafe-menu-item-main"><div className="cafe-menu-item-title"><h5>{item.name}</h5>{item.portion && <span>{item.portion}</span>}</div>{item.description && <p>{item.description}</p>}</div>
       {item.price && <strong className="cafe-menu-price">S/ {item.price}</strong>}
     </div>)}</div>
   </section>;
@@ -59,15 +59,15 @@ export default function Gastronomia() {
       <div className="cafe-menu-intro"><p className="eyebrow">MENÚ · CAFETERÍA BLUETHREE</p><h2>Descubre nuestra carta</h2><p>Precios expresados en soles peruanos (S/).</p></div>
       <div className="cafe-menu-grid">
         <div className="cafe-menu-column">
-          <div className="cafe-menu-breakfast">
-            <MenuSection title="Sándwiches de desayuno" items={breakfast}/>
-            <MenuSection title="Café y avena" items={[{name:"Café",portion:"1 taza"},{name:"Avena",portion:"1 taza"}]}/>
-          </div>
-          <MenuSection title="Bebidas" items={drinks}/>
+          <h3 className="cafe-menu-group-title">Desayunos y platos</h3>
+          <MenuSection title="Sándwiches de desayuno" items={breakfast}/>
+          <MenuSection title="Café y avena" items={[{name:"Café",portion:"1 taza"},{name:"Avena",portion:"1 taza"}]}/>
+          <MenuSection title="Omelettes" note="Servido con pan, mantequilla y mermelada." items={meals}/>
         </div>
         <div className="cafe-menu-column">
+          <h3 className="cafe-menu-group-title">Bebidas</h3>
           <MenuSection title="Jugos naturales" items={juices}/>
-          <MenuSection title="Omelettes" note="Servido con pan, mantequilla y mermelada." items={meals}/>
+          <MenuSection title="Bebidas sin alcohol" items={drinks}/>
           <MenuSection title="Bebidas alcohólicas" items={alcoholicDrinks}/>
         </div>
       </div>
