@@ -1,10 +1,9 @@
 import Image from "next/image";
-import { tripAdvisor, whatsapp } from "../data/hotel";
+import { expediaUrl, hotelsUrl, tripAdvisor, whatsapp } from "../data/hotel";
 
 const mapsUrl = "https://www.google.com/maps?cid=8309586758402896382";
 const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=-11.5453985%2C-77.2588947";
 const bookingUrl = "https://www.booking.com/hotel/pe/tres-arboles-azules.html";
-const hotelsUrl = "https://www.hotels.com/ho2872444864/blue-three-chancay-peru/";
 const phone = "+51 914 046 710";
 const email = "bluethreechancay@gmail.com";
 
@@ -114,6 +113,7 @@ export default function ContactOverview({ language }: { language: "es" | "en" })
           <p>{t.bookingInfo}</p>
           <div className="contact-provider-links">
             <ExternalLink href={bookingUrl}>Booking.com</ExternalLink>
+            <ExternalLink href={expediaUrl}>Expedia</ExternalLink>
             <ExternalLink href={hotelsUrl}>Hotels.com</ExternalLink>
             <ExternalLink href={tripAdvisor}>Tripadvisor</ExternalLink>
           </div>

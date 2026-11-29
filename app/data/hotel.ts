@@ -1,3 +1,5 @@
+export const expediaUrl = "https://www.expedia.com/Chancay-Hotels-Blue-Three.h89732652.Hotel-Information";
+export const hotelsUrl = "https://www.hotels.com/ho2872444864/blue-three-chancay-peru/";
 export const whatsapp = "https://wa.me/message/IPFK3E5CKTNGK1";
 export const tripAdvisor = "https://www.tripadvisor.com/Hotel_Review-g2336594-d24005682-Reviews-Hotel_BlueThree_Chancay-Chancay_Lima_Region.html";
 export const rooms = [
