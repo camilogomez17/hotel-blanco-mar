@@ -995,26 +995,6 @@ img,video,iframe{max-width:100%}
 .bluethree-events-button:hover{background:#e7f1f8}
 @media(max-width:600px){.bluethree-events{padding:40px 20px}.bluethree-events-button{display:block;width:100%;box-sizing:border-box}}
 
-.home-location{background:#fff;color:#17334b;padding:44px 24px 58px}
-.home-location-inner{max-width:1200px;margin:auto}
-.home-location h2{text-align:center;font-size:clamp(26px,2.5vw,36px);margin:0 0 20px}
-.home-location-description{text-align:center;max-width:790px;margin:0 auto 30px;line-height:1.65}
-.home-location-columns{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:start}
-.home-location-tabs{display:flex;border-bottom:1px solid #cbd5df}
-.home-location-tabs button{flex:1;border:0;border-bottom:4px solid transparent;background:transparent;color:inherit;padding:14px 10px;font-size:18px;font-weight:700;cursor:pointer}
-.home-location-tabs button.is-active{border-bottom-color:#0874ae}
-.home-location-list{list-style:none;margin:18px 0 0;padding:0}
-.home-location-list li{display:flex;align-items:center;gap:14px;padding:14px 8px;border-bottom:1px solid #dce4ea}
-.home-location-list li > span[aria-hidden]{font-size:26px;color:#0874ae}
-.home-location-airport-heading{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
-.home-location-distance{margin-inline-start:auto;flex-shrink:0;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
-.home-location-distance-note{margin:12px 8px 0;font-size:14px;color:var(--muted)}
-.home-location-airport{padding:25px 10px;line-height:1.65}
-.home-location-airport p{margin:12px 0}
-.home-location-airport a,.home-location-map-wrap a{color:#07649b;text-decoration:underline;text-underline-offset:3px}
-.home-location-map-wrap iframe{display:block;width:100%;height:410px;border:0}
-.home-location-map-wrap>a{display:inline-block;margin-top:12px}
-@media(max-width:750px){.home-location-columns{grid-template-columns:1fr;gap:26px}.home-location-map-wrap{order:-1}.home-location-map-wrap iframe{height:320px}}
 
 .site-header{position:relative;display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;padding:0}
 
@@ -1308,13 +1288,13 @@ main.hotel-home > .hotel-overview-split .hotel-overview-info,main.hotel-home > .
 
 /* Homepage surfaces follow the reference's semantic bands, not child parity. */
 main.hotel-home{background:#fff}
-main.hotel-home > :is(.hotel-overview-split,.intro,.home-policies-section,.home-dining-feature,.home-location,.home-faq){background-color:#fff;box-shadow:none;clip-path:none}
+main.hotel-home > :is(.hotel-overview-split,.intro,.home-policies-section,.home-dining-feature,.home-faq){background-color:#fff;box-shadow:none;clip-path:none}
 main.hotel-home > .hotel-overview-split{box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
 main.hotel-home > :is(.home-room-showcase,.rooms-section){background-color:#e6e8ed;box-shadow:0 0 0 100vmax #e6e8ed;clip-path:inset(0 -100vmax);padding-block:40px}
 main.hotel-home > :is(.bluethree-benefits,.bluethree-events){background-color:#07385f;color:#fff}
-main.hotel-home :is(.filmstrip-intro,.services-section,.home-room-showcase,.home-policies-section,.home-dining-feature,.home-location,.home-faq,.bluethree-events,.bluethree-benefits) h2{font-size:30px;line-height:1.3;font-weight:700}
+main.hotel-home :is(.filmstrip-intro,.services-section,.home-room-showcase,.home-policies-section,.home-dining-feature,.home-faq,.bluethree-events,.bluethree-benefits) h2{font-size:30px;line-height:1.3;font-weight:700}
 main.hotel-home .filmstrip-intro p{font-size:16px;line-height:22px}
-@media(max-width:767px){main.hotel-home :is(.filmstrip-intro,.services-section,.home-room-showcase,.home-policies-section,.home-dining-feature,.home-location,.home-faq,.bluethree-events,.bluethree-benefits) h2{font-size:24px}main.hotel-home > :is(.home-room-showcase,.rooms-section){padding-block:32px}}
+@media(max-width:767px){main.hotel-home :is(.filmstrip-intro,.services-section,.home-room-showcase,.home-policies-section,.home-dining-feature,.home-faq,.bluethree-events,.bluethree-benefits) h2{font-size:24px}main.hotel-home > :is(.home-room-showcase,.rooms-section){padding-block:32px}}
 
 /* Keep homepage booking buttons aligned despite different room title and feature lengths. */
 .home-room-cards{align-items:stretch}
@@ -1717,7 +1697,7 @@ main.hotel-location-page :is(.hotel-location-intro h1,.hotel-location-info-panel
   text-wrap: balance;
 }
 
-main.hotel-home :is(.hotel-overview-split,.intro,.home-room-showcase,.rooms-section,.home-policies-section,.home-dining-feature,.home-location,.home-faq) h2 {
+main.hotel-home :is(.hotel-overview-split,.intro,.home-room-showcase,.rooms-section,.home-policies-section,.home-dining-feature,.home-faq) h2 {
   color: var(--blue);
   font-size: clamp(24px, 2.8vw, 38px);
 }

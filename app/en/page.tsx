@@ -3,7 +3,7 @@
 import BlueThreeBenefits from "../components/BlueThreeBenefits";
 import HomeDiningFeature from "../components/HomeDiningFeature";
 import HomeFaq from "../components/HomeFaq";
-import HomeLocation from "../components/HomeLocation";
+import TouristGuide from "../components/TouristGuide";
 
 import { useState } from "react";
 import { ServicesGrid } from "./components/ServicesGrid";
@@ -165,7 +165,7 @@ export default function Home() {
 
       <section className="bluethree-events" aria-labelledby="bluethree-events-heading"><div className="bluethree-events-inner"><h2 id="bluethree-events-heading">Meetings and events</h2><p>Plan your next meeting, celebration, or special occasion at BlueThree in Chancay. Contact our team to discuss available spaces, event arrangements, and options for your group.</p><a href="/en/contact" className="bluethree-events-button">Plan an Event</a></div></section>
 
-      <HomeLocation language="en" />
+      <TouristGuide variant="home" language="en" />
       <HomeFaq language="en" />
 
     </main>
