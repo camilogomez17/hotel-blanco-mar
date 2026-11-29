@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from 'next/image'
 
 export const metadata: Metadata = {
   title: "Contact | Hotel BlueThree Chancay",
@@ -18,7 +17,8 @@ const socials = [
   { label: "Facebook", detail: "Hotels in Chancay and Huaral", href: "https://www.facebook.com/Hotelesenchancayhuaral/" },
 ];
 
-const mapsUrl = "https://www.google.com/maps/place/Hotel+BlueThree+Chancay+%7C+Hoteles+en+Chancay+%26+Huaral/@-11.5491071,-77.260408,15.39z/data=!4m9!3m8!1s0x91068921449d21a5:0x7351952174e4f1fe!5m2!4m1!1i2!8m2!3d-11.5453985!4d-77.2588947!16s%2Fg%2F11rsr5p47y?entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D";
+const mapsUrl = "https://www.google.com/maps?cid=8309586758402896382";
+const mapEmbed = "https://www.google.com/maps?q=Hotel+BlueThree+Chancay&ll=-11.5453985,-77.2588947&z=17&hl=en&output=embed";
 
 export default function ContactoPage() {
   return <main className="template-page">
@@ -47,8 +47,15 @@ export default function ContactoPage() {
           <p className="eyebrow">WHERE TO FIND US</p>
           <h2>Find us in Chancay</h2>
           <p>Residencial Buena Vista – Las Tres Pirámides, Chancay 15130, Peru.</p>
-          <a className="button button-dark" href={mapsUrl} target="_blank" rel="noopener noreferrer">Directions on Google Maps ↗</a>
-          <Image width={1080} height={1080} src="/organized_photos/amenities/Amenities.jpeg" alt="Hotel BlueThree Chancay facilities" loading="lazy" />
+          <a className="button button-dark" href={mapsUrl} target="_blank" rel="noopener noreferrer">View hotel on Google Maps ↗</a>
+          <iframe
+            className="mt-4 block h-80 w-full rounded-lg border-0"
+            title="Map of Hotel BlueThree Chancay"
+            src={mapEmbed}
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
         </aside>
       </div>
     </section>
