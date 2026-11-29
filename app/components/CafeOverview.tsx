@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { whatsapp } from "../data/hotel";
 
 const copy = {
   es: {
@@ -7,9 +8,13 @@ const copy = {
     intro: "Descubre el menú de Cafetería BlueThree. Desayunos, jugos y bebidas para acompañar tu estadía.",
     breakfast: "Desayuno",
     included: "Incluido en la tarifa de habitación",
-    details: "Consulta las opciones de desayuno en nuestra carta.",
+    priceLabel: "Precio",
+    typeLabel: "Tipo",
+    type: "Cafetería",
+    detailsLabel: "Detalles",
+    details: "Contacta directamente con el hotel para más información.",
     dining: "Servicios de cafetería",
-    amenities: ["Cafetería", "Servicio a la habitación", "Dietas especiales (vegetarianas, veganas, etc.)"],
+    amenities: ["Cafetería", "Servicio a la habitación", "Dietas especiales (vegetarianas, veganas, etc.)", "Comida para niños", "Características de accesibilidad"],
   },
   en: {
     photoAlt: "Breakfast with eggs, toast, and orange juice",
@@ -17,9 +22,13 @@ const copy = {
     intro: "Discover the BlueThree Café menu: breakfasts, juices and drinks to enjoy during your stay.",
     breakfast: "Breakfast",
     included: "Included in room rates",
-    details: "See breakfast options in our menu.",
+    priceLabel: "Price",
+    typeLabel: "Type",
+    type: "Cafeteria",
+    detailsLabel: "Details",
+    details: "Contact directly for more information.",
     dining: "Dining amenities",
-    amenities: ["Café", "Room service", "Special diets (vegetarian, vegan, etc.)"],
+    amenities: ["Café", "Room service", "Special diets (vegetarian, vegan, etc.)", "Kids’ meals", "Accessible features"],
   },
 };
 
@@ -27,6 +36,8 @@ const icons = {
   breakfast: "M3 22h18M5 11h11v3a5.5 5.5 0 0 1-11 0v-3ZM16 12h2a2 2 0 0 1 0 4h-2M8 3v4m4-4v4",
   cafe: "M4 3v5a3 3 0 0 0 6 0V3M7 3v19M20 3c-4 2-5 5-5 10h5m0-10v19",
   roomService: "M2 19h20M4 16a8 8 0 0 1 16 0H4Zm8-8V5m-1 0h2",
+  kids: "M8 4h8l-1 4H9L8 4ZM5 8h14v12H5zM9 15h.01m5.99 0h.01M10 17c1 1 3 1 4 0",
+  accessibility: "M11 4a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0Zm1 4v6h5l3 5h2M12 11h4m-7 2a5 5 0 1 0 6 6",
   specialDiets: "M5 20c4-6 8-9 13-13M6 17C2 8 12 5 21 3c-1 10-4 18-13 16",
 };
 
@@ -39,7 +50,7 @@ function DiningIcon({ name }: { name: keyof typeof icons }) {
   );
 }
 
-const amenityIcons = ["cafe", "roomService", "specialDiets"] as const;
+const amenityIcons = ["cafe", "roomService", "specialDiets", "kids", "accessibility"] as const;
 
 export default function CafeOverview({ language }: { language: keyof typeof copy }) {
   const text = copy[language];
@@ -65,8 +76,14 @@ export default function CafeOverview({ language }: { language: keyof typeof copy
             <h2 id="cafe-breakfast-heading">{text.breakfast}</h2>
             <div className="cafe-breakfast-summary">
               <DiningIcon name="breakfast" />
-              <p><strong>{text.included}</strong></p>
-              <p>{text.details}</p>
+              <dl className="cafe-breakfast-details">
+                <div><dt>{text.priceLabel}:</dt><dd>{text.included}</dd></div>
+                <div><dt>{text.typeLabel}:</dt><dd>{text.type}</dd></div>
+                <div>
+                  <dt>{text.detailsLabel}:</dt>
+                  <dd><a href={whatsapp} target="_blank" rel="noopener noreferrer">{text.details}</a></dd>
+                </div>
+              </dl>
             </div>
           </div>
           <div>
