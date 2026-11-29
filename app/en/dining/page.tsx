@@ -66,10 +66,10 @@ export default function Gastronomia() {
           </section>
           <h3 className="cafe-menu-group-title">À la carte dishes</h3>
           <MenuSection title="Omelettes" note="Served with bread, butter and jam." items={meals}/>
+          <MenuSection title="Fresh juices" items={juices}/>
         </div>
         <div className="cafe-menu-column">
           <h3 className="cafe-menu-group-title">Beverages</h3>
-          <MenuSection title="Fresh juices" items={juices}/>
           <MenuSection title="Soft drinks & water" items={drinks}/>
           <MenuSection title="Alcoholic beverages" items={alcoholicDrinks}/>
         </div>
