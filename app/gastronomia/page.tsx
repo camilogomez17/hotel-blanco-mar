@@ -57,15 +57,13 @@ export default function Gastronomia() {
     <CafeOverview language="es" />
     <section className="section-wrap cafe-menu" aria-label="Menú de Cafetería BlueThree">
       <div className="cafe-menu-intro"><p className="eyebrow">MENÚ · CAFETERÍA BLUETHREE</p><h2>Descubre nuestra carta</h2><p>Precios expresados en soles peruanos (S/).</p></div>
+      <h3 className="cafe-menu-group-title cafe-menu-included-title" id="cafe-included-breakfast">Desayunos Incluidos Con Las Habitaciones</h3>
       <div className="cafe-menu-grid">
-        <section className="cafe-menu-included" aria-labelledby="cafe-included-breakfast">
-          <h3 className="cafe-menu-group-title" id="cafe-included-breakfast">Desayunos Incluidos Con Las Habitaciones</h3>
-          <div className="cafe-menu-included-grid">
+        <div className="cafe-menu-column">
+          <section className="cafe-menu-included-items" aria-labelledby="cafe-included-breakfast">
             <MenuSection title="Sándwiches de desayuno" items={breakfast}/>
             <MenuSection title="Café y avena" items={[{name:"Café",portion:"1 taza"},{name:"Avena",portion:"1 taza"}]}/>
-          </div>
-        </section>
-        <div className="cafe-menu-column">
+          </section>
           <h3 className="cafe-menu-group-title">Platos a la carta</h3>
           <MenuSection title="Omelettes" note="Servido con pan, mantequilla y mermelada." items={meals}/>
         </div>
