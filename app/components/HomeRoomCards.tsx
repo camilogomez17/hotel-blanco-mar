@@ -30,10 +30,8 @@ export default function HomeRoomCards({ language = "es" }: { language?: "es" | "
     <section className="home-room-showcase rooms-section section-wrap" id="habitaciones" aria-labelledby="home-room-heading">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">{en ? "ROOMS AND SUITES" : "HABITACIONES Y SUITES"}</p>
-          <h2 id="home-room-heading">{en ? "Find your space" : "Encuentra tu espacio"}<br />{en ? "to " : "para "}<em>{en ? "unwind." : "descansar."}</em></h2>
+          <h2 id="home-room-heading">{en ? "Rooms and suites" : "Habitaciones y suites"}</h2>
         </div>
-        <p>{en ? "Browse photos of the available rooms." : "Explora las fotos de las habitaciones disponibles."}</p>
       </div>
       <div className="room-grid" aria-label={en ? "Available rooms and suites" : "Habitaciones y suites disponibles"}>
         {orderedRooms.map((room) => {
