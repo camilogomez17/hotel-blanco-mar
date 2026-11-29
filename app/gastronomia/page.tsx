@@ -58,9 +58,9 @@ export default function Gastronomia() {
     <section className="section-wrap cafe-menu" aria-label="Menú de Cafetería BlueThree">
       <div className="cafe-menu-intro"><p className="eyebrow">MENÚ · CAFETERÍA BLUETHREE</p><h2>Descubre nuestra carta</h2><p>Precios expresados en soles peruanos (S/).</p></div>
       <div className="cafe-menu-grid">
-        <h3 className="cafe-menu-group-title cafe-menu-included-title" id="cafe-included-breakfast">Desayunos Incluidos</h3>
         <div className="cafe-menu-column">
           <section className="cafe-menu-included-items" aria-labelledby="cafe-included-breakfast">
+            <h3 className="cafe-menu-group-title" id="cafe-included-breakfast">Desayunos Incluidos</h3>
             <MenuSection title="Sándwiches de desayuno" items={breakfast}/>
             <MenuSection title="Café y avena" items={[{name:"Café",portion:"1 taza"},{name:"Avena",portion:"1 taza"}]}/>
           </section>
