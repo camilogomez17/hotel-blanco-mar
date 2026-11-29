@@ -70,7 +70,7 @@ export function SiteHeader() {
             <a href="/habitaciones" onClick={() => setMenuOpen(false)}>Habitaciones</a>
             <a href="/galeria" onClick={() => setMenuOpen(false)}>Galería</a>
             <a href="/ubicacion" onClick={() => setMenuOpen(false)}>Ubicación</a>
-            <a href="/gastronomia" onClick={() => setMenuOpen(false)}>Gastronomía</a>
+            <a href="/gastronomia" onClick={() => setMenuOpen(false)}>Cafetería</a>
             <a href="/eventos" onClick={() => setMenuOpen(false)}>Reuniones y eventos</a>
             <a href="/contacto" onClick={() => setMenuOpen(false)}>Contacto</a>
           </nav>
@@ -113,7 +113,7 @@ export function SiteHeader() {
 export function SiteFooter() {
  const pathname = usePathname().replace(/\/$/, "") || "/";
  const home = "/";
- const links = [["/","Inicio"],["/informacion-del-hotel","Información de Hotel"],["/habitaciones","Habitaciones"],["/galeria","Galería"],["/ubicacion","Ubicación"],["/gastronomia","Gastronomía"],["/eventos","Reuniones y eventos"],["/contacto","Contacto"]];
+ const links = [["/","Inicio"],["/informacion-del-hotel","Información de Hotel"],["/habitaciones","Habitaciones"],["/galeria","Galería"],["/ubicacion","Ubicación"],["/gastronomia","Cafetería"],["/eventos","Reuniones y eventos"],["/contacto","Contacto"]];
  const current = links.find(([href]) => href === pathname);
  const policy = pathname === "/politicas";
  const pageLabel = current?.[1] ?? (policy ? "Políticas del hotel" : pathname.split("/").filter(Boolean).pop()?.replace(/-/g, " "));
