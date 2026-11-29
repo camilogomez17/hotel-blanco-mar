@@ -83,6 +83,14 @@
   font-size: .875rem;
 }
 @media (min-width: 800px) {
+  .tourist-guide--home .tourist-stop-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+  .tourist-guide--home .tourist-stop {
+    align-content: start;
+  }
   .tourist-guide--home :is(.tourist-map-panel .tourist-map, .tourist-map-loading) {
     height: clamp(350px, 32vw, 480px);
   }
