@@ -1633,3 +1633,144 @@ main.cafe-page > .cafe-menu{background:#fff;box-shadow:none;clip-path:none;paddi
     grid-template-columns: 1fr;
   }
 }
+
+/* Shared display typography for the homepage and guest information pages. */
+body:has(main:is(.hotel-home,.blue-rooms-page,.services-page,.hotel-location-page), .content-gallery-grid) .hotel-search-identity h1,
+main.hotel-home :is(section,.hotel-overview-split) :is(h1,h2),
+main.blue-rooms-page .section-wrap :is(h1,h2),
+main.services-page :is(h1,h2,.hotel-amenities-category h3,.for-your-stay-tile h3),
+main.template-page:has(.content-gallery-grid) .template-page-hero h1,
+main.hotel-location-page :is(.hotel-location-intro h1,.hotel-location-info-panel h2) {
+  font-family: var(--font-hotel-display), Georgia, serif;
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: -.025em;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+main.hotel-home :is(.hotel-overview-split,.intro,.home-room-showcase,.rooms-section,.home-policies-section,.home-dining-feature,.home-location,.home-faq) h2 {
+  color: var(--blue);
+  font-size: clamp(24px, 2.8vw, 38px);
+}
+main.hotel-home > :is(.home-room-showcase,.rooms-section) {
+  background-color: #e8edf2;
+  box-shadow: 0 0 0 100vmax #e8edf2;
+}
+main.hotel-home .home-room-card {
+  border-color: #d5dfe8;
+  border-radius: 8px;
+  overflow: hidden;
+}
+main.hotel-home > :is(.bluethree-benefits,.bluethree-events) {
+  padding-block: clamp(36px, 5vw, 68px);
+}
+main.hotel-home > :is(.bluethree-benefits,.bluethree-events) h2 {
+  color: #bce2f6;
+  font-size: clamp(24px, 3vw, 40px);
+}
+
+main.blue-rooms-page {
+  background: #fff;
+}
+main.blue-rooms-page > header {
+  padding-block: 12px 18px;
+}
+main.blue-rooms-page > header h1 {
+  font-size: clamp(32px, 4vw, 48px);
+}
+main.blue-rooms-page > header h2 {
+  font-size: clamp(19px, 2.4vw, 26px);
+}
+.blue-rooms-page .blue-rooms-list > li {
+  border-color: #d5dfe8;
+  box-shadow: 0 2px 6px #07385f0a;
+}
+.blue-rooms-page .blue-rooms-list > li h3 {
+  font-size: clamp(17px, 1.7vw, 21px);
+  color: #17364d;
+}
+
+main.services-page .services-page-banner,
+main.services-page .hotel-policies-page > .featured-amenities {
+  background: #fff;
+  box-shadow: none;
+  clip-path: none;
+}
+main.services-page .services-page-banner {
+  padding-block: clamp(32px, 5vw, 60px) 24px;
+}
+main.services-page .hotel-policies-page > .for-your-stay {
+  background: #e8edf2;
+  box-shadow: 0 0 0 100vmax #e8edf2;
+  clip-path: inset(0 -100vmax);
+}
+main.services-page .for-your-stay-top h2 {
+  font-family: var(--font-hotel-display), Georgia, serif;
+  font-weight: 900;
+}
+main.services-page .featured-amenity-tile:not(.featured-amenity-tile--menu) {
+  aspect-ratio: 4 / 3;
+}
+main.services-page .featured-amenity-shade strong {
+  font-family: var(--font-hotel-display), Georgia, serif;
+}
+main.services-page .for-your-stay-tile {
+  border-color: #d5dfe8;
+}
+
+main.template-page:has(.content-gallery-grid) {
+  background: #fff;
+}
+main.template-page:has(.content-gallery-grid) > :is(.template-page-hero,.content-page-section) {
+  background: #fff;
+  box-shadow: none;
+  clip-path: none;
+}
+main.template-page:has(.content-gallery-grid) .template-page-hero {
+  padding-block: clamp(26px, 4vw, 46px) 20px;
+}
+main.template-page:has(.content-gallery-grid) .content-page-section {
+  padding-top: 0;
+}
+.content-gallery-filters {
+  gap: 0;
+  border-bottom: 1px solid #d5dfe8;
+}
+.content-gallery-filter {
+  flex: 1 0 auto;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding-inline: 14px;
+  background: #fff;
+}
+.content-gallery-filter[aria-pressed="true"] {
+  border-bottom-color: var(--blue);
+  background: #e8edf2;
+  color: var(--blue);
+}
+
+main.hotel-location-page > :is(.hotel-location-intro,.hotel-location-wide) {
+  background: #fff;
+  box-shadow: none;
+  clip-path: none;
+}
+main.hotel-location-page .hotel-location-wide {
+  max-width: var(--content-max);
+  padding-inline: var(--content-gutter);
+}
+main.hotel-location-page .hotel-map-frame {
+  overflow: hidden;
+  border: 1px solid #d5dfe8;
+  border-radius: 10px;
+}
+main.hotel-location-page .hotel-location-info-panel:not(.hotel-location-info-panel--base) {
+  background: #e8edf2;
+}
+
+@media (min-width: 1024px) {
+  main.blue-rooms-page .blue-rooms-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
