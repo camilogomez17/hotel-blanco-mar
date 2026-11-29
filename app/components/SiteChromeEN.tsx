@@ -70,8 +70,8 @@ export function SiteHeader() {
           </a>
           <nav className={menuOpen ? "main-nav is-open" : "main-nav"} id="main-navigation" aria-label="Main navigation">
             <a href="/en" onClick={() => setMenuOpen(false)}>Home</a>
-            <a href="/en/hotel-information" onClick={() => setMenuOpen(false)}>Hotel Information</a>
             <a href="/en/rooms" onClick={() => setMenuOpen(false)}>Rooms</a>
+            <a href="/en/hotel-information" onClick={() => setMenuOpen(false)}>Hotel Information</a>
             <a href="/en/gallery" onClick={() => setMenuOpen(false)}>Gallery</a>
             <a href="/en/location" onClick={() => setMenuOpen(false)}>Location</a>
             <a href="/en/dining" onClick={() => setMenuOpen(false)}>Café</a>
@@ -117,7 +117,7 @@ export function SiteHeader() {
 export function SiteFooter() {
  const pathname = usePathname().replace(/\/$/, "") || "/";
  const home = "/en";
- const links = [["/en","Home"],["/en/hotel-information","Hotel Information"],["/en/rooms","Rooms"],["/en/gallery","Gallery"],["/en/location","Location"],["/en/dining","Café"],["/en/events","Events"],["/en/contact","Contact"]];
+ const links = [["/en","Home"],["/en/rooms","Rooms"],["/en/hotel-information","Hotel Information"],["/en/gallery","Gallery"],["/en/location","Location"],["/en/dining","Café"],["/en/events","Events"],["/en/contact","Contact"]];
  const current = links.find(([href]) => href === pathname);
  const policy = pathname === "/en/policies";
  const pageLabel = current?.[1] ?? (policy ? "Hotel policies" : pathname.split("/").filter(Boolean).pop()?.replace(/-/g, " "));
@@ -127,8 +127,8 @@ export function SiteFooter() {
           <nav aria-label="Breadcrumb" className="footer-breadcrumbs-inner">
             <ol>
               <li><a href="/en/location">Location</a></li>
-              <li><span aria-hidden="true">/</span><a href="https://www.peru.travel/">Peru</a></li>
-              <li><span aria-hidden="true">/</span><a href="https://www.chancayturismo.pe/">Chancay</a></li>
+              <li><span aria-hidden="true">/</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Peru">Peru</a></li>
+              <li><span aria-hidden="true">/</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Chancay%2C%20Huaral%2C%20Peru">Chancay</a></li>
               <li><span aria-hidden="true">/</span><a href={home} aria-current={pathname === home ? "page" : undefined}>Hotel BlueThree Chancay</a></li>
               {pathname !== home && pageLabel && <li><span aria-hidden="true">/</span><span aria-current="page">{pageLabel}</span></li>}
             </ol>

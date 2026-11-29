@@ -9,7 +9,7 @@ import { useState } from "react";
 import { ServicesGrid } from "./components/ServicesGrid";
 import PolicyTabs from "../components/PolicyTabs";
 
-import { rooms } from "../data/hotel";
+import HomeRoomCards from "../components/HomeRoomCards";
 import Image from 'next/image'
 
 const photos = [
@@ -35,24 +35,6 @@ const photos = [
   },
 ];
 
-const salesPhotos = [
-  { src: "/organized_photos/rooms/JuniorSuite.jpeg", alt: "Junior suite", title: "Junior suite" },
-  { src: "/organized_photos/rooms/DeluxeJuniorSuite.jpeg", alt: "Deluxe Junior", title: "Deluxe Junior" },
-  { src: "/organized_photos/rooms/DeluxeSuiteTwoBed.jpeg", alt: "Deluxe suite with two beds", title: "Deluxe suite" },
-  { src: "/organized_photos/rooms/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg", alt: "Double room with jacuzzi and balcony", title: "Double room with jacuzzi" },
-  { src: "/organized_photos/rooms/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg", alt: "Double room with jacuzzi and balcony", title: "Tantric jacuzzi room with two beds and garden view" },
-  { src: "/organized_photos/rooms/GardenViewRoomWithJacuzzi.jpeg", alt: "Room with jacuzzi and garden view", title: "Garden view" },
-  { src: "/organized_photos/rooms/JacuzziBalconyGardenViewSuite.jpeg", alt: "Suite with jacuzzi, balcony and garden view", title: "Suite with balcony" },
-  { src: "/organized_photos/rooms/JacuzziBalconyRoomPanoramicView.jpeg", alt: "Room with jacuzzi, balcony and panoramic view", title: "Panoramic view" },
-  { src: "/organized_photos/rooms/JacuzziRoomGardenView.jpeg", alt: "Room with jacuzzi and garden", title: "Garden suite" },
-];
-
-const roomPhotos = [...salesPhotos].reverse();
-const balcony = roomPhotos.findIndex(room => room.src.endsWith('/JacuzziBalconyGardenViewSuite.jpeg'));
-const tantric = roomPhotos.findIndex(room => room.src.endsWith('/JacuzziRoomGardenView.jpeg'));
-if (balcony >= 0 && tantric >= 0) {
-  [roomPhotos[balcony], roomPhotos[tantric]] = [roomPhotos[tantric], roomPhotos[balcony]];
-}
 const tripAdvisor = "https://www.tripadvisor.com/Hotel_Review-g2336594-d24005682-Reviews-Hotel_BlueThree_Chancay-Chancay_Lima_Region.html"
 
 function BookingLinks({ compact = false }: { compact?: boolean }) {
@@ -151,7 +133,7 @@ export default function Home() {
       <section className="services-section" id="servicios"><ServicesGrid /></section>
       </div>
 
-      <section className="intro section-wrap" id="habitaciones">
+      <section className="intro section-wrap">
         <div className="intro-label"><span className="rule" /> HOTEL BLUETHREE CHANCAY</div>
         <div className="intro-copy">
           <h1>Discover Chancay.<br/><em>Relax</em> at BlueThree.</h1>
@@ -169,34 +151,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="rooms-section section-wrap">
-        <div className="section-heading"><div><p className="eyebrow">ROOMS AND SUITES</p><h2>Find your space<br/>to <em>unwind.</em></h2></div><p>Browse photos of the available rooms.</p></div>
-        <div className="room-grid" aria-label="Available rooms and suites">
-          {roomPhotos.map((photo) => (
-            <article className="room-card" key={photo.src + photo.title}>
-              <Image width={1200} height={800} src={photo.src} alt={photo.alt} loading="lazy" />
-              <div className="room-card-content">
-                <h3>{photo.title}</h3>
-                <p className="text-sm text-[#52616f]">{rooms.find(room => room.src === photo.src && room.name.includes("tántrica con dos camas") === photo.title.includes("Tantric jacuzzi room with two beds"))?.quantity} {rooms.find(room => room.src === photo.src && room.name.includes("tántrica con dos camas") === photo.title.includes("Tantric jacuzzi room with two beds"))?.quantity === 1 ? "unit" : "units"}</p>
-                <a className="room-details-link" href="/en/rooms">View room details</a>
-                <ul className="mb-4 grid grid-cols-2 gap-x-4 gap-y-1 pl-4 text-sm text-[#52616f]">
-                  {(() => {
-                    const room = rooms.find(item => item.src === photo.src && item.name.includes("tántrica con dos camas") === photo.title.includes("Tantric jacuzzi room with two beds"));
-                    if (!room) return null;
-                    const labels: Record<string, string> = {"2 Adultos + 1 niño. (menores de 18 años)": "2 adults + 1 child (under 18)", "3 adultos + 1 niño. (menores de 18 años)": "3 adults + 1 child (under 18)","1 cama de 2 plazas":"1 double bed","1 cama de 2½ plazas":"1 large double bed","1 cama de 1½ plazas":"1 single bed","2 personas":"2 guests","Aire acondicionado":"Air conditioning","Minibar":"Minibar"};
-                    const bed = room.features.filter(f => /cama/i.test(f)).map(f => labels[f] ?? f).join(" + ");
-                    return [bed, ...room.features.filter(f => /personas|adultos|Aire acondicionado|Minibar/i.test(f) && !(room.src.includes("DoubleBedRoomJacuzzi") && f === "Minibar")).map(f => labels[f] ?? f)].filter(Boolean).map(f => <li className="list-disc wrap-break-word" key={f}>{f}</li>);
-                  })()}
-                </ul>
-                <div className="room-card-spacer" />
-                <a className="room-book-button" href="https://api.whatsapp.com/message/IPFK3E5CKTNGK1?autoload=1&app_absent=0" target="_blank" rel="noopener noreferrer">Check availability</a>
-                <p className="room-rate-note">Confirm rates, occupancy and amenities directly with the hotel.</p>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="room-more"><a className="room-explore-button" href="/en/rooms">Explore all rooms</a></div>
-      </section>
+      <HomeRoomCards language="en" />
 
       <BlueThreeBenefits language="en" />
 

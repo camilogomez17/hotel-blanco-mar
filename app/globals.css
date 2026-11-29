@@ -1733,8 +1733,11 @@ main.hotel-home .home-room-card {
 main.hotel-home > :is(.bluethree-benefits,.bluethree-events) {
   padding-block: clamp(36px, 5vw, 68px);
 }
+main.hotel-home {
+  --home-events-heading-color: #bce2f6;
+}
 main.hotel-home > :is(.bluethree-benefits,.bluethree-events) h2 {
-  color: #bce2f6;
+  color: var(--home-events-heading-color);
   font-size: clamp(24px, 3vw, 40px);
 }
 
@@ -2111,5 +2114,86 @@ main.contact-page :is(h1,h2) {
 
   .footer-breadcrumbs :is(a, span) {
     overflow-wrap: anywhere;
+  }
+}
+
+/* Shared home room showcase */
+main.hotel-home > .home-room-showcase {
+  background-color: var(--home-events-heading-color);
+  box-shadow: 0 0 0 100vmax var(--home-events-heading-color);
+  padding-block: 20px;
+}
+.home-room-showcase .section-heading {
+  margin-bottom: 10px;
+}
+main.hotel-home section.home-room-showcase .section-heading h2 {
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.08;
+}
+.home-room-showcase .section-heading .eyebrow {
+  margin-bottom: 3px;
+}
+.home-room-showcase .room-grid {
+  padding-bottom: 5px;
+}
+.home-room-showcase .room-card img {
+  aspect-ratio: 2.2;
+}
+.home-room-showcase .room-card h3 {
+  font-weight: 700;
+}
+.home-room-showcase .room-card-content {
+  padding-block: 11px 12px;
+}
+.home-room-showcase button.room-details-link {
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.home-room-showcase .room-card-features {
+  width: 100%;
+  margin-bottom: 8px;
+  line-height: 1.25;
+}
+.home-room-showcase .room-card-spacer {
+  min-height: 4px;
+}
+.home-room-showcase .room-book-button {
+  padding-block: 10px;
+}
+.home-room-showcase .room-explore-button {
+  padding-block: 8px;
+}
+.home-room-showcase .room-more {
+  margin-top: 10px;
+}
+.home-room-showcase .room-rate-note {
+  margin: 5px 0 0;
+  font-size: 12px;
+}
+@media (min-width: 1101px) {
+  .rooms-section.home-room-showcase .room-grid {
+    grid-auto-columns: minmax(275px, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  main.hotel-home > .home-room-showcase {
+    padding-block: 10px;
+  }
+  .rooms-section.home-room-showcase .room-grid {
+    grid-auto-columns: minmax(245px, 88%);
+  }
+  .home-room-showcase .room-card img {
+    aspect-ratio: 2.6;
+  }
+  .home-room-showcase .room-card-content {
+    padding-block: 8px 9px;
+  }
+  .home-room-showcase .section-heading > p {
+    margin-top: 3px;
+  }
+  .home-room-showcase .room-more {
+    margin-top: 8px;
   }
 }
