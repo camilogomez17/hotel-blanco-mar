@@ -1448,3 +1448,85 @@ main.cafe-page > .cafe-overview-band{background:#e6e8ed;box-shadow:none;clip-pat
 .cafe-overview-grid li svg{flex-shrink:0;color:var(--blue)}
 main.cafe-page > .cafe-menu{background:#fff;box-shadow:none;clip-path:none;padding-block:40px 64px}
 @media(max-width:767px){.cafe-overview-grid{grid-template-columns:1fr;padding-block:24px;gap:24px}.cafe-overview-grid>div{padding-inline:0}.cafe-overview-grid>div+div{border-inline-start:0;border-top:1px solid #cbd2da;padding-top:24px}.cafe-overview-grid h2{text-align:center;font-size:24px;margin-bottom:24px}}
+
+.events-hero,
+.events-celebration-photo {
+  position: relative;
+  overflow: hidden;
+}
+.events-hero {
+  height: clamp(240px, 36vw, 540px);
+}
+.events-hero img,
+.events-celebration-photo img {
+  object-fit: cover;
+}
+.events-intro,
+.events-planning,
+.events-celebration,
+.events-capacity {
+  padding-block: clamp(32px, 5vw, 64px);
+}
+.events-intro,
+.events-capacity,
+.events-planning h2 {
+  text-align: center;
+}
+.events-page :is(h1, h2, h3) {
+  color: var(--blue);
+  margin: 0 0 16px;
+}
+.events-intro p,
+.events-capacity p {
+  max-width: 68ch;
+  margin: 0 auto;
+}
+.events-planning,
+.events-capacity {
+  background: #eef3f7;
+}
+.events-planning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  margin-top: 28px;
+}
+.events-planning-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(20px, 3vw, 32px);
+  background: #fff;
+  border: 1px solid #d9dfe4;
+  border-radius: 4px;
+}
+.events-planning-card svg {
+  color: var(--blue);
+  margin-bottom: 16px;
+}
+.events-planning-card p,
+.events-celebration-copy p {
+  margin: 0 0 24px;
+}
+.events-planning-card .button {
+  margin-top: auto;
+}
+.events-celebration {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+}
+.events-celebration-photo {
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+}
+.events-capacity .button {
+  margin-top: 24px;
+}
+@media (max-width: 767px) {
+  .events-planning-grid,
+  .events-celebration {
+    grid-template-columns: 1fr;
+  }
+}
