@@ -72,7 +72,7 @@ export function SiteHeader() {
             <a href="/en/rooms" onClick={() => setMenuOpen(false)}>Rooms</a>
             <a href="/en/gallery" onClick={() => setMenuOpen(false)}>Gallery</a>
             <a href="/en/location" onClick={() => setMenuOpen(false)}>Location</a>
-            <a href="/en/dining" onClick={() => setMenuOpen(false)}>Dining</a>
+            <a href="/en/dining" onClick={() => setMenuOpen(false)}>Café</a>
             <a href="/en/events" onClick={() => setMenuOpen(false)}>Meetings and events</a>
             <a href="/en/contact" onClick={() => setMenuOpen(false)}>Contact</a>
           </nav>
@@ -115,7 +115,7 @@ export function SiteHeader() {
 export function SiteFooter() {
  const pathname = usePathname().replace(/\/$/, "") || "/";
  const home = "/en";
- const links = [["/en","Home"],["/en/hotel-information","Hotel Information"],["/en/rooms","Rooms"],["/en/gallery","Gallery"],["/en/location","Location"],["/en/dining","Dining"],["/en/events","Meetings and events"],["/en/contact","Contact"]];
+ const links = [["/en","Home"],["/en/hotel-information","Hotel Information"],["/en/rooms","Rooms"],["/en/gallery","Gallery"],["/en/location","Location"],["/en/dining","Café"],["/en/events","Meetings and events"],["/en/contact","Contact"]];
  const current = links.find(([href]) => href === pathname);
  const policy = pathname === "/en/policies";
  const pageLabel = current?.[1] ?? (policy ? "Hotel policies" : pathname.split("/").filter(Boolean).pop()?.replace(/-/g, " "));
