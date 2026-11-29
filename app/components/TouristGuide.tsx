@@ -34,7 +34,7 @@ export default function TouristGuide({ language, variant = "location" }: {
   }
 
   return (
-    <section className="section-wrap tourist-guide" aria-labelledby={headingId}>
+    <section className={`section-wrap tourist-guide tourist-guide--${variant}`} aria-labelledby={headingId}>
       <h2 id={headingId}>{heading}</h2>
       <p>{description}</p>
       <div className="tourist-guide-layout">

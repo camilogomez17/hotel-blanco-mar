@@ -83,16 +83,18 @@
   font-size: .875rem;
 }
 @media (min-width: 800px) {
-  .tourist-guide-layout {
+  .tourist-guide--home :is(.tourist-map-panel .tourist-map, .tourist-map-loading) {
+    height: clamp(350px, 32vw, 480px);
+  }
+  .tourist-guide--location .tourist-guide-layout {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(24px, 3vw, 40px);
   }
-  .tourist-map-panel {
+  .tourist-guide--location .tourist-map-panel {
     position: relative;
     align-self: stretch;
   }
-  .tourist-map-panel .tourist-map,
-  .tourist-map-loading {
+  .tourist-guide--location :is(.tourist-map-panel .tourist-map, .tourist-map-loading) {
     /* Let the list size the grid row, then fill the map column. */
     position: absolute;
     inset: 0;
