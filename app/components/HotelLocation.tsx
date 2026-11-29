@@ -16,11 +16,11 @@ export default function HotelLocation({ language = "es" }: { language?: "es" | "
           <div className="hotel-location-panel-body">
             <dl className="hotel-location-facts">
               <div><dt>{en ? "Self-parking:" : "Estacionamiento propio:"}</dt><dd>{en ? "Complimentary" : "Gratuito"}</dd></div>
-              <div><dt>{en ? "Valet parking:" : "Servicio de valet:"}</dt><dd>{en ? "Confirm with hotel" : "Consultar al hotel"}</dd></div>
-              <div><dt>{en ? "EV charging:" : "Carga de vehículos eléctricos:"}</dt><dd>{en ? "Confirm with hotel" : "Consultar al hotel"}</dd></div>
-              <div><dt>{en ? "Secured:" : "Seguridad:"}</dt><dd>{en ? "Confirm with hotel" : "Consultar al hotel"}</dd></div>
-              <div><dt>{en ? "Covered:" : "Estacionamiento techado:"}</dt><dd>{en ? "Confirm with hotel" : "Consultar al hotel"}</dd></div>
-              <div><dt>{en ? "In/out privileges:" : "Entradas y salidas:"}</dt><dd>{en ? "Confirm with hotel" : "Consultar al hotel"}</dd></div>
+              <div><dt>{en ? "Valet parking:" : "Servicio de valet:"}</dt><dd>{en ? "Yes" : "Sí"}</dd></div>
+              <div><dt>{en ? "EV charging:" : "Carga de vehículos eléctricos:"}</dt><dd>{en ? "No" : "No"}</dd></div>
+              <div><dt>{en ? "Secured:" : "Seguridad:"}</dt><dd>{en ? "Yes" : "Sí"}</dd></div>
+              <div><dt>{en ? "Covered:" : "Estacionamiento techado:"}</dt><dd>{en ? "Yes" : "Sí"}</dd></div>
+              <div><dt>{en ? "In/out privileges:" : "Entradas y salidas:"}</dt><dd>{en ? "Yes" : "Sí"}</dd></div>
             </dl>
           </div>
         </section>
