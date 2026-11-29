@@ -71,7 +71,7 @@ export function SiteHeader() {
             <a href="/galeria" onClick={() => setMenuOpen(false)}>Galería</a>
             <a href="/ubicacion" onClick={() => setMenuOpen(false)}>Ubicación</a>
             <a href="/gastronomia" onClick={() => setMenuOpen(false)}>Cafetería</a>
-            <a href="/eventos" onClick={() => setMenuOpen(false)}>Reuniones y eventos</a>
+            <a href="/eventos" onClick={() => setMenuOpen(false)}>Eventos</a>
             <a href="/contacto" onClick={() => setMenuOpen(false)}>Contacto</a>
           </nav>
           <div className="header-actions">
