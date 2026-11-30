@@ -34,6 +34,7 @@ export const metadata: Metadata = {
   keywords: ["Hotel BlueThree", "hotel en Chancay", "hoteles en Huaral", "habitaciones en Chancay", "alojamiento Chancay", "hotel Chancay Perú"],
   icons: { icon: [{ url: "/favicon.svg?v=2", type: "image/svg+xml" }], shortcut: "/favicon.svg?v=2" },
   description: "Hotel BlueThree Chancay, Perú. Descubre habitaciones, suites, jacuzzi, cafetería y eventos. Consulta disponibilidad y reserva directamente con el hotel.",
+  alternates: { canonical: "/", languages: { "es-PE": "/", en: "/en", "x-default": "/" } },
   robots: { index: true, follow: true },
   openGraph: {
     title: "Hotel BlueThree Chancay",
