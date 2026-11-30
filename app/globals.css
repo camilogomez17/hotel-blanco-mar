@@ -2242,3 +2242,8 @@ body :is(h1, h2, h3, h4, h5) {
   font-family: var(--font-headline) !important;
   font-weight: var(--font-headline-weight) !important;
 }
+
+/* Consistent heading capitalization across both language versions. */
+h1, h2, h3, h4, h5 {
+  text-transform: capitalize !important;
+}
