@@ -1,11 +1,6 @@
 import type { MetadataRoute } from "next";
-const origin = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
-const site = origin.replace(/\/$/, "");
-
+const site = "https://hotelbluethreechancay.com";
+const pairs = [["","/en"],["/habitaciones","/en/rooms"],["/informacion-del-hotel","/en/hotel-information"],["/galeria","/en/gallery"],["/ubicacion","/en/location"],["/gastronomia","/en/dining"],["/eventos","/en/events"],["/contacto","/en/contact"],["/politicas","/en/policies"]];
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", "/habitaciones", "/informacion-del-hotel", "/ubicacion", "/contacto"];
-  return paths.flatMap(path => [
-    { url: `${site}${path || "/"}`, alternates: { languages: { "es-PE": `${site}${path || "/"}`, en: `${site}/en${path}` } } },
-    { url: `${site}/en${path}`, alternates: { languages: { "es-PE": `${site}${path || "/"}`, en: `${site}/en${path}` } } },
-  ]);
+ return pairs.flatMap(([es,en]) => [es,en].map(path => ({url: site + (path || "/"), alternates: {languages: {"es-PE": site + (es || "/"), "en": site + en, "x-default": site + (es || "/")}}})));
 }
