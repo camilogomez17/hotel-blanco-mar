@@ -2232,3 +2232,13 @@ main.hotel-home > :is(section, .hotel-overview-split, .hotel-utility-rail, .hote
     min-height: 112px;
   }
 }
+
+/* Shared headline typography, based on the Hilton design tokens. */
+:root {
+  --font-headline: "Stag Bold", var(--font-hotel-display), Georgia, serif;
+  --font-headline-weight: 500;
+}
+body :is(h1, h2, h3, h4, h5) {
+  font-family: var(--font-headline) !important;
+  font-weight: var(--font-headline-weight) !important;
+}
