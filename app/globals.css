@@ -2269,3 +2269,14 @@ body .site-footer :is(h1,h2,h3,h4,h5) {
   color: #fff !important;
 }
 body #home-faq-heading { color: #000 !important; }
+
+/* Discreet, accessible footer legal notices */
+.site-footer .footer-legal { padding: 12px 20px 18px; max-width: 1200px; margin: 0 auto; font-size: 12px; line-height: 1.6; text-align: center; color: #c5cbd2; }
+.site-footer .footer-legal-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 4px 18px; }
+.site-footer .footer-legal details { max-width: 100%; min-width: 0; }
+.site-footer .footer-legal summary, .site-footer .footer-legal a { color: inherit; font-size: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.site-footer .footer-legal summary { list-style: none; }
+.site-footer .footer-legal summary::-webkit-details-marker { display: none; }
+.site-footer .footer-legal summary:focus-visible, .site-footer .footer-legal a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.site-footer .footer-legal-copy { max-width: 680px; padding: 12px 0; text-align: start; overflow-wrap: anywhere; }
+.site-footer .footer-legal p { margin: 8px 0 0; font-size: inherit; color: inherit; }
