@@ -1,4 +1,5 @@
 "use client";
+import LegalFooter from "./LegalFooter";
 
 import { expediaUrl, hotelsUrl } from "../data/hotel";
 import StayCalendar from "./StayCalendar";
@@ -159,6 +160,7 @@ export function SiteFooter() {
             <Link href="/">Volver arriba ↑</Link>
           </div>
         </div>
+        <LegalFooter language="es" />
       </footer>
  );;
 }
