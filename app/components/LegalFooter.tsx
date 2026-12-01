@@ -1,4 +1,6 @@
-export default function LegalFooter({ language }: { language: "es" | "en" }) {
+export default async function LegalFooter({ language }: { language: "es" | "en" }) {
+  "use cache";
+
   const en = language === "en";
   const sections = en ? [
     ["Terms of Use", "This website provides hotel information and availability inquiries. Sending an inquiry does not confirm a reservation. Rates, payment, cancellation and stay conditions must be confirmed with the hotel. External booking services have their own terms. Nothing here limits mandatory consumer rights."],

@@ -74,7 +74,7 @@ export default function RoomsCatalog({ language = "es" }: { language?: "es" | "e
             const highlights = [room.features.filter(f => /cama/i.test(f)).map(tr).join(" + "), ...room.features.filter(f => /personas|adultos|Aire acondicionado|Minibar/i.test(f) && !(room.src.includes("DoubleBedRoomJacuzzi") && f === "Minibar")).map(tr)].filter(Boolean);
             return <li key={room.name + room.src} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-[#d7e0e8] bg-white">
               <h3 className="flex min-h-[76px] shrink-0 items-center px-4 py-3 text-lg leading-snug font-bold">{tr(room.name)}</h3>
-              <Image width={1200} height={800} className="aspect-7/4 w-full shrink-0 object-cover" src={room.src} alt={tr(room.name)} loading={index < 2 ? "eager" : "lazy"} />
+              <Image width={1200} height={800} className="aspect-7/4 w-full shrink-0 object-cover" src={room.src} alt={tr(room.name)} sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" loading={index < 2 ? "eager" : "lazy"} />
               <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
                 <p className="text-sm text-[#52616f]">{room.quantity} {en ? (room.quantity === 1 ? "unit" : "units") : (room.quantity === 1 ? "unidad" : "unidades")}</p>
                 <details className="mb-3">

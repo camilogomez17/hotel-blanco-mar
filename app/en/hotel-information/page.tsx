@@ -1,14 +1,9 @@
-import type { Metadata } from "next";
 import AdditionalPolicies from "../../components/AdditionalPolicies";
 import HotelAmenities from "../../components/HotelAmenities";
 import ForYourStay from "../../components/ForYourStay";
 import FeaturedAmenities from "../../components/FeaturedAmenities";
 import { ServicesGrid } from "../components/ServicesGrid";
 
-export const metadata: Metadata = {
-  title: "Hotel Information | Hotel BlueThree Chancay",
-  description: "Discover Hotel BlueThree Chancay amenities: Wi-Fi, rooms with jacuzzi, café, parking and more.",
-};
 
 export default function HotelInformationPage() {
   return <main className="services-page">

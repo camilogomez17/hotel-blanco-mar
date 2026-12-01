@@ -268,7 +268,7 @@ a{color:inherit;text-decoration:none}
 .hotel-search-widget{position:relative;z-index:30;background:#fff;border-bottom:1px solid #e5e5e5;padding:24px 32px 17px}
 .hotel-search-inner{max-width:1280px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:32px}
 .hotel-search-identity{min-width:240px;flex:1 1 310px}
-.hotel-search-identity h1{font-family:var(--site-font);font-weight:700;color:#003b71;font-size:clamp(23px,2vw,30px);line-height:1.25;margin:0 0 10px}
+.hotel-search-identity .hotel-search-name{font-family:var(--site-font);font-weight:700;color:#003b71;font-size:clamp(23px,2vw,30px);line-height:1.25;margin:0 0 10px}
 .hotel-search-identity a{font-size:13px;color:#003b71;text-decoration:underline;text-underline-offset:3px;line-height:1.5}
 .hotel-search-form{display:flex;align-items:end;justify-content:flex-end;flex-wrap:wrap;gap:10px;flex:2 1 750px}
 .hotel-date-fields,.hotel-search-selects{display:flex;gap:8px}
@@ -283,7 +283,7 @@ a{color:inherit;text-decoration:none}
 .hotel-search-submit:hover{background:#00264e}
 .hotel-search-disclaimer{max-width:1280px;margin:9px auto 0;color:#697584;font-size:10px;line-height:1.4;text-align:right}
 @media(max-width:1200px){.hotel-search-inner{flex-direction:column;align-items:stretch;gap:20px}.hotel-search-identity{flex:auto;text-align:center}.hotel-search-form{flex:auto;justify-content:center}.hotel-search-disclaimer{text-align:center}}
-@media(max-width:760px){.hotel-search-widget{padding:22px 18px 16px}.hotel-search-identity h1{font-size:24px}.hotel-search-identity a{font-size:12px}.hotel-search-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hotel-date-fields,.hotel-search-selects{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}.hotel-date-fields input,.hotel-search-selects select,.hotel-rate-field select{width:100%}.hotel-rate-field{grid-column:1/-1}.hotel-search-submit{grid-column:1/-1;width:100%}.hotel-search-disclaimer{margin-top:12px}}
+@media(max-width:760px){.hotel-search-widget{padding:22px 18px 16px}.hotel-search-identity .hotel-search-name{font-size:24px}.hotel-search-identity a{font-size:12px}.hotel-search-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hotel-date-fields,.hotel-search-selects{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}.hotel-date-fields input,.hotel-search-selects select,.hotel-rate-field select{width:100%}.hotel-rate-field{grid-column:1/-1}.hotel-search-submit{grid-column:1/-1;width:100%}.hotel-search-disclaimer{margin-top:12px}}
 
 
 .filmstrip-hero{position:relative;margin:0 0 48px;overflow:hidden}
@@ -1683,7 +1683,7 @@ main.events-page :is(h1,h2,h3) {
 }
 
 /* Shared display typography for the homepage and guest information pages. */
-body:has(main:is(.hotel-home,.blue-rooms-page,.services-page,.hotel-location-page), .content-gallery-grid) .hotel-search-identity h1,
+body:has(main:is(.hotel-home,.blue-rooms-page,.services-page,.hotel-location-page), .content-gallery-grid) .hotel-search-identity .hotel-search-name,
 main.hotel-home :is(section,.hotel-overview-split) :is(h1,h2),
 main.blue-rooms-page .section-wrap :is(h1,h2),
 main.services-page :is(h1,h2,.hotel-amenities-category h3,.for-your-stay-tile h3),

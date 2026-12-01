@@ -1,11 +1,6 @@
-import type { Metadata } from "next";
-import CafeOverview from "../components/CafeOverview";
-import { whatsapp } from "../data/hotel";
+import CafeOverview from "@/app/components/CafeOverview";
+import { whatsapp } from "@/app/data/hotel";
 
-export const metadata: Metadata = {
-  title: "Cafetería | Hotel BlueThree Chancay",
-  description: "Consulta el menú de Cafetería BlueThree: desayunos, jugos naturales, bebidas y más.",
-};
 
 const breakfast = [
   { name: "Pan con huevo", description: "2 huevos", portion: "2 panes" },
