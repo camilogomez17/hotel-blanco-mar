@@ -19,9 +19,11 @@ export default function HomeDiningFeature({ language }: { language: "es" | "en" 
         <p>{es
           ? "Disfruta desayunos, jugos naturales y bebidas en Cafetería BlueThree."
           : "Enjoy breakfast, fresh juices, and drinks at BlueThree Café."}</p>
-        <Link className="button button-dark" href={es ? "/gastronomia" : "/en/dining"}>
-          {es ? "Ver el menú" : "Explore dining"}
-        </Link>
+        <div style={{ display: "flex", justifyContent: "center" }}>
+          <Link className="button button-dark" href={es ? "/gastronomia" : "/en/dining"}>
+            {es ? "Ver el menú" : "Explore dining"}
+          </Link>
+        </div>
       </div>
     </section>
   );
