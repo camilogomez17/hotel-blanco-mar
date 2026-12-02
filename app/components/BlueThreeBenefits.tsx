@@ -13,22 +13,22 @@ export default function BlueThreeBenefits({language}:{language:"es"|"en"}) {
   const english=language==="en";
   const items=english?[
     ["Explore our rooms","/en/rooms"],
-    ["Room decoration","/en/gallery#decorated"],
+    ["Guest information","/en/hotel-information"],
     ["Discover amenities","/en/hotel-information"],
     ["Explore our location","/en/location"],
     ["Ask about special stays","/en/contact"],
-    ["Digital Key","/en/hotel-information#digital-key"]
+    ["Contact and reservations","/en/contact"]
   ]:[
     ["Explora nuestras habitaciones","/habitaciones"],
-    ["Decoración de cuartos","/galeria#decorated"],
+    ["Información para huéspedes","/informacion-del-hotel"],
     ["Conoce los servicios","/informacion-del-hotel"],
     ["Descubre la ubicación","/ubicacion"],
     ["Consulta estadías especiales","/contacto"],
-    ["Llave digital","/informacion-del-hotel#digital-key"]
+    ["Contacto y reservas","/contacto"]
   ];
   return <section className="bluethree-benefits" aria-labelledby="bluethree-benefits-title">
     <div className="bluethree-benefits-inner">
-      <h2 id="bluethree-benefits-title">BlueThree</h2>
+      <h2 id="bluethree-benefits-title">Hotel Blanco Mar</h2>
       <ul className="bluethree-benefits-list">
         {items.map(([label,href],index)=><li key={href+label}>
           <Link href={href}>

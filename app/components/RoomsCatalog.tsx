@@ -4,41 +4,31 @@ import { useState } from "react";
 import { rooms, whatsapp } from "../data/hotel";
 import { roomTranslations } from "../data/roomTranslations";
 
-const mapsUrl = "https://www.google.com/maps/search/?api=1&query=Hotel%20BlueThree%20Chancay";
+const mapsUrl = "https://www.google.com/maps/dir/?api=1&destination=11.195237,-74.226814";
 import Image from 'next/image'
 
 export default function RoomsCatalog({ language = "es" }: { language?: "es" | "en" }) {
   const en = language === "en";
   const [category, setCategory] = useState("all");
-  const tabs = [{id:"all",es:"Todas",en:"All"},{id:"guest",es:"Habitaciones con jacuzzi",en:"Jacuzzi rooms"},{id:"suites",es:"Suites",en:"Suites"},{id:"double",es:"Dobles con jacuzzi",en:"Double rooms with jacuzzi"}];
-  const orderedRooms = [...rooms].reverse();
-  const balcony = orderedRooms.findIndex(room => room.src.endsWith('/JacuzziBalconyGardenViewSuite.jpeg'));
-  const tantric = orderedRooms.findIndex(room => room.src.endsWith('/JacuzziRoomGardenView.jpeg'));
-  if (balcony >= 0 && tantric >= 0) {
-    [orderedRooms[balcony], orderedRooms[tantric]] = [orderedRooms[tantric], orderedRooms[balcony]];
-  }
-  const visibleRooms = orderedRooms.filter(room => {
-    const isDouble = room.features.reduce((count, feature) => count + Number(feature.match(/^(\d+) camas?\b/i)?.[1] ?? 0), 0) >= 2;
-    const isSuite = /suite|deluxe junior/i.test(room.name);
-    if (category === "all") return true;
-    if (category === "double") return isDouble;
-    if (category === "suites") return isSuite && !isDouble;
-    return !isSuite && !isDouble;
-  });
+  const tabs = [
+    { id: "all", es: "Todas", en: "All" },
+    ...rooms.map((room, index) => ({ id: String(index), es: room.name, en: ["Single room", "Double room", "Triple room", "Quadruple room"][index] })),
+  ];
+  const visibleRooms = category === "all" ? rooms : rooms.filter((_, index) => String(index) === category);
   const tr = (s: string) => en ? (roomTranslations[s] ?? s) : s;
   const commonFeatures = ["Wi-Fi", "No fumar", "Estacionamiento incluido", "Aire acondicionado", "Calefacción", "Minibar"]
     .filter(feature => rooms.length > 0 && rooms.every(room => room.features.includes(feature)))
     .map(feature => feature === "No fumar" ? (en ? "Non-smoking rooms" : "Habitaciones para no fumadores") : tr(feature));
   const stayFeatures = [
     ...commonFeatures,
-    en ? "Jacuzzi in select rooms" : "Jacuzzi en habitaciones seleccionadas",
-    en ? "Rates with breakfast included" : "Tarifas con desayuno incluido",
-    en ? "Room decoration service" : "Servicio de decoración de habitaciones",
+    en ? "Private bathroom" : "Baño privado",
+    en ? "Flat-screen TV" : "Televisor de pantalla plana",
+    en ? "Non-smoking rooms" : "Habitaciones para no fumadores",
   ];
 
   return <main className="blue-rooms-page">
     <header className="section-wrap">
-      <h1 className="py-6 text-center text-[32px] leading-tight font-bold text-[#002b55] sm:py-7 sm:text-[40px]">{en ? "Rooms and suites" : "Habitaciones y suites"}</h1>
+      <h1 className="py-6 text-center text-[32px] leading-tight font-bold text-[#002b55] sm:py-7 sm:text-[40px]">{en ? "Rooms" : "Habitaciones"}</h1>
       <div className="mb-4 sm:mb-5">
         <h2 className="pb-2 text-center text-lg font-bold text-[#002b55]">{en ? "Amenities and stay options" : "Comodidades y opciones para tu estadía"}</h2>
         <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-base">
@@ -76,7 +66,7 @@ export default function RoomsCatalog({ language = "es" }: { language?: "es" | "e
               <Image width={1200} height={800} className="aspect-7/4 w-full object-cover" src={room.src} alt={tr(room.name)} loading={index < 2 ? "eager" : "lazy"} />
               <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
                 <h3 className="text-lg leading-snug font-bold">{tr(room.name)}</h3>
-                <p className="text-sm text-[#52616f]">{room.quantity} {en ? (room.quantity === 1 ? "unit" : "units") : (room.quantity === 1 ? "unidad" : "unidades")}</p>
+                <p className="text-sm text-[#52616f]">{room.features[0]}</p>
                 <details className="mb-3">
                   <summary className="cursor-pointer py-1 text-sm font-semibold text-[#003b71] underline">{en ? "View room details" : "Ver detalles de la habitación"}</summary>
                   <p className="my-2 text-sm">{en ? tr(room.name) : room.description}</p>
@@ -90,6 +80,6 @@ export default function RoomsCatalog({ language = "es" }: { language?: "es" | "e
         </ul>
       </div>
     </section>
-    <footer className="section-wrap blue-rooms-footer"><a href={mapsUrl} target="_blank" rel="noopener noreferrer">{en ? "View Hotel BlueThree On Google Maps ↗" : "Ver Hotel BlueThree En Google Maps ↗"}</a></footer>
+    <footer className="section-wrap blue-rooms-footer"><a href={mapsUrl} target="_blank" rel="noopener noreferrer">{en ? "View Hotel Blanco Mar On Google Maps ↗" : "Ver Hotel Blanco Mar En Google Maps ↗"}</a></footer>
   </main>;
 }

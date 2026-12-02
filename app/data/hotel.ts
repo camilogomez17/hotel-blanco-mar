@@ -1,240 +1,54 @@
-export const expediaUrl = "https://www.expedia.com/Chancay-Hotels-Blue-Three.h89732652.Hotel-Information";
-export const hotelsUrl = "https://www.hotels.com/ho2872444864/blue-three-chancay-peru/";
-export const whatsapp = "https://wa.me/message/IPFK3E5CKTNGK1";
-export const tripAdvisor = "https://www.tripadvisor.com/Hotel_Review-g2336594-d24005682-Reviews-Hotel_BlueThree_Chancay-Chancay_Lima_Region.html";
+export const expediaUrl = "https://caribe-mar-santa-marta.hotelinsantamarta.com/";
+export const hotelsUrl = "https://blancomarmarta.hotelsantamarta.org/";
+export const whatsapp = "https://www.booking.com/hotel/co/caribe-mar.html";
+export const tripAdvisor = "https://www.booking.com/hotel/co/caribe-mar.html";
 export const rooms = [
   {
-    "src": "/organized_photos/rooms/JuniorSuite.jpeg",
-    "quantity": 4,
-    "name": "Suite junior",
-    "description": "Suite junior para dos personas con escritorio, minibar y Smart TV de 32 pulgadas.",
+    "src": "/blanco-mar/room-1.svg",
+    "quantity": null,
+    "name": "Habitación individual",
+    "description": "Aire acondicionado, Baño privado, Televisor de pantalla plana.",
     "features": [
-      "1 cama de 2 plazas",
+      "1 persona",
+      "Aire acondicionado",
+      "Baño privado",
+      "Televisor de pantalla plana"
+    ]
+  },
+  {
+    "src": "/blanco-mar/room-2.svg",
+    "quantity": null,
+    "name": "Habitación doble",
+    "description": "Aire acondicionado, Baño privado, Televisor de pantalla plana.",
+    "features": [
       "2 personas",
-      "Smart TV 32 pulgadas",
-      "Wi-Fi",
-      "Escritorio",
       "Aire acondicionado",
-      "Calefacción",
-      "Minibar",
-      "Intercomunicador",
-      "Plancha",
-      "Jarra eléctrica",
-      "Secadora de pelo",
-      "Champú y jabón",
-      "Toallas",
-      "No fumar",
-      "Estacionamiento incluido"
+      "Baño privado",
+      "Televisor de pantalla plana"
     ]
   },
   {
-    "src": "/organized_photos/rooms/DeluxeJuniorSuite.jpeg",
-    "quantity": 4,
-    "name": "Deluxe Junior",
-    "description": "Deluxe Junior con escritorio, minibar, aire acondicionado y Smart TV de 32 pulgadas.",
+    "src": "/blanco-mar/room-3.svg",
+    "quantity": null,
+    "name": "Habitación triple",
+    "description": "Aire acondicionado, Baño privado, Televisor de pantalla plana.",
     "features": [
-      "1 cama de 2 plazas",
-      "2 personas",
-      "Smart TV 32 pulgadas",
-      "Wi-Fi",
-      "Escritorio",
+      "3 personas",
       "Aire acondicionado",
-      "Calefacción",
-      "Minibar",
-      "Intercomunicador",
-      "Plancha",
-      "Jarra eléctrica",
-      "Secadora de pelo",
-      "Champú y jabón",
-      "Toallas",
-      "No fumar",
-      "Estacionamiento incluido"
+      "Baño privado",
+      "Televisor de pantalla plana"
     ]
   },
   {
-    "src": "/organized_photos/rooms/DeluxeSuiteTwoBed.jpeg",
-    "quantity": 1,
-    "name": "Suite deluxe",
-    "description": "Suite deluxe con cama de 2 plazas, Smart TV de 42 pulgadas, minibar y caja fuerte.",
+    "src": "/blanco-mar/room-4.svg",
+    "quantity": null,
+    "name": "Habitación cuádruple",
+    "description": "Aire acondicionado, Baño privado, Televisor de pantalla plana.",
     "features": [
-      "1 cama de 2 plazas",
-      "2 personas",
-      "Smart TV 42 pulgadas",
-      "Wi-Fi",
-      "Caja fuerte",
+      "4 personas",
       "Aire acondicionado",
-      "Calefacción",
-      "Minibar",
-      "Intercomunicador",
-      "Plancha",
-      "Jarra eléctrica",
-      "Secadora de pelo",
-      "Champú y jabón",
-      "Toallas",
-      "No fumar",
-      "Estacionamiento incluido"
-    ]
-  },
-  {
-    "src": "/organized_photos/rooms/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg",
-    "quantity": 3,
-    "name": "Jacuzzi con dos camas, balcón y vista panorámica",
-    "description": "Habitación con dos camas de distinto tamaño, jacuzzi, balcón y vista panorámica.",
-    "features": [
-      "2 Adultos + 1 niño. (menores de 18 años)",
-      "3 adultos + 1 niño. (menores de 18 años)",
-      "1 cama de 2½ plazas",
-      "1 cama de 1½ plazas",
-      "Jacuzzi",
-      "Balcón y vista panorámica",
-      "Smart TV 42 pulgadas",
-      "Wi-Fi",
-      "Caja fuerte",
-      "Aire acondicionado",
-      "Calefacción",
-      "Minibar",
-      "Intercomunicador",
-      "Plancha",
-      "Jarra eléctrica",
-      "Secadora de pelo",
-      "Champú y jabón",
-      "Toallas y batas",
-      "No fumar",
-      "Estacionamiento incluido"
-    ]
-  },
-  {
-    "src": "/organized_photos/rooms/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg",
-    "quantity": 2,
-    "name": "Jacuzzi tántrica con dos camas vista jardín",
-    "description": "Habitación con dos camas de distinto tamaño, jacuzzi, balcón y vista panorámica.",
-    "features": [
-      "2 Adultos + 1 niño. (menores de 18 años)",
-      "3 adultos + 1 niño. (menores de 18 años)",
-      "1 cama de 2½ plazas",
-      "1 cama de 1½ plazas",
-      "Jacuzzi",
-      "Balcón y vista panorámica",
-      "Smart TV 42 pulgadas",
-      "Wi-Fi",
-      "Caja fuerte",
-      "Aire acondicionado",
-      "Calefacción",
-      "Minibar",
-      "Intercomunicador",
-      "Plancha",
-      "Jarra eléctrica",
-      "Secadora de pelo",
-      "Champú y jabón",
-      "Toallas y batas",
-      "No fumar",
-      "Estacionamiento incluido"
-    ]
-  },
-  {
-    "src": "/organized_photos/rooms/GardenViewRoomWithJacuzzi.jpeg",
-    "quantity": 1,
-    "name": "Jacuzzi tántrica con vista al jardín",
-    "description": "Habitación para dos personas con jacuzzi, silla tántrica y vista al jardín.",
-    "features": [
-      "1 cama de 2 plazas",
-      "2 personas",
-      "Jacuzzi",
-      "Silla tántrica",
-      "Vista al jardín",
-      "Smart TV 32 pulgadas",
-      "Wi-Fi",
-      "Escritorio",
-      "Aire acondicionado",
-      "Calefacción",
-      "Minibar",
-      "Intercomunicador",
-      "Plancha",
-      "Jarra eléctrica",
-      "Secadora de pelo",
-      "Champú y jabón",
-      "Toallas",
-      "No fumar",
-      "Estacionamiento incluido"
-    ]
-  },
-  {
-    "src": "/organized_photos/rooms/JacuzziBalconyGardenViewSuite.jpeg",
-    "quantity": 1,
-    "name": "Jacuzzi y balcón con vista al jardín",
-    "description": "Habitación con jacuzzi, balcón con vista al jardín y Smart TV de 42 pulgadas.",
-    "features": [
-      "1 cama de 2½ plazas",
-      "2 personas",
-      "Jacuzzi",
-      "Balcón con vista al jardín",
-      "Smart TV 42 pulgadas",
-      "Wi-Fi",
-      "Caja fuerte",
-      "Aire acondicionado",
-      "Calefacción",
-      "Minibar",
-      "Intercomunicador",
-      "Plancha",
-      "Jarra eléctrica",
-      "Secadora de pelo",
-      "Champú y jabón",
-      "Toallas y batas",
-      "No fumar",
-      "Estacionamiento incluido"
-    ]
-  },
-  {
-    "src": "/organized_photos/rooms/JacuzziBalconyRoomPanoramicView.jpeg",
-    "quantity": 2,
-    "name": "Jacuzzi y balcón con vista panorámica",
-    "description": "Habitación para dos personas con jacuzzi, balcón panorámico y Smart TV de 42 pulgadas.",
-    "features": [
-      "1 cama de 2½ plazas",
-      "2 personas",
-      "Jacuzzi",
-      "Balcón y vista panorámica",
-      "Smart TV 42 pulgadas",
-      "Wi-Fi",
-      "Caja fuerte",
-      "Aire acondicionado",
-      "Calefacción",
-      "Minibar",
-      "Intercomunicador",
-      "Plancha",
-      "Jarra eléctrica",
-      "Secadora de pelo",
-      "Champú y jabón",
-      "Toallas y batas",
-      "No fumar",
-      "Estacionamiento incluido"
-    ]
-  },
-  {
-    "src": "/organized_photos/rooms/JacuzziRoomGardenView.jpeg",
-    "quantity": 1,
-    "name": "Jacuzzi tántrica con vista al jardín",
-    "description": "Habitación para dos personas con jacuzzi, silla tántrica y vista al jardín.",
-    "features": [
-      "1 cama de 2½ plazas",
-      "2 personas",
-      "Jacuzzi",
-      "Silla tántrica",
-      "Vista al jardín",
-      "Smart TV 32 pulgadas",
-      "Wi-Fi",
-      "Escritorio",
-      "Aire acondicionado",
-      "Calefacción",
-      "Minibar",
-      "Intercomunicador",
-      "Plancha",
-      "Jarra eléctrica",
-      "Secadora de pelo",
-      "Champú y jabón",
-      "Toallas",
-      "No fumar",
-      "Estacionamiento incluido"
+      "Baño privado",
+      "Televisor de pantalla plana"
     ]
   }
 ];
