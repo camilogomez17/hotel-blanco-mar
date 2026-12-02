@@ -1,21 +1,51 @@
 import Link from "next/link";
 
 export const services = [
-  { name: "Wi-Fi", icon: "wifi", detail: "Ask about connectivity during your stay." },
-  { name: "Parking", icon: "parking", detail: "Confirm availability and parking conditions." },
-  { name: "Air conditioning", icon: "air", detail: "Available in all rooms." },
-  { name: "Cafeteria", icon: "dining", detail: "Food and drinks from the hotel's café menu." },
-  { name: "Breakfast", icon: "breakfast", detail: "Ask about included options and serving hours." },
-  { name: "24-hour reception", icon: "clock", detail: "Reception assistance during your stay." },
-  { name: "Room service", icon: "service", detail: "Confirm available options with reception." },
-  { name: "Rooms with jacuzzi", icon: "bath", detail: "Available in selected room categories." },
-  { name: "Laundry", icon: "laundry", detail: "Ask about availability and possible charges." },
-  { name: "Events and meetings", icon: "meeting", detail: "Ask about spaces and arrangements." },
-  { name: "Local information", icon: "map", detail: "Ask for information about Chancay." },
-  { name: "Airport and local transfers", icon: "map", detail: "Available on request for an additional charge; confirm routes and pricing." },
-  { name: "Room decoration", icon: "meeting", detail: "Anniversaries, birthdays, holidays and weddings. Ask about packages and pricing." },
-  { name: "Pet-friendly", icon: "pets", detail: "Pets are welcome." },
-  { name: "Digital keys", icon: "key", detail: "Digital keys available." },
+  {
+    "name": "Free Wi-Fi",
+    "icon": "wifi",
+    "detail": "Available in public areas."
+  },
+  {
+    "name": "Parking",
+    "icon": "parking",
+    "detail": "Ask the hotel about availability."
+  },
+  {
+    "name": "Air conditioning",
+    "icon": "air",
+    "detail": "Available in guest rooms."
+  },
+  {
+    "name": "24-hour front desk",
+    "icon": "clock",
+    "detail": "Reception is staffed around the clock."
+  },
+  {
+    "name": "Luggage storage",
+    "icon": "service",
+    "detail": "Ask at the front desk."
+  },
+  {
+    "name": "Housekeeping",
+    "icon": "service",
+    "detail": "Available during your stay."
+  },
+  {
+    "name": "Private bathroom",
+    "icon": "bath",
+    "detail": "Guest rooms have a private bathroom."
+  },
+  {
+    "name": "Key access",
+    "icon": "key",
+    "detail": "Access with a key."
+  },
+  {
+    "name": "Local information",
+    "icon": "map",
+    "detail": "Explore El Rodadero in Santa Marta."
+  }
 ];
 
 const paths: Record<string, string[]> = {
@@ -43,7 +73,7 @@ export function ServiceIcon({ icon }: { icon: string }) {
 
 export function ServicesGrid({ full = false }: { full?: boolean }) {
   return <div className={full ? "amenities-content amenities-full" : "amenities-content"}>
-    <h2 className="amenities-heading">{full ? "Hotel BlueThree amenities" : "Our amenities"}</h2>
+    <h2 className="amenities-heading">{full ? "Hotel Blanco Mar amenities" : "Our amenities"}</h2>
     <ul className="hotel-amenity-grid">
       {services.map((service) => <li key={service.name} className="hotel-amenity-item">
         <ServiceIcon icon={service.icon} />

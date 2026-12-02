@@ -23,8 +23,8 @@ export default function TouristGuide({ language, variant = "location" }: {
     ? (en ? "Location and transportation" : "Ubicación y transporte")
     : (en ? "Tourist attractions near the hotel" : "Lugares turísticos cerca del hotel");
   const description = home ? locationDescription[language] : (en
-    ? "Explore Chancay and its surroundings from Hotel BlueThree."
-    : "Descubra Chancay y sus alrededores desde Hotel BlueThree.");
+    ? "Explore El Rodadero and its surroundings from Hotel Blanco Mar."
+    : "Descubre El Rodadero y sus alrededores desde Hotel Blanco Mar.");
   const [active, setActive] = useState<number | null>(null);
   const [requested, setRequested] = useState<{ number: number } | null>(null);
 
@@ -38,7 +38,7 @@ export default function TouristGuide({ language, variant = "location" }: {
       <h2 id={headingId}>{heading}</h2>
       <p>{description}</p>
       <div className="tourist-guide-layout">
-        <div className="tourist-map-panel" role="region" aria-label={en ? "Interactive map of Chancay" : "Mapa interactivo de Chancay"}>
+        <div className="tourist-map-panel" role="region" aria-label={en ? "Interactive map of El Rodadero" : "Mapa interactivo de El Rodadero"}>
           <TouristMap stops={stops} en={en} requested={requested} onSelect={setActive} />
         </div>
         <ol className="tourist-stop-list" role="list">

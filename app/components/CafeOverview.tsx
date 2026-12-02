@@ -3,32 +3,32 @@ import { whatsapp } from "../data/hotel";
 
 const copy = {
   es: {
-    photoAlt: "Bandeja de desayuno con café, fruta, pan y jugo de naranja",
+    photoAlt: "",
     title: "Cafetería y bebidas",
-    intro: "Descubre el menú de Cafetería BlueThree. Desayunos, jugos y bebidas para acompañar tu estadía.",
+    intro: "Consulta con recepción las opciones de comida en El Rodadero.",
     breakfast: "Desayuno",
-    price: "Desayuno incluido con la habitación. Opciones adicionales con cargo.",
+    price: "Consulta con recepción.",
     priceLabel: "Precio",
     typeLabel: "Tipo",
-    type: "A la carta",
+    type: "—",
     detailsLabel: "Detalles",
     details: "Contacta directamente con el hotel para más información.",
     dining: "Servicios de cafetería",
-    amenities: ["Cafetería", "Servicio a la habitación", "Dietas especiales (vegetarianas, veganas, etc.)", "Comida para niños", "Características de accesibilidad"],
+    amenities: ["Consulta con recepción", "", "", "", ""],
   },
   en: {
-    photoAlt: "Breakfast tray with coffee, fruit, bread, and orange juice",
+    photoAlt: "",
     title: "Café and drinks",
-    intro: "Discover the BlueThree Café menu: breakfasts, juices and drinks to enjoy during your stay.",
+    intro: "Ask reception about dining options in El Rodadero.",
     breakfast: "Breakfast",
-    price: "Breakfast is included with your room. Additional options are available for a fee.",
+    price: "Ask reception about availability.",
     priceLabel: "Price",
     typeLabel: "Type",
-    type: "A la carta",
+    type: "—",
     detailsLabel: "Details",
     details: "Contact directly for more information.",
     dining: "Dining amenities",
-    amenities: ["Café", "Room service", "Special diets (vegetarian, vegan, etc.)", "Kids’ meals", "Accessible features"],
+    amenities: ["Ask reception", "", "", "", ""],
   },
 };
 
@@ -59,7 +59,7 @@ export default function CafeOverview({ language }: { language: keyof typeof copy
     <>
       <div className="cafe-hero">
         <Image
-          src="/organized_photos/dining/bluethree-breakfast-tray.jpg"
+          src="/blanco-mar/placeholder.svg?slot=bluethree-breakfast-tray-jpg"
           alt={text.photoAlt}
           fill
           sizes="100vw"

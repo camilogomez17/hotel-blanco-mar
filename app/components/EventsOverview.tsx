@@ -8,7 +8,7 @@ import { whatsapp } from "../data/hotel";
 const copy = {
   es: {
     title: "Reuniones y eventos",
-    intro: "Organiza una reunión de trabajo o celebra una ocasión especial en Hotel BlueThree Chancay. Cuéntanos qué tienes en mente para consultar espacios, servicios y cotizaciones.",
+    intro: "Consulta con el hotel sobre alojamiento para grupos y opciones para tu visita.",
     options: "Planifica tu evento",
     venueFacts: ["Salón de reuniones", "Habitaciones para huéspedes", "Montaje más amplio", "Espacio total para eventos"],
     cards: [
@@ -18,11 +18,11 @@ const copy = {
       { title: "Celebra una ocasión especial", description: "Pregunta por opciones de decoración para cumpleaños y aniversarios.", action: "Consultar decoraciones" },
     ],
     celebration: { title: "Celebraciones y decoraciones", description: "Consulta las opciones de decoración para cumpleaños, aniversarios y otras ocasiones especiales.", action: "Consultar decoraciones" },
-    capacity: { title: "Tabla de capacidad", description: "Consulta la capacidad del salón y confirma con el hotel el montaje que necesitas.", roomLabel: "Espacio", room: "Salón de eventos", setupLabel: "Montaje", guestsLabel: "Capacidad", banquetLabel: "Banquete", transferLabel: "Traslado", decorationLabel: "Decoración", serviceStatus: "Para confirmar", guests: "100 personas", confirm: "Por confirmar", action: "Consultar capacidad" },
+    capacity: { title: "Tabla de capacidad", description: "Consulta la capacidad del salón y confirma con el hotel el montaje que necesitas.", roomLabel: "Espacio", room: "Salón de eventos", setupLabel: "Montaje", guestsLabel: "Capacidad", banquetLabel: "Banquete", transferLabel: "Traslado", decorationLabel: "Decoración", serviceStatus: "Para confirmar", guests: "Por confirmar", confirm: "Por confirmar", action: "Consultar capacidad" },
   },
   en: {
     title: "Meetings and events",
-    intro: "Plan a business meeting or celebrate a special occasion at Hotel BlueThree Chancay. Tell us what you have in mind and ask about venues, services, and pricing.",
+    intro: "Contact the hotel about group accommodation and options for your visit.",
     options: "Plan your event",
     venueFacts: ["Meeting room", "Guest rooms", "Largest room setup", "Total event space"],
     cards: [
@@ -32,7 +32,7 @@ const copy = {
       { title: "Celebrate a special occasion", description: "Ask about decorations for birthdays and anniversaries.", action: "Ask about decorations" },
     ],
     celebration: { title: "Celebrations and decorations", description: "Ask about decorations for birthdays, anniversaries, and other special occasions.", action: "Ask about decorations" },
-    capacity: { title: "Capacity chart", description: "See the event hall capacity and confirm your preferred setup with the hotel.", roomLabel: "Venue", room: "Event hall", setupLabel: "Room setup", guestsLabel: "Capacity", banquetLabel: "Banquet", transferLabel: "Transportation", decorationLabel: "Decoration", serviceStatus: "To be confirmed", guests: "100 people", confirm: "Contact the hotel", action: "Ask about capacity" },
+    capacity: { title: "Capacity chart", description: "See the event hall capacity and confirm your preferred setup with the hotel.", roomLabel: "Venue", room: "Event hall", setupLabel: "Room setup", guestsLabel: "Capacity", banquetLabel: "Banquet", transferLabel: "Transportation", decorationLabel: "Decoration", serviceStatus: "To be confirmed", guests: "To be confirmed", confirm: "Contact the hotel", action: "Ask about capacity" },
   },
 };
 
@@ -68,8 +68,8 @@ export default function EventsOverview({ language }: { language: keyof typeof co
   const [activePhoto, setActivePhoto] = useState(0);
   const [areaUnit, setAreaUnit] = useState<"m²" | "ft²">("m²");
   const photo = photos[activePhoto];
-  const venueValues = [1, 16, 150, 120];
-  const format = new Intl.NumberFormat(es ? "es-PE" : "en-US");
+  const venueValues = [null, 35, null, null];
+
   const movePhoto = (offset: number) => setActivePhoto(current => (current + offset + photos.length) % photos.length);
 
   return (
@@ -95,8 +95,8 @@ export default function EventsOverview({ language }: { language: keyof typeof co
                 </svg>
                 <dt>{label}</dt>
                 <dd>
-                  {format.format(index > 1 && areaUnit === "ft²" ? Math.round(venueValues[index] / 0.09290304) : venueValues[index])}
-                  {index > 1 && <span className="events-area-unit"> {areaUnit}</span>}
+                  {venueValues[index] ?? "—"}
+                  {index > 1 && <span className="events-area-unit">{venueValues[index] !== null ? areaUnit : ""}</span>}
                 </dd>
               </div>
             ))}

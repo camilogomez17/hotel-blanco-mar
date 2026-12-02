@@ -13,33 +13,28 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_
 const hotelSchema = {
   "@context": "https://schema.org",
   "@type": "Hotel",
-  name: "Hotel BlueThree Chancay",
-  description: "Hotel en Chancay, Perú, con habitaciones y suites.",
-  telephone: "+51 914 046 710",
-  email: "bluethreechancay@gmail.com",
-  address: { "@type": "PostalAddress", streetAddress: "Residencial Buena Vista – Las Tres Pirámides", addressLocality: "Chancay", addressRegion: "Lima", postalCode: "15130", addressCountry: "PE" },
-  geo: { "@type": "GeoCoordinates", latitude: -11.5453985, longitude: -77.2588947 },
+  name: "Hotel Blanco Mar",
+  description: "Hotel Blanco Mar en El Rodadero, Santa Marta. Consulta habitaciones, servicios y datos de contacto.",
+  telephone: "+57 312 232 1441",
+  email: "luchob53@gmail.com",
+  address: { "@type": "PostalAddress", streetAddress: "Carrera 3 No. 18-113, El Rodadero", addressLocality: "Santa Marta", addressRegion: "Magdalena", postalCode: "470006", addressCountry: "CO" },
+  geo: { "@type": "GeoCoordinates", latitude: 11.195237, longitude: -74.226814 },
   ...(siteUrl ? { url: siteUrl } : {}),
-  sameAs: [
-    "https://www.instagram.com/hotelbluethreechancay/",
-    "https://www.facebook.com/Hotelesenchancayhuaral/",
-    "https://www.tiktok.com/@hotelbluethreechancay",
-  ],
 };
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
-  title: "Hotel BlueThree Chancay | Habitaciones y Suites en Chancay",
-  keywords: ["Hotel BlueThree", "hotel en Chancay", "hoteles en Huaral", "habitaciones en Chancay", "alojamiento Chancay", "hotel Chancay Perú"],
+  title: "Hotel Blanco Mar | Habitaciones y Suites en Santa Marta",
+  keywords: ["Hotel Blanco Mar", "El Rodadero", "Santa Marta"],
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }], shortcut: "/favicon.svg" },
-  description: "Descubre Chancay y descansa en Hotel BlueThree. Consulta habitaciones, servicios, ubicación y canales oficiales de contacto.",
+  description: "Hotel Blanco Mar en El Rodadero, Santa Marta. Consulta habitaciones, servicios y datos de contacto.",
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Hotel BlueThree Chancay",
-    description: "Descubre Chancay. Descansa en BlueThree.",
+    title: "Hotel Blanco Mar",
+    description: "Hotel Blanco Mar en El Rodadero, Santa Marta. Consulta habitaciones, servicios y datos de contacto.",
     type: "website",
-    locale: "es_PE",
-    siteName: "Hotel BlueThree Chancay",
+    locale: "es_CO",
+    siteName: "Hotel Blanco Mar",
   },
 };
 

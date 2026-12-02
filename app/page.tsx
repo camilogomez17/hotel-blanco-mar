@@ -14,28 +14,28 @@ import Image from 'next/image'
 
 const photos = [
   {
-    src: "https://images.trvl-media.com/lodging/90000000/89740000/89732700/89732652/c6474fe1.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575",
-    alt: "Hotel BlueThree y atractivos de Chancay",
-    title: "Descubre Chancay",
+    src: "/blanco-mar/placeholder.svg?slot=c6474fe1-jpg-impolicy-resizecrop-ra-fill-rh-575-rw-575",
+    alt: "",
+    title: "Descubre El Rodadero",
   },
   {
-    src: "https://images.trvl-media.com/lodging/90000000/89740000/89732700/89732652/af4713ea.jpg?h=800&impolicy=fcrop&p=1&q=medium&w=1200",
-    alt: "Habitación con cama y detalles azules",
+    src: "/blanco-mar/placeholder.svg?slot=af4713ea-jpg-h-800-impolicy-fcrop-p-1-q-medium-w-1200",
+    alt: "",
     title: "Habitaciones",
   },
   {
-    src: "https://images.trvl-media.com/lodging/90000000/89740000/89732700/89732652/8571c6b5.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575",
-    alt: "Habitación con dos camas y escritorio",
+    src: "/blanco-mar/placeholder.svg?slot=8571c6b5-jpg-impolicy-resizecrop-ra-fill-rh-575-rw-575",
+    alt: "",
     title: "Espacios para descansar",
   },
   {
-    src: "https://images.trvl-media.com/lodging/90000000/89740000/89732700/89732652/8b6c1da2.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575",
-    alt: "Habitación con vista al atardecer",
+    src: "/blanco-mar/placeholder.svg?slot=8b6c1da2-jpg-impolicy-resizecrop-ra-fill-rh-575-rw-575",
+    alt: "",
     title: "Vistas",
   },
 ];
 
-const tripAdvisor = "https://www.tripadvisor.com/Hotel_Review-g2336594-d24005682-Reviews-Hotel_BlueThree_Chancay-Chancay_Lima_Region.html";
+const tripAdvisor = "https://www.booking.com/hotel/co/caribe-mar.html";
 
 export default function Home() {
   const [active, setActive] = useState(0);
@@ -69,8 +69,8 @@ export default function Home() {
       <aside className="hotel-utility-rail" aria-label="Información y contacto del hotel">
         <div className="hotel-utility-inner">
           <div className="utility-reviews">
-            <div className="tripadvisor-brand" aria-label="Tripadvisor">
-              <svg className="tripadvisor-owl" viewBox="0 0 48 32" role="img" aria-label="Logotipo de Tripadvisor">
+            <div className="tripadvisor-brand" aria-label="Booking.com">
+              <svg className="tripadvisor-owl" viewBox="0 0 48 32" role="img" aria-label="Logotipo de Booking.com">
                 <path d="M6 9 1 6l9-1C17 1 31 1 38 5l9 1-5 3c2 3 3 6 3 10a12 12 0 0 1-21 8A12 12 0 0 1 3 19c0-4 1-7 3-10Z" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round"/>
                 <circle cx="15" cy="18" r="7" fill="#fff" stroke="currentColor" strokeWidth="2"/>
                 <circle cx="33" cy="18" r="7" fill="#fff" stroke="currentColor" strokeWidth="2"/>
@@ -78,22 +78,22 @@ export default function Home() {
                 <circle cx="33" cy="18" r="3" fill="currentColor"/>
                 <path d="m21 26 3 4 3-4" fill="#ffca31" stroke="currentColor" strokeWidth="1.5"/>
               </svg>
-              <strong>Tripadvisor</strong>
+              <strong>Booking.com</strong>
             </div>
-            <div className="tripadvisor-score" aria-label="Calificación indicada: 4.9 de 5">
+            <div className="tripadvisor-score" aria-label="Booking.com">
               <span className="tripadvisor-circles" aria-hidden="true"><i/><i/><i/><i/><i/></span>
-              <strong>4.9</strong>
+              <strong>↗</strong>
             </div>
             <a href={tripAdvisor} target="_blank" rel="noopener noreferrer">Leer opiniones ↗</a>
           </div>
           <div className="utility-contact">
-            <div><strong>Llamar</strong><a href="tel:+51914046710">+51 914 046 710</a></div>
-            <div><strong>Email</strong><a href="mailto:bluethreechancay@gmail.com">bluethreechancay@gmail.com</a></div>
+            <div><strong>Llamar</strong><a href="tel:+573122321441">+57 312 232 1441</a></div>
+            <div><strong>Email</strong><a href="mailto:luchob53@gmail.com">luchob53@gmail.com</a></div>
           </div>
           <div className="utility-times">
-            <div><strong>Check-in</strong><span>2:00 p. m.</span></div>
+            <div><strong>Check-in</strong><span>3:00 p. m.</span></div>
             <span className="utility-time-arrow" aria-hidden="true">→</span>
-            <div><strong>Check-out</strong><span>11:00 a. m.</span></div>
+            <div><strong>Check-out</strong><span>1:00 p. m.</span></div>
           </div>
         </div>
       </aside>
@@ -105,21 +105,21 @@ export default function Home() {
           <button type="button" role="tab" id="utility-tab-arrival" aria-controls="utility-panel-arrival" aria-selected={utilityTab === "arrival"} className={utilityTab === "arrival" ? "is-active" : ""} onClick={() => setUtilityTab("arrival")}><span aria-hidden="true">◷</span>Horarios</button>
         </div>
         <div className="hotel-utility-panel" id="utility-panel-reviews" role="tabpanel" aria-labelledby="utility-tab-reviews" hidden={utilityTab !== "reviews"}>
-          <div className="utility-mobile-reviews"><strong>Tripadvisor</strong><span className="tripadvisor-circles" aria-label="Calificación mostrada: 4.9 de 5"><i/><i/><i/><i/><i/></span><strong>4.9</strong><a href={tripAdvisor} target="_blank" rel="noopener noreferrer">Leer opiniones ↗</a></div>
+          <div className="utility-mobile-reviews"><strong>Booking.com</strong><span className="tripadvisor-circles" aria-label="Booking.com"><i/><i/><i/><i/><i/></span><strong>↗</strong><a href={tripAdvisor} target="_blank" rel="noopener noreferrer">Leer opiniones ↗</a></div>
         </div>
         <div className="hotel-utility-panel" id="utility-panel-contact" role="tabpanel" aria-labelledby="utility-tab-contact" hidden={utilityTab !== "contact"}>
-          <div className="utility-mobile-contact"><a href="tel:+51914046710">Llamar: +51 914 046 710</a><a href="mailto:bluethreechancay@gmail.com">bluethreechancay@gmail.com</a></div>
+          <div className="utility-mobile-contact"><a href="tel:+573122321441">Llamar: +57 312 232 1441</a><a href="mailto:luchob53@gmail.com">luchob53@gmail.com</a></div>
         </div>
         <div className="hotel-utility-panel" id="utility-panel-arrival" role="tabpanel" aria-labelledby="utility-tab-arrival" hidden={utilityTab !== "arrival"}>
-          <div className="utility-mobile-times"><span><strong>Check-in</strong> 2:00 p. m.</span><span aria-hidden="true">→</span><span><strong>Check-out</strong> 11:00 a. m.</span></div>
+          <div className="utility-mobile-times"><span><strong>Check-in</strong> 3:00 p. m.</span><span aria-hidden="true">→</span><span><strong>Check-out</strong> 1:00 p. m.</span></div>
         </div>
       </div>
 
       <div className="hotel-overview-split">
       <div className="hotel-overview-info">
-      <section className="filmstrip-intro" aria-label="Presentación de Hotel BlueThree">
-        <h2>Hotel BlueThree Chancay</h2>
-        <p>Nuestro hotel está a 6 minutos de la playa de Chancay. Disfruta de una estadía en Chancay, cerca de atractivos como el Castillo de Chancay, el Museo Municipal de Chancay, Eco Truly Park y la Reserva Nacional de Lachay. Explora nuestras habitaciones y suites, algunas con jacuzzi, balcón, vistas panorámicas, precios con desayuno incluido, servicio de traslado con transporte privado, eventos corporativos, y servicio de decoraciones de habitaciones.</p><div className="home-intro-actions"><a className="button button-dark" href="/habitaciones">Explorar habitaciones</a><a className="button button-outline" href="/ubicacion">Ver ubicación</a></div>
+      <section className="filmstrip-intro" aria-label="Presentación de Hotel Blanco Mar">
+        <h2>Hotel Blanco Mar</h2>
+        <p>Hotel Blanco Mar está en El Rodadero, Santa Marta, cerca de la playa. Ofrece habitaciones con aire acondicionado, baño privado y televisor de pantalla plana.</p><div className="home-intro-actions"><a className="button button-dark" href="/habitaciones">Explorar habitaciones</a><a className="button button-outline" href="/ubicacion">Ver ubicación</a></div>
       </section>
 
       </div>
@@ -138,7 +138,7 @@ export default function Home() {
 
       <HomeDiningFeature language="es" />
 
-      <section className="bluethree-events" aria-labelledby="bluethree-events-heading"><div className="bluethree-events-inner"><h2 id="bluethree-events-heading">Reuniones y eventos</h2><p>Organiza tu próxima reunión, celebración u ocasión especial en BlueThree, Chancay. Comunícate con nuestro equipo para consultar los espacios disponibles, la organización y las opciones para tu grupo.</p><a href="/contacto" className="bluethree-events-button">Planificar un evento</a></div></section>
+      <section className="bluethree-events" aria-labelledby="bluethree-events-heading"><div className="bluethree-events-inner"><h2 id="bluethree-events-heading">Reuniones y eventos</h2><p>Contacta al hotel para consultar disponibilidad para grupos.</p><a href="/contacto" className="bluethree-events-button">Planificar un evento</a></div></section>
 
       <TouristGuide variant="home" language="es" />
       <HomeFaq language="es" />

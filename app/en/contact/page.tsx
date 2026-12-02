@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ContactOverview from "../../components/ContactOverview";
 
 export const metadata: Metadata = {
-  title: "Contact | Hotel BlueThree Chancay",
-  description: "Contact Hotel BlueThree Chancay via WhatsApp, phone, email or social media.",
+  title: "Contact | Hotel Blanco Mar",
+  description: "Contact Hotel Blanco Mar via Booking.com, phone, email or social media.",
 };
 
 export default function ContactPage() {
