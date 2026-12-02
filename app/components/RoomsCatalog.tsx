@@ -1,53 +1,95 @@
 "use client";
 
 import { useState } from "react";
-import { RoomCards } from "./RoomCards";
-import { copy, rooms } from "../data/hotel";
-import { siteRoutes, type Language } from "../data/site-routes";
+import { rooms, whatsapp } from "../data/hotel";
+import { roomTranslations } from "../data/roomTranslations";
 
-export default function RoomsCatalog({ language }: { language: Language }) {
-  const [activeTab, setActiveTab] = useState(0);
-  const title = siteRoutes.rooms.labels[language];
+const mapsUrl = "https://www.google.com/maps/search/?api=1&query=Hotel%20BlueThree%20Chancay";
+import Image from 'next/image'
+
+export default function RoomsCatalog({ language = "es" }: { language?: "es" | "en" }) {
   const en = language === "en";
-  const tabs = [en ? "All rooms" : "Todas", ...rooms.map(room => room[language])];
-  const visibleRooms = rooms.filter((_, index) => activeTab === 0 || index + 1 === activeTab);
+  const [category, setCategory] = useState("all");
+  const tabs = [{id:"all",es:"Todas",en:"All"},{id:"guest",es:"Habitaciones con jacuzzi",en:"Jacuzzi rooms"},{id:"suites",es:"Suites",en:"Suites"},{id:"double",es:"Dobles con jacuzzi",en:"Double rooms with jacuzzi"}];
+  const orderedRooms = [...rooms].reverse();
+  const balcony = orderedRooms.findIndex(room => room.src.endsWith('/JacuzziBalconyGardenViewSuite.jpeg'));
+  const tantric = orderedRooms.findIndex(room => room.src.endsWith('/JacuzziRoomGardenView.jpeg'));
+  if (balcony >= 0 && tantric >= 0) {
+    [orderedRooms[balcony], orderedRooms[tantric]] = [orderedRooms[tantric], orderedRooms[balcony]];
+  }
+  const visibleRooms = orderedRooms.filter(room => {
+    const isDouble = room.features.reduce((count, feature) => count + Number(feature.match(/^(\d+) camas?\b/i)?.[1] ?? 0), 0) >= 2;
+    const isSuite = /suite|deluxe junior/i.test(room.name);
+    if (category === "all") return true;
+    if (category === "double") return isDouble;
+    if (category === "suites") return isSuite && !isDouble;
+    return !isSuite && !isDouble;
+  });
+  const tr = (s: string) => en ? (roomTranslations[s] ?? s) : s;
+  const commonFeatures = ["Wi-Fi", "No fumar", "Estacionamiento incluido", "Aire acondicionado", "Calefacción", "Minibar"]
+    .filter(feature => rooms.length > 0 && rooms.every(room => room.features.includes(feature)))
+    .map(feature => feature === "No fumar" ? (en ? "Non-smoking rooms" : "Habitaciones para no fumadores") : tr(feature));
+  const stayFeatures = [
+    ...commonFeatures,
+    en ? "Jacuzzi in select rooms" : "Jacuzzi en habitaciones seleccionadas",
+    en ? "Rates with breakfast included" : "Tarifas con desayuno incluido",
+    en ? "Room decoration service" : "Servicio de decoración de habitaciones",
+  ];
 
-  return (
-    <main className="rooms-catalog">
-      <header className="section-wrap page-heading text-center">
-        <h1>{title}</h1>
-        <p className="mx-auto mt-4 max-w-2xl">{copy[language].roomFeatures}</p>
-      </header>
-      <section className="mt-8" aria-label={en ? "Room categories" : "Categorías de habitaciones"}>
-        <div className="border-y border-(--line)">
-          <div className="section-wrap">
-            <div role="tablist" aria-label={title} className="flex overflow-x-auto" onKeyDown={event => {
-              const next = {
-                ArrowRight: (activeTab + 1) % tabs.length,
-                ArrowLeft: (activeTab + tabs.length - 1) % tabs.length,
-                Home: 0,
-                End: tabs.length - 1,
-              }[event.key];
-              if (next === undefined) return;
-              event.preventDefault();
-              setActiveTab(next);
-              document.getElementById(`room-tab-${next}`)?.focus();
-            }}>
-              {tabs.map((label, index) => (
-                <button key={label} type="button" id={`room-tab-${index}`} role="tab"
-                  aria-selected={index === activeTab} aria-controls="room-category-panel"
-                  tabIndex={index === activeTab ? 0 : -1} onClick={() => setActiveTab(index)}
-                  className={`grow cursor-pointer border-b-4 px-4 py-3 text-sm font-bold whitespace-nowrap sm:text-base ${index === activeTab ? "border-(--blue) text-(--blue)" : "border-transparent"}`}>
-                  {label}
-                </button>
-              ))}
-            </div>
+  return <main className="blue-rooms-page">
+    <header className="section-wrap">
+      <h1 className="py-6 text-center text-[32px] leading-tight font-bold text-[#002b55] sm:py-7 sm:text-[40px]">{en ? "Rooms and suites" : "Habitaciones y suites"}</h1>
+      <div className="mb-4 sm:mb-5">
+        <h2 className="pb-2 text-center text-lg font-bold text-[#002b55]">{en ? "Amenities and stay options" : "Comodidades y opciones para tu estadía"}</h2>
+        <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-base">
+          {stayFeatures.map(feature => (
+            <li key={feature} className="flex items-center gap-1">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+              {feature}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </header>
+    <section aria-label={en ? "Room categories" : "Categorías de habitaciones"}>
+      <div className="border-y border-[#d7e0e8]">
+        <div className="section-wrap">
+          <div role="tablist" aria-label={en ? "Room types" : "Tipos de habitación"} className="flex overflow-x-auto pt-2" onKeyDown={event => {
+            const index = tabs.findIndex(tab => tab.id === category);
+            const next = event.key === "ArrowRight" ? (index + 1) % tabs.length : event.key === "ArrowLeft" ? (index + tabs.length - 1) % tabs.length : event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : -1;
+            if (next < 0) return;
+            event.preventDefault();
+            setCategory(tabs[next].id);
+            document.getElementById("room-tab-" + tabs[next].id)?.focus();
+          }}>
+            {tabs.map(tab => <button key={tab.id} id={"room-tab-" + tab.id} type="button" role="tab" aria-selected={category === tab.id} aria-controls="room-category-panel" tabIndex={category === tab.id ? 0 : -1} onClick={() => setCategory(tab.id)} className={"grow cursor-pointer whitespace-nowrap border-b-4 px-4 py-3 text-lg font-bold sm:text-xl " + (category === tab.id ? "border-[#003b71] text-[#003b71]" : "border-transparent text-[#202b36] hover:text-[#003b71]")}>{en ? tab.en : tab.es}</button>)}
           </div>
         </div>
-        <div id="room-category-panel" role="tabpanel" tabIndex={0} aria-labelledby={`room-tab-${activeTab}`} className="section-wrap content-section">
-          <RoomCards language={language} choices={visibleRooms} />
-        </div>
-      </section>
-    </main>
-  );
+      </div>
+      <div id="room-category-panel" role="tabpanel" aria-labelledby={"room-tab-" + category} tabIndex={0} className="section-wrap py-5">
+        <p className="mb-4 text-sm" aria-live="polite">{en ? "Room options: " : "Opciones de alojamiento: "}{visibleRooms.length}</p>
+        {visibleRooms.length === 0 && <p className="py-8 text-center">{en ? "No rooms in this category." : "No hay habitaciones en esta categoría."}</p>}
+        <ul className="blue-rooms-list grid! grid-cols-1! gap-4! p-0! md:grid-cols-2! lg:grid-cols-3! xl:grid-cols-4!">
+          {visibleRooms.map((room, index) => {
+            const highlights = [room.features.filter(f => /cama/i.test(f)).map(tr).join(" + "), ...room.features.filter(f => /personas|adultos|Aire acondicionado|Minibar/i.test(f) && !(room.src.includes("DoubleBedRoomJacuzzi") && f === "Minibar")).map(tr)].filter(Boolean);
+            return <li key={room.name + room.src} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-[#d7e0e8] bg-white">
+              <Image width={1200} height={800} className="aspect-7/4 w-full object-cover" src={room.src} alt={tr(room.name)} loading={index < 2 ? "eager" : "lazy"} />
+              <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
+                <h3 className="text-lg leading-snug font-bold">{tr(room.name)}</h3>
+                <p className="text-sm text-[#52616f]">{room.quantity} {en ? (room.quantity === 1 ? "unit" : "units") : (room.quantity === 1 ? "unidad" : "unidades")}</p>
+                <details className="mb-3">
+                  <summary className="cursor-pointer py-1 text-sm font-semibold text-[#003b71] underline">{en ? "View room details" : "Ver detalles de la habitación"}</summary>
+                  <p className="my-2 text-sm">{en ? tr(room.name) : room.description}</p>
+                  <ul className="list-disc pl-5 text-sm">{room.features.map(feature => <li key={feature}>{tr(feature)}</li>)}</ul>
+                </details>
+                <ul className="mb-4 grid grid-cols-2 gap-x-4 gap-y-1 pl-4 text-sm text-[#52616f]">{highlights.map(feature => <li className="list-disc wrap-break-word" key={feature}>{feature}</li>)}</ul>
+                <a className="mt-auto block rounded bg-[#003b71] px-3 py-3 text-center text-sm font-bold text-white! hover:bg-[#002b55]" href={whatsapp} target="_blank" rel="noopener noreferrer">{en ? "Check availability" : "Consultar disponibilidad"}</a>
+              </div>
+            </li>;
+          })}
+        </ul>
+      </div>
+    </section>
+    <footer className="section-wrap blue-rooms-footer"><a href={mapsUrl} target="_blank" rel="noopener noreferrer">{en ? "View Hotel BlueThree On Google Maps ↗" : "Ver Hotel BlueThree En Google Maps ↗"}</a></footer>
+  </main>;
 }

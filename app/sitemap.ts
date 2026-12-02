@@ -1,12 +1,11 @@
 import type { MetadataRoute } from "next";
-import { languageAlternates, siteRoutes, siteUrl } from "./data/site-routes";
+const origin = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+const site = origin.replace(/\/$/, "");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  if (!siteUrl) return [];
-  const origin = siteUrl;
-  return Object.values(siteRoutes).flatMap(route => {
-    const localized = languageAlternates(route);
-    const languages = Object.fromEntries(Object.entries(localized).map(([key, path]) => [key, origin + path]));
-    return [route.es, route.en].map(path => ({ url: origin + path, alternates: { languages } }));
-  });
+  const paths = ["", "/habitaciones", "/informacion-del-hotel", "/ubicacion", "/contacto"];
+  return paths.flatMap(path => [
+    { url: `${site}${path || "/"}`, alternates: { languages: { "es-PE": `${site}${path || "/"}`, en: `${site}/en${path}` } } },
+    { url: `${site}/en${path}`, alternates: { languages: { "es-PE": `${site}${path || "/"}`, en: `${site}/en${path}` } } },
+  ]);
 }

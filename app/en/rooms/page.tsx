@@ -1,8 +1,4 @@
+import type { Metadata } from "next";
 import RoomsCatalog from "../../components/RoomsCatalog";
-import { pageMetadata } from "../../data/seo";
-
-export const metadata = pageMetadata("rooms", "en");
-
-export default function Page() {
-  return <RoomsCatalog language="en" />;
-}
+export const metadata: Metadata = { title: "Rooms and Suites in Chancay | Hotel BlueThree", description: "Explore rooms and suites at BlueThree in Chancay, Peru. Discover options with jacuzzis, balconies and views, and inquire about availability and rates." };
+export default function Page() { return <RoomsCatalog language="en" />; }

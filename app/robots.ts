@@ -1,6 +1,10 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "./data/site-routes";
+const origin = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+const site = origin.replace(/\/$/, "");
 
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", allow: "/" }, sitemap: siteUrl ? `${siteUrl}/sitemap.xml` : undefined };
+  return { rules: [
+    { userAgent: "*", allow: "/" },
+    { userAgent: ["OAI-SearchBot", "ChatGPT-User"], allow: "/" },
+  ], sitemap: `${site}/sitemap.xml` };
 }
