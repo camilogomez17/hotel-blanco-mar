@@ -2,6 +2,7 @@ import { SiteHeader, SiteFooter } from "./components/SiteChrome";
 import type { Metadata } from "next";
 import "./globals.css";
 import { Noto_Sans, Roboto_Slab } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 
 const notoSans = Noto_Sans({ subsets: ["latin"], variable: "--font-noto-sans", display: "swap" });
 
