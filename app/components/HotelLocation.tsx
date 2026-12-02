@@ -65,13 +65,5 @@ export default function HotelLocation({ language = "es" }: { language?: "es" | "
       </div>
     </section>
     <TouristGuide language={language} />
-    <section className="section-wrap hotel-location-info-panel">
-      <h2>{en ? "Loma de Margareth hiking route" : "Ruta de senderismo Loma de Margareth"}</h2>
-      <div className="hotel-location-panel-body">
-        <p>{en ? "A recorded hiking route near Huerta Margaret, Huaral. Ask reception to confirm the access point and current trail conditions before departing." : "Ruta de senderismo registrada cerca de Huerta Margaret, Huaral. Consulta con recepción el punto de acceso y las condiciones actuales del sendero antes de salir."}</p>
-        <p><a href="https://es.wikiloc.com/rutas-senderismo/loma-margareth-rutab-huaral-81837910" target="_blank" rel="noopener noreferrer">{en ? "View hiking route and trail map" : "Ver ruta de senderismo y mapa"} ↗</a></p>
-        <p><a href={whatsapp} target="_blank" rel="noopener noreferrer">{en ? "Ask reception for directions" : "Consultar cómo llegar con recepción"} ↗</a></p>
-      </div>
-    </section>
   </main>;
 }
