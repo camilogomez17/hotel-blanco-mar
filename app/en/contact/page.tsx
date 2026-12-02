@@ -1,11 +1,8 @@
-import type { Metadata } from "next";
 import ContactOverview from "../../components/ContactOverview";
+import { pageMetadata } from "../../data/seo";
 
-export const metadata: Metadata = {
-  title: "Contact | Hotel BlueThree Chancay",
-  description: "Contact Hotel BlueThree Chancay via WhatsApp, phone, email or social media.",
-};
+export const metadata = pageMetadata("contact", "en");
 
-export default function ContactPage() {
+export default function Page() {
   return <ContactOverview language="en" />;
 }

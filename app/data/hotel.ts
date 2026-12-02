@@ -1,240 +1,86 @@
-export const expediaUrl = "https://www.expedia.com/Chancay-Hotels-Blue-Three.h89732652.Hotel-Information";
-export const hotelsUrl = "https://www.hotels.com/ho2872444864/blue-three-chancay-peru/";
-export const whatsapp = "https://wa.me/message/IPFK3E5CKTNGK1";
-export const tripAdvisor = "https://www.tripadvisor.com/Hotel_Review-g2336594-d24005682-Reviews-Hotel_BlueThree_Chancay-Chancay_Lima_Region.html";
+export const street = "Carrera 3 No. 18-113, El Rodadero";
+export const address = `${street}, Santa Marta, Magdalena, Colombia`;
+export const coordinates = { latitude: 11.195237, longitude: -74.226814 };
+export const directions = `https://www.google.com/maps/dir/?api=1&destination=${coordinates.latitude},${coordinates.longitude}`;
+export const bookingUrl = "https://www.booking.com/hotel/co/caribe-mar.html";
+export const contactPhone = "+57 312 232 1441";
+export const contactPhoneLink = "tel:+573122321441";
+export const contactEmail = "luchob53@gmail.com";
+export const checkIn = "15:00–23:59";
+export const checkOut = "13:00";
+
 export const rooms = [
   {
-    "src": "/organized_photos/rooms/JuniorSuite.jpeg",
-    "quantity": 4,
-    "name": "Suite junior",
-    "description": "Suite junior para dos personas con escritorio, minibar y Smart TV de 32 pulgadas.",
-    "features": [
-      "1 cama de 2 plazas",
-      "2 personas",
-      "Smart TV 32 pulgadas",
-      "Wi-Fi",
-      "Escritorio",
-      "Aire acondicionado",
-      "Calefacción",
-      "Minibar",
-      "Intercomunicador",
-      "Plancha",
-      "Jarra eléctrica",
-      "Secadora de pelo",
-      "Champú y jabón",
-      "Toallas",
-      "No fumar",
-      "Estacionamiento incluido"
-    ]
+    guests: 2,
+    es: "Habitación doble",
+    en: "Double room",
+    beds: { es: "1 cama doble", en: "1 double bed" },
+    extra: { es: "Escritorio", en: "Desk" },
   },
   {
-    "src": "/organized_photos/rooms/DeluxeJuniorSuite.jpeg",
-    "quantity": 4,
-    "name": "Deluxe Junior",
-    "description": "Deluxe Junior con escritorio, minibar, aire acondicionado y Smart TV de 32 pulgadas.",
-    "features": [
-      "1 cama de 2 plazas",
-      "2 personas",
-      "Smart TV 32 pulgadas",
-      "Wi-Fi",
-      "Escritorio",
-      "Aire acondicionado",
-      "Calefacción",
-      "Minibar",
-      "Intercomunicador",
-      "Plancha",
-      "Jarra eléctrica",
-      "Secadora de pelo",
-      "Champú y jabón",
-      "Toallas",
-      "No fumar",
-      "Estacionamiento incluido"
-    ]
+    guests: 3,
+    es: "Habitación triple",
+    en: "Triple room",
+    beds: { es: "1 cama queen y 1 cama individual", en: "1 queen bed and 1 single bed" },
   },
   {
-    "src": "/organized_photos/rooms/DeluxeSuiteTwoBed.jpeg",
-    "quantity": 1,
-    "name": "Suite deluxe",
-    "description": "Suite deluxe con cama de 2 plazas, Smart TV de 42 pulgadas, minibar y caja fuerte.",
-    "features": [
-      "1 cama de 2 plazas",
-      "2 personas",
-      "Smart TV 42 pulgadas",
-      "Wi-Fi",
-      "Caja fuerte",
-      "Aire acondicionado",
-      "Calefacción",
-      "Minibar",
-      "Intercomunicador",
-      "Plancha",
-      "Jarra eléctrica",
-      "Secadora de pelo",
-      "Champú y jabón",
-      "Toallas",
-      "No fumar",
-      "Estacionamiento incluido"
-    ]
+    guests: 4,
+    es: "Habitación cuádruple",
+    en: "Quadruple room",
+    beds: {
+      es: "1 cama queen y 2 individuales, o 1 cama doble y 1 litera",
+      en: "1 queen bed and 2 single beds, or 1 double bed and 1 bunk bed",
+    },
   },
-  {
-    "src": "/organized_photos/rooms/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg",
-    "quantity": 3,
-    "name": "Jacuzzi con dos camas, balcón y vista panorámica",
-    "description": "Habitación con dos camas de distinto tamaño, jacuzzi, balcón y vista panorámica.",
-    "features": [
-      "2 Adultos + 1 niño. (menores de 18 años)",
-      "3 adultos + 1 niño. (menores de 18 años)",
-      "1 cama de 2½ plazas",
-      "1 cama de 1½ plazas",
-      "Jacuzzi",
-      "Balcón y vista panorámica",
-      "Smart TV 42 pulgadas",
-      "Wi-Fi",
-      "Caja fuerte",
-      "Aire acondicionado",
-      "Calefacción",
-      "Minibar",
-      "Intercomunicador",
-      "Plancha",
-      "Jarra eléctrica",
-      "Secadora de pelo",
-      "Champú y jabón",
-      "Toallas y batas",
-      "No fumar",
-      "Estacionamiento incluido"
-    ]
+] as const;
+
+export const roomArea = "12 m²";
+
+export const landmarks = [
+  { es: "Supermercado Rapimercar", en: "Rapimercar supermarket", distance: "150 m" },
+  { es: "Octopus Dive Center", en: "Octopus Dive Center", distance: "250 m" },
+  { es: "Acuario Mundo Marino", en: "Mundo Marino Aquarium", distance: "650 m" },
+  { es: "Iglesia San Jacinto de Gaira", en: "San Jacinto de Gaira Church", distance: "800 m" },
+  { es: "El Saltillo", en: "El Saltillo", distance: "1.5 km" },
+  { es: "Cerro Ziruma", en: "Cerro Ziruma", distance: "2.7 km" },
+  { es: "Acuario y Museo del Mar del Rodadero", en: "Rodadero Sea Aquarium and Museum", distance: "2.8 km" },
+] as const;
+
+export const copy = {
+  es: {
+    description: "Hotel en El Rodadero, Santa Marta, cerca de la playa. Habitaciones dobles, triples y cuádruples con aire acondicionado y baño privado.",
+    hero: "Tu estadía en El Rodadero",
+    directions: "Cómo llegar",
+    booking: "Consultar disponibilidad en Booking.com",
+    amenities: ["Recepción las 24 horas", "Wi-Fi gratuito en zonas comunes", "Guardaequipaje", "Servicio de limpieza", "Seguridad las 24 horas", "Estacionamiento", "Sala de TV compartida", "Acceso con llave", "Servicio de despertador"],
+    roomFeatures: "El hotel cuenta con 35 habitaciones. Las habitaciones tienen aire acondicionado, baño privado con ducha, televisor de pantalla plana, perchero, ropa de cama y toallas.",
+    capacity: "Capacidad",
+    beds: "Camas",
+    area: "Superficie indicada",
+    nearby: "Lugares cercanos",
+    approximate: "Distancias aproximadas desde el hotel según las fichas del alojamiento.",
+    guests: "personas",
+    arrival: "Entrada",
+    departure: "Salida hasta las",
+    policies: ["No se admiten mascotas.", "No se permite fumar en el hotel.", "No se ofrecen cunas."],
+    location: "El hotel está en El Rodadero, a unos 8 minutos a pie de la playa.",
   },
-  {
-    "src": "/organized_photos/rooms/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg",
-    "quantity": 2,
-    "name": "Jacuzzi tántrica con dos camas vista jardín",
-    "description": "Habitación con dos camas de distinto tamaño, jacuzzi, balcón y vista panorámica.",
-    "features": [
-      "2 Adultos + 1 niño. (menores de 18 años)",
-      "3 adultos + 1 niño. (menores de 18 años)",
-      "1 cama de 2½ plazas",
-      "1 cama de 1½ plazas",
-      "Jacuzzi",
-      "Balcón y vista panorámica",
-      "Smart TV 42 pulgadas",
-      "Wi-Fi",
-      "Caja fuerte",
-      "Aire acondicionado",
-      "Calefacción",
-      "Minibar",
-      "Intercomunicador",
-      "Plancha",
-      "Jarra eléctrica",
-      "Secadora de pelo",
-      "Champú y jabón",
-      "Toallas y batas",
-      "No fumar",
-      "Estacionamiento incluido"
-    ]
+  en: {
+    description: "Hotel in El Rodadero, Santa Marta, near the beach. Double, triple and quadruple rooms with air conditioning and private bathrooms.",
+    hero: "Your stay in El Rodadero",
+    directions: "Get directions",
+    booking: "Check availability on Booking.com",
+    amenities: ["24-hour front desk", "Free Wi-Fi in public areas", "Luggage storage", "Housekeeping", "24-hour security", "Parking", "Shared TV lounge", "Key access", "Wake-up service"],
+    roomFeatures: "The hotel has 35 rooms. Rooms have air conditioning, a private bathroom with a shower, a flat-screen TV, a clothes rack, bed linen, and towels.",
+    capacity: "Capacity",
+    beds: "Beds",
+    area: "Listed floor area",
+    nearby: "Nearby places",
+    approximate: "Approximate distances from the hotel as listed in the property listings.",
+    guests: "guests",
+    arrival: "Check-in",
+    departure: "Check-out by",
+    policies: ["Pets are not allowed.", "Smoking is not permitted at the hotel.", "Cribs are unavailable."],
+    location: "The hotel is in El Rodadero, about an eight-minute walk from the beach.",
   },
-  {
-    "src": "/organized_photos/rooms/GardenViewRoomWithJacuzzi.jpeg",
-    "quantity": 1,
-    "name": "Jacuzzi tántrica con vista al jardín",
-    "description": "Habitación para dos personas con jacuzzi, silla tántrica y vista al jardín.",
-    "features": [
-      "1 cama de 2 plazas",
-      "2 personas",
-      "Jacuzzi",
-      "Silla tántrica",
-      "Vista al jardín",
-      "Smart TV 32 pulgadas",
-      "Wi-Fi",
-      "Escritorio",
-      "Aire acondicionado",
-      "Calefacción",
-      "Minibar",
-      "Intercomunicador",
-      "Plancha",
-      "Jarra eléctrica",
-      "Secadora de pelo",
-      "Champú y jabón",
-      "Toallas",
-      "No fumar",
-      "Estacionamiento incluido"
-    ]
-  },
-  {
-    "src": "/organized_photos/rooms/JacuzziBalconyGardenViewSuite.jpeg",
-    "quantity": 1,
-    "name": "Jacuzzi y balcón con vista al jardín",
-    "description": "Habitación con jacuzzi, balcón con vista al jardín y Smart TV de 42 pulgadas.",
-    "features": [
-      "1 cama de 2½ plazas",
-      "2 personas",
-      "Jacuzzi",
-      "Balcón con vista al jardín",
-      "Smart TV 42 pulgadas",
-      "Wi-Fi",
-      "Caja fuerte",
-      "Aire acondicionado",
-      "Calefacción",
-      "Minibar",
-      "Intercomunicador",
-      "Plancha",
-      "Jarra eléctrica",
-      "Secadora de pelo",
-      "Champú y jabón",
-      "Toallas y batas",
-      "No fumar",
-      "Estacionamiento incluido"
-    ]
-  },
-  {
-    "src": "/organized_photos/rooms/JacuzziBalconyRoomPanoramicView.jpeg",
-    "quantity": 2,
-    "name": "Jacuzzi y balcón con vista panorámica",
-    "description": "Habitación para dos personas con jacuzzi, balcón panorámico y Smart TV de 42 pulgadas.",
-    "features": [
-      "1 cama de 2½ plazas",
-      "2 personas",
-      "Jacuzzi",
-      "Balcón y vista panorámica",
-      "Smart TV 42 pulgadas",
-      "Wi-Fi",
-      "Caja fuerte",
-      "Aire acondicionado",
-      "Calefacción",
-      "Minibar",
-      "Intercomunicador",
-      "Plancha",
-      "Jarra eléctrica",
-      "Secadora de pelo",
-      "Champú y jabón",
-      "Toallas y batas",
-      "No fumar",
-      "Estacionamiento incluido"
-    ]
-  },
-  {
-    "src": "/organized_photos/rooms/JacuzziRoomGardenView.jpeg",
-    "quantity": 1,
-    "name": "Jacuzzi tántrica con vista al jardín",
-    "description": "Habitación para dos personas con jacuzzi, silla tántrica y vista al jardín.",
-    "features": [
-      "1 cama de 2½ plazas",
-      "2 personas",
-      "Jacuzzi",
-      "Silla tántrica",
-      "Vista al jardín",
-      "Smart TV 32 pulgadas",
-      "Wi-Fi",
-      "Escritorio",
-      "Aire acondicionado",
-      "Calefacción",
-      "Minibar",
-      "Intercomunicador",
-      "Plancha",
-      "Jarra eléctrica",
-      "Secadora de pelo",
-      "Champú y jabón",
-      "Toallas",
-      "No fumar",
-      "Estacionamiento incluido"
-    ]
-  }
-];
+} as const;
