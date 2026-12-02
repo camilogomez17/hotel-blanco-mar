@@ -2013,16 +2013,25 @@ main.contact-page :is(h1,h2) {
   }
 
   .content-gallery-filters {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    max-width: 100%;
+    min-width: 0;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
     scroll-margin-top: 0;
   }
 
   .content-gallery-filter {
+    flex: 0 0 auto;
     min-width: 0;
-    padding-inline: 4px;
-    white-space: normal;
-    overflow-wrap: anywhere;
+    padding-inline: 14px;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    scroll-snap-align: start;
   }
 
   .content-gallery-item img {
