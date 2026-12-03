@@ -36,13 +36,13 @@ export default function TouristGuide({ language, variant = "location" }: {
 
   return (
     <section className={`section-wrap tourist-guide tourist-guide--${variant}`} aria-labelledby={headingId}>
-      <h2 id={headingId}>{heading}</h2>
-      <p>{description}</p>
+      <h2 id={headingId} className={home ? "text-center" : undefined}>{heading}</h2>
+      <p className={home ? "text-center" : undefined}>{description}</p>
       <div className="tourist-guide-layout">
         <div className="tourist-map-panel" role="region" aria-label={en ? "Interactive map of El Rodadero" : "Mapa interactivo de El Rodadero"}>
           <TouristMap stops={stops} en={en} requested={requested} onSelect={setActive} />
         </div>
-        <ol className="tourist-stop-list" role="list">
+        {!home && <ol className="tourist-stop-list" role="list">
           {stops.map(stop => (
             <li key={stop.number} className={active === stop.number ? "tourist-stop is-active" : "tourist-stop"}>
               <span className="tourist-number" style={{ backgroundColor: stop.color }} aria-hidden="true">{stop.number}</span>
@@ -59,8 +59,9 @@ export default function TouristGuide({ language, variant = "location" }: {
               </div>
             </li>
           ))}
-        </ol>
+        </ol>}
       </div>
+      {home && <div className="mt-6 flex justify-center"><a className="button button-dark" href={en ? "/en/location" : "/ubicacion"}>{en ? "Find attractions in Santa Marta" : "Descubre lugares turísticos en Santa Marta"}</a></div>}
     </section>
   );
 }
