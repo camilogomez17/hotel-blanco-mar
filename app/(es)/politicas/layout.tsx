@@ -1,0 +1,14 @@
+import { BreadcrumbStructuredData } from "@/app/components/StructuredData";
+import { pageMetadata } from "@/app/data/seo";
+import { siteRoutes } from "@/app/data/site-routes";
+
+const route = siteRoutes.policies;
+
+export const metadata = pageMetadata(route, "es", {
+  title: "Políticas del hotel | Hotel BlueThree Chancay",
+  description: "Consulta las políticas de tarifas, niños, estacionamiento, mascotas, fumar y Wi-Fi.",
+});
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <><BreadcrumbStructuredData route={route} language="es" />{children}</>;
+}

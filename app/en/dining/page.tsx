@@ -1,11 +1,6 @@
-import type { Metadata } from "next";
 import CafeOverview from "../../components/CafeOverview";
 import { whatsapp } from "../../data/hotel";
 
-export const metadata: Metadata = {
-  title: "Café | Hotel BlueThree Chancay",
-  description: "Explore the BlueThree Café menu: breakfasts, natural juices, drinks and more.",
-};
 
 const breakfast = [
   { name: "Egg sandwich", description: "2 eggs", portion: "2 bread rolls" },

@@ -1,4 +1,6 @@
 "use client";
+import { AlternateLanguageLink, LanguageChooser } from "./LanguageChooser";
+import { findSiteRoute, siteRoutes } from "../data/site-routes";
 
 import { expediaUrl, hotelsUrl } from "../data/hotel";
 import StayCalendar from "./StayCalendar";
@@ -15,27 +17,8 @@ const mapsUrl = "https://www.google.com/maps/place/Hotel+BlueThree+Chancay+%7C+H
 const address = "Residencial Buena Vista – Las Tres Pirámides, Chancay 15130, Perú";
 
 
-const languageLabels = {es:"Español",en:"English"} as const;
-function LanguageChooser(){
-  const pathname = usePathname();
-  const current = pathname.split("/")[1] === "en" ? "en" : "es";
- useEffect(()=>{const segment=window.location.pathname.split("/")[1];document.documentElement.lang=segment==="en"?segment:"es";},[]);
- function change(language:"es"|"en"){
-  const pathname=window.location.pathname;
-  const segments=pathname.split("/").filter(Boolean);
-  if(segments[0]==="en")segments.shift();
-  const routes: Record<string,string> = {"habitaciones":"rooms","informacion-del-hotel":"hotel-information","galeria":"gallery","ubicacion":"location","politicas":"policies","contacto":"contact","gastronomia":"dining","eventos":"events"};
-  if(segments.length){
-    const slug=segments[0];
-    segments[0]=language==="en"?(routes[slug]??slug):(Object.keys(routes).find(key=>routes[key]===slug)??slug);
-  }
-  const destination=(language==="es"?"":"/"+language)+(segments.length?"/"+segments.join("/"):"/");
-  window.location.assign(destination+window.location.search+window.location.hash);
- }
- return <label className="language-chooser" data-language-chooser><span className="sr-only">Idioma / Language</span><span aria-hidden="true" className="language-chooser-icon">◎</span><select aria-label="Idioma / Language" value={current} onChange={e=>change(e.target.value as "es"|"en")}>{Object.entries(languageLabels).map(([code,label])=><option key={code} value={code}>{label}</option>)}</select></label>;
-}
-
 export function SiteHeader() {
+ const HotelHeading = usePathname() === siteRoutes.home.es ? "h1" : "p";
  const [menuOpen,setMenuOpen]=useState(false);
  const [rooms,setRooms]=useState(1);
  const [today,setToday]=useState("");
@@ -61,7 +44,7 @@ export function SiteHeader() {
       <header className="site-header">
         <div className="hotel-top-navigation"><button className="menu-toggle" type="button" aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)}>
               <span></span><span></span><span></span>
-            </button><LanguageChooser /></div>
+            </button><LanguageChooser language="es" /></div>
         <div className="header-inner">
           <Link className="brand" href="/" aria-label="Hotel BlueThree, ir al inicio" onClick={() => setMenuOpen(false)}>
             <Image className="brand-logo" src="/organized_photos/brand/logo2.jpeg" alt="" width={88} height={88} onError={(event) => { event.currentTarget.style.display = "none"; event.currentTarget.nextElementSibling?.classList.remove("brand-fallback-hidden"); }} /><span className="brand-mark brand-fallback-hidden" aria-hidden="true">B<span>3</span></span>
@@ -87,7 +70,7 @@ export function SiteHeader() {
       <section className="hotel-search-widget" aria-label="Consulta de estadía">
         <div className="hotel-search-inner">
           <div className="hotel-search-identity">
-            <h1>Hotel BlueThree Chancay</h1>
+            <HotelHeading className="hotel-search-name">Hotel BlueThree Chancay</HotelHeading>
             <a href={mapsUrl} target="_blank" rel="noopener noreferrer">{address} <span aria-hidden="true">↗</span></a>
           </div>
           <form className="hotel-search-form" onSubmit={event=>{
@@ -112,13 +95,11 @@ export function SiteHeader() {
 
  </>;
 }
-export function SiteFooter() {
+export function SiteFooter({ children }: { children: React.ReactNode }) {
  const pathname = usePathname().replace(/\/$/, "") || "/";
- const home = "/";
- const links = [["/","Inicio"],["/habitaciones","Habitaciones"],["/informacion-del-hotel","Información de Hotel"],["/galeria","Galería"],["/ubicacion","Ubicación"],["/gastronomia","Cafetería"],["/eventos","Eventos"],["/contacto","Contacto"]];
- const current = links.find(([href]) => href === pathname);
- const policy = pathname === "/politicas";
- const pageLabel = current?.[1] ?? (policy ? "Políticas del hotel" : pathname.split("/").filter(Boolean).pop()?.replace(/-/g, " "));
+ const home = siteRoutes.home.es;
+ const links = Object.values(siteRoutes).filter(route => route !== siteRoutes.policies);
+ const pageLabel = findSiteRoute(pathname)?.labels.es;
  return (
       <footer className="site-footer">
         <div className="footer-breadcrumbs">
@@ -141,7 +122,7 @@ export function SiteFooter() {
           <div className="footer-main">
             <div className="footer-column">
 
-              {links.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
+              {links.map(({ es: href, labels }) => <Link key={href} href={href}>{labels.es}</Link>)}
             </div>
             <div className="footer-column">
 
@@ -156,9 +137,11 @@ export function SiteFooter() {
           </div>
           </div>
           <div className="footer-bottom">
+            <AlternateLanguageLink language="es" />
             <Link href="/">Volver arriba ↑</Link>
           </div>
         </div>
+        {children}
       </footer>
  );;
 }

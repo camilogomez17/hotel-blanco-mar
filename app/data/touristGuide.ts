@@ -137,7 +137,7 @@ export function getTouristStops(language: "es" | "en") {
         : lachay
           ? (en ? "Marker shows the Panamericana Norte turnoff." : "El marcador indica el desvío de la Panamericana Norte.")
           : null,
-      directions: approximate ? null : `https://www.google.com/maps/dir/?api=1&origin=${hotelPosition.join(",")}&destination=${position.join(",")}&travelmode=driving`,
+      directions: `https://www.google.com/maps/dir/?api=1&origin=${hotelPosition.join(",")}&destination=${position.join(",")}&travelmode=driving`,
     };
   }), airport];
 }

@@ -1,14 +1,9 @@
-import type { Metadata } from "next";
-import PolicyTabs from "../components/PolicyTabs";
-import HotelAmenities from "../components/HotelAmenities";
-import FeaturedAmenities from "../components/FeaturedAmenities";
-import ForYourStay from "../components/ForYourStay";
-import AdditionalPolicies from "../components/AdditionalPolicies";
+import PolicyTabs from "@/app/components/PolicyTabs";
+import HotelAmenities from "@/app/components/HotelAmenities";
+import FeaturedAmenities from "@/app/components/FeaturedAmenities";
+import ForYourStay from "@/app/components/ForYourStay";
+import AdditionalPolicies from "@/app/components/AdditionalPolicies";
 
-export const metadata: Metadata = {
-  title: "Políticas del hotel | Hotel BlueThree Chancay",
-  description: "Consulta las políticas de tarifas, niños, estacionamiento, mascotas, fumar y Wi-Fi.",
-};
 
 export default function Politicas() {
   return <main className="template-page">

@@ -35,13 +35,13 @@ export default function TouristGuide({ language, variant = "location" }: {
 
   return (
     <section className={`section-wrap tourist-guide tourist-guide--${variant}`} aria-labelledby={headingId}>
-      <h2 id={headingId}>{heading}</h2>
+      <h2 id={headingId} style={home ? { textAlign: "center" } : undefined}>{heading}</h2>
       <p>{description}</p>
       <div className="tourist-guide-layout">
         <div className="tourist-map-panel" role="region" aria-label={en ? "Interactive map of Chancay" : "Mapa interactivo de Chancay"}>
           <TouristMap stops={stops} en={en} requested={requested} onSelect={setActive} />
         </div>
-        <ol className="tourist-stop-list" role="list">
+        {!home && <ol className="tourist-stop-list" role="list">
           {stops.map(stop => (
             <li key={stop.number} className={active === stop.number ? "tourist-stop is-active" : "tourist-stop"}>
               <span className="tourist-number" style={{ backgroundColor: stop.color }} aria-hidden="true">{stop.number}</span>
@@ -60,11 +60,15 @@ export default function TouristGuide({ language, variant = "location" }: {
               </div>
             </li>
           ))}
-        </ol>
+        </ol>}
       </div>
-      <p className="tourist-guide-note">{en
+      {home ? <div style={{ textAlign: "center", marginTop: 24 }}>
+        <a className="button button-dark" href={en ? "/en/location#tourist-attractions" : "/ubicacion#tourist-attractions"}>
+          {en ? "Find Attractions in Chancay" : "Descubre los atractivos de Chancay"}
+        </a>
+      </div> : <p className="tourist-guide-note">{en
         ? "Driving distances and times are approximate. Prices are from the catalog. Confirm opening hours and prices before visiting."
-        : "Las distancias y los tiempos en auto son aproximados. Los precios son del catálogo. Confirme los horarios y precios antes de su visita."}</p>
+        : "Las distancias y los tiempos en auto son aproximados. Los precios son del catálogo. Confirme los horarios y precios antes de su visita."}</p>}
     </section>
   );
 }

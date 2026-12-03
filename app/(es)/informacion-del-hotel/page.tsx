@@ -1,14 +1,9 @@
-import type { Metadata } from "next";
-import AdditionalPolicies from "../components/AdditionalPolicies";
-import HotelAmenities from "../components/HotelAmenities";
-import ForYourStay from "../components/ForYourStay";
-import FeaturedAmenities from "../components/FeaturedAmenities";
-import { ServicesGrid } from "../components/ServicesGrid";
+import AdditionalPolicies from "@/app/components/AdditionalPolicies";
+import HotelAmenities from "@/app/components/HotelAmenities";
+import ForYourStay from "@/app/components/ForYourStay";
+import FeaturedAmenities from "@/app/components/FeaturedAmenities";
+import { ServicesGrid } from "@/app/components/ServicesGrid";
 
-export const metadata: Metadata = {
-  title: "Información de Hotel | Hotel BlueThree Chancay",
-  description: "Conoce los servicios de Hotel BlueThree Chancay: Wi-Fi, habitaciones con jacuzzi, cafetería, estacionamiento y más.",
-};
 
 export default function HotelInformationPage() {
   return <main className="services-page">
