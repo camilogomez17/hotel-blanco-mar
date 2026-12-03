@@ -1680,6 +1680,15 @@ main.events-page :is(h1,h2,h3) {
   .events-celebration-inner {
     grid-template-columns: 1fr;
   }
+  .events-celebration-inner {
+    justify-items: center;
+    text-align: center;
+  }
+  .events-celebration-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 }
 
 /* Shared display typography for the homepage and guest information pages. */
