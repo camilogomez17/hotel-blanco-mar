@@ -1977,6 +1977,35 @@ main.contact-page :is(h1,h2) {
   .contact-hero-photo {
     aspect-ratio: 16 / 10;
   }
+  .contact-page {
+    text-align: center;
+  }
+  .contact-page :is(.contact-page-hero, .contact-channel-grid, .contact-page-arrival, .contact-page-resources) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contact-page .contact-hero-copy > p,
+  .contact-page .contact-page-arrival address {
+    margin-inline: auto;
+  }
+  .contact-page :is(.contact-actions, .contact-provider-links) {
+    justify-content: center;
+  }
+  .contact-page :is(.contact-actions .button, .contact-page-arrival .button, .contact-provider-links a) {
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    max-width: 100%;
+  }
+  .contact-page .contact-channel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "detail" "arrow";
+    justify-items: center;
+    text-align: center;
+  }
+  .contact-page .contact-channel small {
+    min-width: 0;
+    max-width: 100%;
+  }
 }
 
 /* Keep guest controls within the viewport on phones and narrow tablets. */
