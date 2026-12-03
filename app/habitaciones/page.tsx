@@ -1,4 +1,4 @@
 import type { Metadata } from "next";
 import RoomsCatalog from "../components/RoomsCatalog";
-export const metadata: Metadata = { title: "Habitaciones y Suites en Santa Marta | Hotel Blanco Mar", description: "Hotel Blanco Mar en El Rodadero, Santa Marta. Consulta habitaciones, servicios y datos de contacto." };
+export const metadata: Metadata = { title: "Habitaciones en El Rodadero, Santa Marta | Hotel Blanco Mar", description: "Habitaciones individuales, dobles, triples y cuádruples con aire acondicionado y baño privado en Hotel Blanco Mar." };
 export default function Page() { return <RoomsCatalog language="es" />; }

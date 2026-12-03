@@ -1,34 +1,37 @@
 "use client";
 
 import { useState } from "react";
-import { rooms, whatsapp } from "../data/hotel";
+import { rooms, tripAdvisor } from "../data/hotel";
 import { roomTranslations } from "../data/roomTranslations";
 
-const mapsUrl = "https://www.google.com/maps/dir/?api=1&destination=11.195237,-74.226814";
-import Image from 'next/image'
+import { hotelDirections } from "../data/touristGuide";
+import Image from "next/image";
 
 export default function RoomsCatalog({ language = "es" }: { language?: "es" | "en" }) {
   const en = language === "en";
   const [category, setCategory] = useState("all");
+  const tr = (value: string) => en ? roomTranslations[value] ?? value : value;
   const tabs = [
     { id: "all", es: "Todas", en: "All" },
-    ...rooms.map((room, index) => ({ id: String(index), es: room.name, en: ["Single room", "Double room", "Triple room", "Quadruple room"][index] })),
+    ...rooms.map((room, index) => ({ id: String(index), es: room.name, en: roomTranslations[room.name] })),
   ];
   const visibleRooms = category === "all" ? rooms : rooms.filter((_, index) => String(index) === category);
-  const tr = (s: string) => en ? (roomTranslations[s] ?? s) : s;
-  const commonFeatures = ["Wi-Fi", "No fumar", "Estacionamiento incluido", "Aire acondicionado", "Calefacción", "Minibar"]
-    .filter(feature => rooms.length > 0 && rooms.every(room => room.features.includes(feature)))
-    .map(feature => feature === "No fumar" ? (en ? "Non-smoking rooms" : "Habitaciones para no fumadores") : tr(feature));
   const stayFeatures = [
-    ...commonFeatures,
-    en ? "Private bathroom" : "Baño privado",
-    en ? "Flat-screen TV" : "Televisor de pantalla plana",
+    tr("Aire acondicionado"),
+    tr("Baño privado"),
+    tr("Televisor de pantalla plana"),
     en ? "Non-smoking rooms" : "Habitaciones para no fumadores",
+    en ? "Free Wi-Fi in public areas" : "Wi-Fi gratis en zonas comunes",
   ];
 
   return <main className="blue-rooms-page">
     <header className="section-wrap">
       <h1 className="py-6 text-center text-[32px] leading-tight font-bold text-[#002b55] sm:py-7 sm:text-[40px]">{en ? "Rooms" : "Habitaciones"}</h1>
+      <p className="mb-5 text-center text-base text-[#52616f]">
+        {en
+          ? "Single, double, triple and quadruple rooms for stays in El Rodadero, Santa Marta."
+          : "Habitaciones individuales, dobles, triples y cuádruples en El Rodadero, Santa Marta."}
+      </p>
       <div className="mb-4 sm:mb-5">
         <h2 className="pb-2 text-center text-lg font-bold text-[#002b55]">{en ? "Amenities and stay options" : "Comodidades y opciones para tu estadía"}</h2>
         <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-base">
@@ -60,26 +63,37 @@ export default function RoomsCatalog({ language = "es" }: { language?: "es" | "e
         <p className="mb-4 text-sm" aria-live="polite">{en ? "Room options: " : "Opciones de alojamiento: "}{visibleRooms.length}</p>
         {visibleRooms.length === 0 && <p className="py-8 text-center">{en ? "No rooms in this category." : "No hay habitaciones en esta categoría."}</p>}
         <ul className="blue-rooms-list grid! grid-cols-1! gap-4! p-0! md:grid-cols-2! lg:grid-cols-3! xl:grid-cols-4!">
-          {visibleRooms.map((room, index) => {
-            const highlights = [room.features.filter(f => /cama/i.test(f)).map(tr).join(" + "), ...room.features.filter(f => /personas|adultos|Aire acondicionado|Minibar/i.test(f) && !(room.src.includes("DoubleBedRoomJacuzzi") && f === "Minibar")).map(tr)].filter(Boolean);
-            return <li key={room.name + room.src} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-[#d7e0e8] bg-white">
-              <Image width={1200} height={800} className="aspect-7/4 w-full object-cover" src={room.src} alt={tr(room.name)} loading={index < 2 ? "eager" : "lazy"} />
+          {visibleRooms.map((room, index) => (
+            <li key={room.name + room.src} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-[#d7e0e8] bg-white">
+              <Image width={room.width} height={room.height} sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="aspect-7/4 w-full object-cover" src={room.src} alt="" loading={index < 2 ? "eager" : "lazy"} />
               <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
                 <h3 className="text-lg leading-snug font-bold">{tr(room.name)}</h3>
-                <p className="text-sm text-[#52616f]">{room.features[0]}</p>
-                <details className="mb-3">
-                  <summary className="cursor-pointer py-1 text-sm font-semibold text-[#003b71] underline">{en ? "View room details" : "Ver detalles de la habitación"}</summary>
-                  <p className="my-2 text-sm">{en ? tr(room.name) : room.description}</p>
-                  <ul className="list-disc pl-5 text-sm">{room.features.map(feature => <li key={feature}>{tr(feature)}</li>)}</ul>
+                <p className="text-sm text-[#52616f]">{tr(room.features[0])}</p>
+                <div className="mt-3 mb-4 text-sm">
+                  <p className="font-semibold">{en ? "Bed setup" : "Camas"}</p>
+                  <ul className="list-disc pl-5">{room.beds.map(bed => <li key={bed}>{tr(bed)}</li>)}</ul>
+                  {room.beds.length > 1 && (
+                    <p className="mt-1 text-[#52616f]">{en ? "Bed setup is subject to availability." : "La configuración de camas está sujeta a disponibilidad."}</p>
+                  )}
+                </div>
+                <details className="mb-4">
+                  <summary className="cursor-pointer py-1 text-sm font-semibold text-[#003b71] underline">{en ? "Room amenities" : "Comodidades de la habitación"}</summary>
+                  <ul className="mt-2 list-disc pl-5 text-sm">
+                    {room.features.slice(1).map(feature => <li key={feature}>{tr(feature)}</li>)}
+                  </ul>
                 </details>
-                <ul className="mb-4 grid grid-cols-2 gap-x-4 gap-y-1 pl-4 text-sm text-[#52616f]">{highlights.map(feature => <li className="list-disc wrap-break-word" key={feature}>{feature}</li>)}</ul>
-                <a className="mt-auto block rounded bg-[#003b71] px-3 py-3 text-center text-sm font-bold text-white! hover:bg-[#002b55]" href={whatsapp} target="_blank" rel="noopener noreferrer">{en ? "Check availability" : "Consultar disponibilidad"}</a>
+                <a className="mt-auto block rounded bg-[#003b71] px-3 py-3 text-center text-sm font-bold text-white! hover:bg-[#002b55]" href={tripAdvisor} target="_blank" rel="noopener noreferrer">{en ? "Check rates and availability" : "Consultar tarifas y disponibilidad"}</a>
               </div>
-            </li>;
-          })}
+            </li>
+          ))}
         </ul>
+        <p className="mt-4 text-sm text-[#52616f]">
+          {en
+            ? "Photos show examples of the hotel’s rooms. Check-in starts at 3:00 p.m. and check-out is by 1:00 p.m."
+            : "Las fotos muestran ejemplos de las habitaciones. El registro de entrada comienza a las 3:00 p. m. y la salida es hasta la 1:00 p. m."}
+        </p>
       </div>
     </section>
-    <footer className="section-wrap blue-rooms-footer"><a href={mapsUrl} target="_blank" rel="noopener noreferrer">{en ? "View Hotel Blanco Mar On Google Maps ↗" : "Ver Hotel Blanco Mar En Google Maps ↗"}</a></footer>
+    <footer className="section-wrap blue-rooms-footer"><a href={hotelDirections} target="_blank" rel="noopener noreferrer">{en ? "View Hotel Blanco Mar On Google Maps ↗" : "Ver Hotel Blanco Mar En Google Maps ↗"}</a></footer>
   </main>;
 }
