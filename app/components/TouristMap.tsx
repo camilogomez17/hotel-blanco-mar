@@ -61,9 +61,13 @@ function TouristMarkers({ stops, en, requested, onSelect }: MapProps) {
 }
 
 export default function TouristMap(props: MapProps) {
+  const nearbyPositions = props.stops.flatMap(stop =>
+    stop.position && !stop.outsideOverview ? [stop.position] : [],
+  );
+
   return (
     <MapContainer className="bluethree-leaflet tourist-map"
-      bounds={L.latLngBounds(props.stops.flatMap(stop => stop.position ? [stop.position] : []))}
+      bounds={L.latLngBounds(nearbyPositions)}
       boundsOptions={{ padding: [36, 36], maxZoom: 16 }} zoomControl={false} scrollWheelZoom={false}>
       <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' />
       <ZoomControl position="bottomright" zoomInTitle={props.en ? "Zoom in" : "Acercar"} zoomOutTitle={props.en ? "Zoom out" : "Alejar"} />

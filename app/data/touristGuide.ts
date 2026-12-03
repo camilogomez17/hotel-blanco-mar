@@ -24,6 +24,7 @@ type Place = {
   position?: LatLngTuple;
   destination?: string;
   address?: string;
+  outsideOverview?: boolean;
 };
 
 const categories = {
@@ -55,7 +56,7 @@ const places: Place[] = [
   // https://www.openstreetmap.org/way/252225212
   { name: "Centro Comercial Arrecife", category: "shopping", position: [11.20034, -74.22557] },
   // https://mapcarta.com/es/24947194
-  { name: "Aeropuerto Internacional Simón Bolívar", category: "airport", position: [11.11916, -74.23157] },
+  { name: "Aeropuerto Internacional Simón Bolívar", category: "airport", position: [11.11916, -74.23157], outsideOverview: true },
   { name: "Puente Turístico El Rodadero", category: "pier" },
   // https://www.openstreetmap.org/way/576826832
   { name: "Olímpica Rodadero", category: "grocery", position: [11.19905, -74.2265], address: "Carrera 4 #13-58" },
@@ -83,6 +84,7 @@ export type TouristStop = {
   name: string;
   description: string;
   address?: string;
+  outsideOverview?: boolean;
   position: LatLngTuple | undefined;
   color: string;
   directions: string;
@@ -106,6 +108,7 @@ export function getTouristStops(language: Language, includeNearby: boolean): Tou
     description: categories[place.category][language],
     position: place.position,
     address: place.address,
+    outsideOverview: place.outsideOverview,
     color: markerColors[index % markerColors.length],
     directions: directionsTo(
       [place.destination ?? place.name, place.address, "Santa Marta, Colombia"].filter(Boolean).join(", "),

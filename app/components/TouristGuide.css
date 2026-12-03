@@ -76,7 +76,12 @@
     gap: clamp(24px, 3vw, 40px);
   }
   .tourist-guide--location .tourist-map-panel {
-    position: sticky;
-    top: 100px;
+    position: relative;
+    align-self: stretch;
+  }
+  .tourist-guide--location :is(.tourist-map-panel .tourist-map, .tourist-map-loading) {
+    position: absolute;
+    inset: 0;
+    height: 100%;
   }
 }
