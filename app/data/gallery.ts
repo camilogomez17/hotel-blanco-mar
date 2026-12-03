@@ -42,12 +42,3 @@ export function getGallery(locale: Locale): GalleryPhoto[] {
 export function getHomePhotos(locale: Locale): GalleryPhoto[] {
   return getGallery(locale).slice(0, 4);
 }
-
-export function getEventGallery(locale: Locale) {
-  const name = locale === "es" ? "Fotografía pendiente" : "Photo pending";
-  return [3, 4].map(index => ({
-    src: `/blanco-mar/placeholder.svg?slot=gallery-${index}`,
-    decorated: index === 4,
-    name,
-  }));
-}

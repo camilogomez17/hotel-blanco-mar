@@ -1,7 +1,6 @@
 "use client";
 
 import BlueThreeBenefits from "./components/BlueThreeBenefits";
-import HomeDiningFeature from "./components/HomeDiningFeature";
 import HomeFaq from "./components/HomeFaq";
 import TouristGuide from "./components/TouristGuide";
 
@@ -115,10 +114,6 @@ export default function Home() {
         <PolicyTabs language="es" />
         <div className="home-policies-more"><a className="button button-dark" href="/politicas">Ver todas las políticas</a></div>
       </section>
-
-      <HomeDiningFeature language="es" />
-
-      <section className="bluethree-events" aria-labelledby="bluethree-events-heading"><div className="bluethree-events-inner"><h2 id="bluethree-events-heading">Reuniones y eventos</h2><p>Contacta al hotel para consultar disponibilidad para grupos.</p><a href="/contacto" className="bluethree-events-button">Planificar un evento</a></div></section>
 
       <TouristGuide variant="home" language="es" />
       <HomeFaq language="es" />

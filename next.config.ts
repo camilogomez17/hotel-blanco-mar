@@ -35,16 +35,6 @@ const nextConfig: NextConfig = {
     "source": "/en/contacto",
     "destination": "/en/contact",
     "permanent": true
-  },
-  {
-    "source": "/en/gastronomia",
-    "destination": "/en/dining",
-    "permanent": true
-  },
-  {
-    "source": "/en/eventos",
-    "destination": "/en/events",
-    "permanent": true
   }
 ];
   },

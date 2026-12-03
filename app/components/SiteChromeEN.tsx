@@ -25,7 +25,7 @@ useEffect(() => {
   const pathname=window.location.pathname;
   const segments=pathname.split("/").filter(Boolean);
   if(segments[0]==="en")segments.shift();
-  const routes: Record<string,string> = {"habitaciones":"rooms","informacion-del-hotel":"hotel-information","galeria":"gallery","ubicacion":"location","politicas":"policies","contacto":"contact","gastronomia":"dining","eventos":"events"};
+  const routes: Record<string,string> = {"habitaciones":"rooms","informacion-del-hotel":"hotel-information","galeria":"gallery","ubicacion":"location","politicas":"policies","contacto":"contact"};
   if(segments.length){
     const slug=segments[0];
     segments[0]=language==="en"?(routes[slug]??slug):(Object.keys(routes).find(key=>routes[key]===slug)??slug);
@@ -73,8 +73,6 @@ export function SiteHeader() {
             <a href="/en/hotel-information" onClick={() => setMenuOpen(false)}>Hotel Information</a>
             <a href="/en/gallery" onClick={() => setMenuOpen(false)}>Gallery</a>
             <a href="/en/location" onClick={() => setMenuOpen(false)}>Location</a>
-            <a href="/en/dining" onClick={() => setMenuOpen(false)}>Café</a>
-            <a href="/en/events" onClick={() => setMenuOpen(false)}>Events</a>
             <a href="/en/contact" onClick={() => setMenuOpen(false)}>Contact</a>
           </nav>
           <div className="header-actions">
@@ -116,7 +114,7 @@ export function SiteHeader() {
 export function SiteFooter() {
  const pathname = usePathname().replace(/\/$/, "") || "/";
  const home = "/en";
- const links = [["/en","Home"],["/en/rooms","Rooms"],["/en/hotel-information","Hotel Information"],["/en/gallery","Gallery"],["/en/location","Location"],["/en/dining","Café"],["/en/events","Events"],["/en/contact","Contact"]];
+ const links = [["/en","Home"],["/en/rooms","Rooms"],["/en/hotel-information","Hotel Information"],["/en/gallery","Gallery"],["/en/location","Location"],["/en/contact","Contact"]];
  const current = links.find(([href]) => href === pathname);
  const policy = pathname === "/en/policies";
  const pageLabel = current?.[1] ?? (policy ? "Hotel policies" : pathname.split("/").filter(Boolean).pop()?.replace(/-/g, " "));

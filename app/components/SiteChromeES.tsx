@@ -24,7 +24,7 @@ function LanguageChooser(){
   const pathname=window.location.pathname;
   const segments=pathname.split("/").filter(Boolean);
   if(segments[0]==="en")segments.shift();
-  const routes: Record<string,string> = {"habitaciones":"rooms","informacion-del-hotel":"hotel-information","galeria":"gallery","ubicacion":"location","politicas":"policies","contacto":"contact","gastronomia":"dining","eventos":"events"};
+  const routes: Record<string,string> = {"habitaciones":"rooms","informacion-del-hotel":"hotel-information","galeria":"gallery","ubicacion":"location","politicas":"policies","contacto":"contact"};
   if(segments.length){
     const slug=segments[0];
     segments[0]=language==="en"?(routes[slug]??slug):(Object.keys(routes).find(key=>routes[key]===slug)??slug);
@@ -71,8 +71,6 @@ export function SiteHeader() {
             <a href="/informacion-del-hotel" onClick={() => setMenuOpen(false)}>Información de Hotel</a>
             <a href="/galeria" onClick={() => setMenuOpen(false)}>Galería</a>
             <a href="/ubicacion" onClick={() => setMenuOpen(false)}>Ubicación</a>
-            <a href="/gastronomia" onClick={() => setMenuOpen(false)}>Cafetería</a>
-            <a href="/eventos" onClick={() => setMenuOpen(false)}>Eventos</a>
             <a href="/contacto" onClick={() => setMenuOpen(false)}>Contacto</a>
           </nav>
           <div className="header-actions">
@@ -114,7 +112,7 @@ export function SiteHeader() {
 export function SiteFooter() {
  const pathname = usePathname().replace(/\/$/, "") || "/";
  const home = "/";
- const links = [["/","Inicio"],["/habitaciones","Habitaciones"],["/informacion-del-hotel","Información de Hotel"],["/galeria","Galería"],["/ubicacion","Ubicación"],["/gastronomia","Cafetería"],["/eventos","Eventos"],["/contacto","Contacto"]];
+ const links = [["/","Inicio"],["/habitaciones","Habitaciones"],["/informacion-del-hotel","Información de Hotel"],["/galeria","Galería"],["/ubicacion","Ubicación"],["/contacto","Contacto"]];
  const current = links.find(([href]) => href === pathname);
  const policy = pathname === "/politicas";
  const pageLabel = current?.[1] ?? (policy ? "Políticas del hotel" : pathname.split("/").filter(Boolean).pop()?.replace(/-/g, " "));

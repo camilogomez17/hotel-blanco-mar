@@ -11,9 +11,8 @@ export default function FeaturedAmenities({ language }: { language: "es" | "en" 
   const items = [
     { title: es ? "Habitaciones" : "Rooms", image: "/blanco-mar/placeholder.svg?slot=whirlpool-tub-and-glass-shower-booking-775018766-jpg", href: es ? "/habitaciones" : "/en/rooms" },
     { title: es ? "Recepción 24 horas" : "24-hour front desk", image: "/blanco-mar/placeholder.svg?slot=bed-with-decorative-petal-arrangement-tripadvisor-23-7f-e9-57-jpg", href: es ? "/informacion-del-hotel" : "/en/hotel-information" },
-    { title: es ? "Opciones de comida" : "Dining information", image: "/blanco-mar/placeholder.svg?slot=FoodMenu-jpeg", href: es ? "/gastronomia" : "/en/dining" },
     { title: es ? "Contacto" : "Contact", image: null, href: es ? "/contacto" : "/en/contact" },
-    { title: es ? "Servicios del hotel" : "Hotel amenities", image: "/blanco-mar/placeholder.svg?slot=CorporateEvents-jpeg", href: es ? "/informacion-del-hotel" : "/en/hotel-information" },
+    { title: es ? "Servicios del hotel" : "Hotel amenities", image: "/blanco-mar/placeholder.svg?slot=CorporateEvents-jpeg", portrait: true, href: es ? "/informacion-del-hotel" : "/en/hotel-information" },
   ];
   const move = (offset: number) => setActive(current => (current + offset + items.length) % items.length);
   useEffect(() => {
@@ -42,9 +41,9 @@ export default function FeaturedAmenities({ language }: { language: "es" | "en" 
       </div>
       {showAll && <div className="filmstrip-thumbnails">{items.map((photo, index) => <button key={photo.title} type="button" className={active === index ? "filmstrip-thumb is-active" : "filmstrip-thumb"} onClick={() => setActive(index)} aria-label={photo.title}>{photo.image ? <Image src={photo.image} alt={photo.title} width={1200} height={800} /> : photo.title}</button>)}</div>}
       {open && <div className="featured-amenity-backdrop" onClick={() => setOpen(false)}>
-        <div role="dialog" aria-modal="true" aria-label={item.title} className={`featured-amenity-dialog${active === 2 || active === 4 ? " featured-amenity-dialog--menu" : ""}`} onClick={event => event.stopPropagation()}>
+        <div role="dialog" aria-modal="true" aria-label={item.title} className={`featured-amenity-dialog${item.portrait ? " featured-amenity-dialog--menu" : ""}`} onClick={event => event.stopPropagation()}>
           <button type="button" className="featured-amenity-close" onClick={() => setOpen(false)} aria-label={es ? "Cerrar" : "Close"}>×</button>
-          {item.image && <Image src={item.image} alt={item.title} width={active === 2 || active === 4 ? 800 : 1200} height={active === 2 || active === 4 ? 1200 : 800} />}
+          {item.image && <Image src={item.image} alt={item.title} width={item.portrait ? 800 : 1200} height={item.portrait ? 1200 : 800} />}
           <h3>{item.title}</h3><a className="button button-dark" href={item.href}>{es ? "Ver más" : "Learn more"}</a>
         </div>
       </div>}
