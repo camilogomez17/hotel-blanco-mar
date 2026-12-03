@@ -26,7 +26,6 @@ const photos = [
   { file: "hotel_second_floor.jpg", category: "hotel", width: 1024, height: 768, es: "Pasillo y descansillo del segundo piso", en: "Second-floor hallway and landing" },
   { file: "hotel_staircase_top_down_view.jpg", category: "hotel", width: 1024, height: 768, es: "Escalera vista desde el piso superior", en: "Staircase viewed from the upper floor" },
   { file: "hotel_driveway.jpg", category: "amenities", width: 1024, height: 768, es: "Acceso vehicular del hotel", en: "Hotel driveway" },
-  { file: "hotel_bathroom_angle_two.jpg", category: "amenities", width: 576, height: 768, es: "Baño con ducha", en: "Bathroom with a shower" },
   { file: "parrot_wall_decorations.jpg", category: "hotel", width: 1024, height: 768, es: "Cuadros de loros en el hotel", en: "Parrot artwork inside the hotel" },
 ] satisfies (Record<Locale, string> & Pick<GalleryPhoto, "category" | "width" | "height"> & { file: string })[];
 
