@@ -63,7 +63,7 @@ export function SiteHeader() {
             </button><LanguageChooser /></div>
         <div className="header-inner">
           <Link className="brand" href="/" aria-label="Hotel Blanco Mar, ir al inicio" onClick={() => setMenuOpen(false)}>
-            <Image className="brand-logo" src="/blanco-mar/brand.svg" alt="" width={88} height={88} onError={(event) => { event.currentTarget.style.display = "none"; event.currentTarget.nextElementSibling?.classList.remove("brand-fallback-hidden"); }} /><span className="brand-mark brand-fallback-hidden" aria-hidden="true">B<span>M</span></span>
+            <Image className="brand-logo" src="/blanco-mar/brand.png" alt="" width={88} height={88} onError={(event) => { event.currentTarget.style.display = "none"; event.currentTarget.nextElementSibling?.classList.remove("brand-fallback-hidden"); }} /><span className="brand-mark brand-fallback-hidden" aria-hidden="true">B<span>M</span></span>
           </Link>
           <nav className={menuOpen ? "main-nav is-open" : "main-nav"} id="main-navigation" aria-label="Navegación principal">
             <Link href="/" onClick={() => setMenuOpen(false)}>Inicio</Link>
