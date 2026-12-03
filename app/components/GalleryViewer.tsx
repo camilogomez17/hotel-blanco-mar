@@ -10,10 +10,7 @@ const labels = {
       all: "Todas",
       hotel: "Hotel",
       rooms: "Habitaciones",
-      dining: "Gastronomía",
       amenities: "Comodidades",
-      events: "Eventos",
-      decorated: "Cuartos decorados",
     },
     filters: "Categorías de la galería",
     viewer: "Visor de fotografías",
@@ -28,10 +25,7 @@ const labels = {
       all: "All",
       hotel: "Hotel",
       rooms: "Rooms",
-      dining: "Dining",
       amenities: "Amenities",
-      events: "Events",
-      decorated: "Decorated rooms",
     },
     filters: "Gallery categories",
     viewer: "Photo viewer",
@@ -44,7 +38,7 @@ const labels = {
 };
 
 const categories = [
-  "all", "hotel", "rooms", "dining", "amenities", "events", "decorated",
+  "all", "hotel", "rooms", "amenities",
 ] as const;
 
 export function GalleryViewer({
@@ -56,16 +50,10 @@ export function GalleryViewer({
 }) {
   const [category, setCategory] = useState<GalleryCategory | "all">("all");
   const [selected, setSelected] = useState<number | null>(null);
-  useEffect(() => {
-    const sync = () => { if (window.location.hash === "#decorated") { setCategory("decorated"); setSelected(null); } };
-    const frame = requestAnimationFrame(sync);
-    window.addEventListener("hashchange", sync);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("hashchange", sync); };
-  }, []);
   const copy = labels[locale];
   const photos = category === "all"
     ? allPhotos
-    : allPhotos.filter((photo) => category === "decorated" ? photo.decorated : photo.category === category);
+    : allPhotos.filter((photo) => photo.category === category);
   const selectedPhoto = selected === null ? undefined : photos[selected];
 
   useEffect(() => {
@@ -87,7 +75,7 @@ export function GalleryViewer({
 
   return (
     <>
-      <div id="decorated" className="content-gallery-filters" role="group" aria-label={copy.filters}>
+      <div className="content-gallery-filters" role="group" aria-label={copy.filters}>
         {categories.map((id) => (
           <button
             key={id}
@@ -113,8 +101,8 @@ export function GalleryViewer({
             aria-label={`${copy.open}: ${photo.name}`}
           >
             <Image
-              width={1200}
-              height={800}
+              width={photo.width}
+              height={photo.height}
               sizes="(min-width: 1200px) 33vw, 50vw"
               src={photo.src}
               alt={photo.name}
@@ -140,7 +128,7 @@ export function GalleryViewer({
             aria-label={copy.previous}
           >‹</button>
           <figure>
-            <Image width={1200} height={800} src={selectedPhoto.src} alt={selectedPhoto.name} />
+            <Image width={selectedPhoto.width} height={selectedPhoto.height} src={selectedPhoto.src} alt={selectedPhoto.name} />
             <figcaption>{selectedPhoto.name} · {selected + 1} {copy.of} {photos.length}</figcaption>
           </figure>
           <button

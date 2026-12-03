@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { getGallery } from "../data/gallery";
+import { getEventGallery } from "../data/gallery";
 import { whatsapp } from "../data/hotel";
 
 const copy = {
@@ -57,8 +57,8 @@ function ContactLink({ label }: { label: string }) {
 export default function EventsOverview({ language }: { language: keyof typeof copy }) {
   const text = copy[language];
   const es = language === "es";
-  const gallery = getGallery(language, []);
-  const photos = gallery.filter(photo => photo.category === "events" && !photo.decorated);
+  const gallery = getEventGallery(language);
+  const photos = gallery.filter(photo => !photo.decorated);
   const celebrationPhotos = gallery.filter(photo => photo.decorated).reverse();
   const [activeCelebration, setActiveCelebration] = useState(0);
   const celebrationPhoto = celebrationPhotos[activeCelebration];

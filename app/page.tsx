@@ -10,30 +10,10 @@ import { ServicesGrid } from "./components/ServicesGrid";
 import PolicyTabs from "./components/PolicyTabs";
 import HomeRoomCards from "./components/HomeRoomCards";
 
-import Image from 'next/image'
+import Image from "next/image";
+import { getHomePhotos } from "./data/gallery";
 
-const photos = [
-  {
-    src: "/blanco-mar/placeholder.svg?slot=c6474fe1-jpg-impolicy-resizecrop-ra-fill-rh-575-rw-575",
-    alt: "",
-    title: "Descubre El Rodadero",
-  },
-  {
-    src: "/blanco-mar/placeholder.svg?slot=af4713ea-jpg-h-800-impolicy-fcrop-p-1-q-medium-w-1200",
-    alt: "",
-    title: "Habitaciones",
-  },
-  {
-    src: "/blanco-mar/placeholder.svg?slot=8571c6b5-jpg-impolicy-resizecrop-ra-fill-rh-575-rw-575",
-    alt: "",
-    title: "Espacios para descansar",
-  },
-  {
-    src: "/blanco-mar/placeholder.svg?slot=8b6c1da2-jpg-impolicy-resizecrop-ra-fill-rh-575-rw-575",
-    alt: "",
-    title: "Vistas",
-  },
-];
+const photos = getHomePhotos("es");
 
 const tripAdvisor = "https://www.booking.com/hotel/co/caribe-mar.html";
 
@@ -52,17 +32,17 @@ export default function Home() {
             {[-1, 0, 1].map((offset) => {
               const index = (active + offset + photos.length) % photos.length;
               const photo = photos[index];
-              return <button key={offset} type="button" className={offset === 0 ? "filmstrip-slide is-current" : "filmstrip-slide"} onClick={() => offset < 0 ? previous() : offset > 0 ? next() : setShowAll(!showAll)} aria-label={offset === 0 ? "Ver todas las fotos" : `Ver fotografía: ${photo.title}`}>
-               <Image width={1200} height={800} src={photo.src} alt={photo.alt} loading={offset === 0 ? "eager" : "lazy"} />
+              return <button key={offset} type="button" className={offset === 0 ? "filmstrip-slide is-current" : "filmstrip-slide"} onClick={() => offset < 0 ? previous() : offset > 0 ? next() : setShowAll(!showAll)} aria-label={offset === 0 ? `Mostrar fotos destacadas: ${photo.name}` : `Ver fotografía: ${photo.name}`}>
+               <Image width={photo.width} height={photo.height} src={photo.src} alt="" sizes="(max-width: 480px) 86vw, (max-width: 800px) 78vw, (max-width: 1097px) 70vw, 768px" loading={offset === 0 ? "eager" : "lazy"} />
               </button>;
             })}
           </div>
           <button className="filmstrip-arrow filmstrip-prev" type="button" onClick={previous} aria-label="Fotografía anterior">‹</button>
           <button className="filmstrip-arrow filmstrip-next" type="button" onClick={next} aria-label="Fotografía siguiente">›</button>
-          <button className="filmstrip-count" type="button" onClick={() => setShowAll(!showAll)} aria-label="Abrir galería completa">{active + 1}/{photos.length}</button>
+          <button className="filmstrip-count" type="button" onClick={() => setShowAll(!showAll)} aria-label="Mostrar fotos destacadas">{active + 1}/{photos.length}</button>
         </div>
         {showAll && <div className="filmstrip-thumbnails" aria-label="Todas las fotografías">
-          {photos.map((photo, index) => <button key={photo.src} type="button" className={active === index ? "filmstrip-thumb is-active" : "filmstrip-thumb"} onClick={() => setActive(index)} aria-label={`Seleccionar ${photo.title}`}><Image width={1200} height={800} src={photo.src} alt={photo.alt} loading="lazy" /></button>)}
+          {photos.map((photo, index) => <button key={photo.src} type="button" className={active === index ? "filmstrip-thumb is-active" : "filmstrip-thumb"} onClick={() => setActive(index)} aria-label={`Seleccionar ${photo.name}`}><Image width={photo.width} height={photo.height} src={photo.src} alt="" sizes="(max-width: 800px) 50vw, 270px" loading="lazy" /></button>)}
         </div>}
       </section>
 
