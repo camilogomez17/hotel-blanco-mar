@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 import { locationDescription } from "../data/location";
 import { getTouristStops } from "../data/touristGuide";
+import "./HotelMap.css";
 import "./TouristGuide.css";
 
 const TouristMap = dynamic(() => import("./TouristMap"), {
@@ -16,15 +17,15 @@ export default function TouristGuide({ language, variant = "location" }: {
   variant?: "home" | "location";
 }) {
   const en = language === "en";
-  const stops = getTouristStops(language);
   const home = variant === "home";
+  const stops = getTouristStops(language, !home);
   const headingId = home ? "home-location-heading" : "tourist-attractions";
   const heading = home
     ? (en ? "Location and transportation" : "Ubicación y transporte")
-    : (en ? "Tourist attractions near the hotel" : "Lugares turísticos cerca del hotel");
+    : (en ? "Tourist locations" : "Lugares turísticos");
   const description = home ? locationDescription[language] : (en
-    ? "Explore El Rodadero and its surroundings from Hotel Blanco Mar."
-    : "Descubre El Rodadero y sus alrededores desde Hotel Blanco Mar.");
+    ? "Select a number on the map or find directions in the list."
+    : "Selecciona un número en el mapa o consulta cómo llegar en la lista.");
   const [active, setActive] = useState<number | null>(null);
   const [requested, setRequested] = useState<{ number: number } | null>(null);
 
@@ -48,23 +49,18 @@ export default function TouristGuide({ language, variant = "location" }: {
               <div>
                 <h3>{stop.name}</h3>
                 <p>{stop.description}</p>
-                <p className="tourist-details">{stop.details}</p>
-                {stop.mapNote && <p>{stop.mapNote}</p>}
-                <button type="button" onClick={() => showOnMap(stop.number)} aria-pressed={active === stop.number}
+                {stop.address && <p>{stop.address}</p>}
+                {stop.position && <button type="button" onClick={() => showOnMap(stop.number)} aria-pressed={active === stop.number}
                   aria-label={en ? `Show ${stop.name} on map` : `Ver ${stop.name} en el mapa`}>
                   {en ? "Show on map" : "Ver en el mapa"}
-                </button>
-                {stop.directions && (
-                  <a href={stop.directions} target="_blank" rel="noopener noreferrer">{en ? "Directions ↗" : "Cómo llegar ↗"}</a>
-                )}
+                </button>}
+                {!stop.position && <p>{en ? "Map pin unavailable" : "Sin marcador en el mapa"}</p>}
+                <a href={stop.directions} target="_blank" rel="noopener noreferrer">{en ? "Get directions ↗" : "Cómo llegar ↗"}</a>
               </div>
             </li>
           ))}
         </ol>
       </div>
-      <p className="tourist-guide-note">{en
-        ? "Driving distances and times are approximate. Prices are from the catalog. Confirm opening hours and prices before visiting."
-        : "Las distancias y los tiempos en auto son aproximados. Los precios son del catálogo. Confirme los horarios y precios antes de su visita."}</p>
     </section>
   );
 }
