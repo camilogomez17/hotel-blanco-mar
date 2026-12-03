@@ -2307,3 +2307,28 @@ body #home-faq-heading { color: #000 !important; }
   .hotel-policies-page .hotel-amenities-category li{font-size:14px}
 }
 .hotel-nearby-directions{display:block;margin-top:5px;color:var(--blue);text-decoration:underline;font-size:13px}
+
+/* Keep café service labels within the mobile viewport. */
+@media (max-width: 767px) {
+  .cafe-page .cafe-overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cafe-page .cafe-overview-grid ul {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .cafe-page .cafe-overview-grid li {
+    min-width: 0;
+    max-width: 100%;
+    flex-direction: column;
+    text-align: center;
+  }
+  .cafe-page .cafe-overview-grid li span {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
