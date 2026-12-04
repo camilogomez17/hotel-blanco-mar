@@ -160,6 +160,13 @@ export const rooms = [
   },
   {
     "src": "/organized_photos/rooms/JacuzziBalconyGardenViewSuite.jpeg",
+    "gallery": [
+      { src: "/organized_photos/rooms/jacuzzi_balcon_vista_jardin_cama_vista_ventana.jpeg", es: "Dormitorio con cama azul y ventanales al balcón", en: "Bedroom with a blue bed and full-height balcony windows" },
+      { src: "/organized_photos/rooms/jacuzzi_balcon_vista_jardin_cama.jpeg", es: "Cama y zona de estar de la habitación", en: "Bed and sitting area" },
+      { src: "/organized_photos/rooms/jacuzzi_balcon_vista_jardin_balcon.jpeg", es: "Vista desde el balcón junto al dormitorio", en: "View from the balcony beside the bedroom" },
+      { src: "/organized_photos/rooms/jacuzzi_balcon_vista_jardin_baño.jpeg", es: "Primer plano del jacuzzi", en: "Close-up of the jacuzzi" },
+      { src: "/organized_photos/rooms/jacuzzi_balcon_vista_jardin_baño2.jpeg", es: "Baño con jacuzzi y ducha de vidrio", en: "Bathroom with jacuzzi and glass shower" },
+    ],
     "quantity": 1,
     "name": "Jacuzzi y balcón con vista al jardín",
     "description": "Habitación con jacuzzi, balcón con vista al jardín y Smart TV de 42 pulgadas.",
