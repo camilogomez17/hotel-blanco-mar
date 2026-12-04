@@ -1,4 +1,5 @@
 import Image from "next/image";
+import entrancePhoto from "../../public/blanco-mar-gallery/hotel_entrance_leveled.jpg";
 import { expediaUrl, hotelsUrl, tripAdvisor, whatsapp } from "../data/hotel";
 
 const mapsUrl = "https://www.google.com/maps/dir/?api=1&destination=11.195237,-74.226814";
@@ -21,7 +22,7 @@ const copy = {
     address: "Carrera 3 No. 18-113, El Rodadero, Santa Marta, Colombia.",
     directions: "Cómo llegar en Google Maps",
     mapTitle: "Mapa de Hotel Blanco Mar",
-    photoAlt: "Imagen de Hotel Blanco Mar",
+    photoAlt: "Fachada y entrada de Hotel Blanco Mar",
     booking: "Consulta tarifas y disponibilidad",
     bookingInfo: "Elige tus fechas en el sitio de reservas.",
     reviews: "Opiniones de huéspedes",
@@ -42,7 +43,7 @@ const copy = {
     address: "Carrera 3 No. 18-113, El Rodadero, Santa Marta, Colombia.",
     directions: "Get directions in Google Maps",
     mapTitle: "Map of Hotel Blanco Mar",
-    photoAlt: "Hotel Blanco Mar image",
+    photoAlt: "Hotel Blanco Mar facade and entrance",
     booking: "Check rates and availability",
     bookingInfo: "Choose your dates on the booking site.",
     reviews: "Guest reviews",
@@ -84,7 +85,7 @@ export default function ContactOverview({ language }: { language: "es" | "en" })
             </div>
           </div>
           <div className="contact-hero-photo">
-            <Image src="/blanco-mar/placeholder.svg?slot=hotel-facade-across-park-tripadvisor-23-4e-ab-b1-jpg" alt={t.photoAlt}
+            <Image src={entrancePhoto} alt={t.photoAlt}
               fill sizes="(max-width: 760px) 100vw, 50vw" loading="eager" />
           </div>
         </section>
