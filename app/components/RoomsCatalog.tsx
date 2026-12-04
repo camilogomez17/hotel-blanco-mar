@@ -3,13 +3,15 @@
 import { useState } from "react";
 import { rooms, whatsapp } from "../data/hotel";
 import { roomTranslations } from "../data/roomTranslations";
-import RoomPhotos from "./RoomPhotos";
+import Image from "next/image";
+import RoomDetailsDialog from "./RoomDetailsDialog";
 
 const mapsUrl = "https://www.google.com/maps/search/?api=1&query=Hotel%20BlueThree%20Chancay";
 
 export default function RoomsCatalog({ language = "es" }: { language?: "es" | "en" }) {
   const en = language === "en";
   const [category, setCategory] = useState("all");
+  const [selected, setSelected] = useState<(typeof rooms)[number] | null>(null);
   const tabs = [{id:"all",es:"Todas",en:"All"},{id:"guest",es:"Habitaciones con jacuzzi",en:"Jacuzzi rooms"},{id:"suites",es:"Suites",en:"Suites"},{id:"double",es:"Dobles con jacuzzi",en:"Double rooms with jacuzzi"}];
   const orderedRooms = [...rooms].reverse();
   const balcony = orderedRooms.findIndex(room => room.src.endsWith('/JacuzziBalconyGardenViewSuite.jpeg'));
@@ -74,14 +76,25 @@ export default function RoomsCatalog({ language = "es" }: { language?: "es" | "e
             const highlights = [room.features.filter(f => /cama/i.test(f)).map(tr).join(" + "), ...room.features.filter(f => /personas|adultos|Aire acondicionado|Minibar/i.test(f) && !(room.src.includes("DoubleBedRoomJacuzzi") && f === "Minibar")).map(tr)].filter(Boolean);
             return <li key={room.name + room.src} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-[#d7e0e8] bg-white">
               <h3 className="flex min-h-[76px] shrink-0 items-center px-4 py-3 text-lg leading-snug font-bold">{tr(room.name)}</h3>
-              <RoomPhotos room={room} name={tr(room.name)} language={language} eager={index < 2} />
+              <Image
+                width={1200}
+                height={800}
+                className="block aspect-7/4 w-full shrink-0 object-cover"
+                src={room.gallery?.[0]?.src ?? room.src}
+                alt={room.gallery?.[0]?.[language] ?? tr(room.name)}
+                sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                loading={index < 2 ? "eager" : "lazy"}
+              />
               <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
                 <p className="text-sm text-[#52616f]">{room.quantity} {en ? (room.quantity === 1 ? "unit" : "units") : (room.quantity === 1 ? "unidad" : "unidades")}</p>
-                <details className="mb-3">
-                  <summary className="cursor-pointer py-1 text-sm font-semibold text-[#003b71] underline">{en ? "View room details" : "Ver detalles de la habitación"}</summary>
-                  <p className="my-2 text-sm">{en ? tr(room.name) : room.description}</p>
-                  <ul className="list-disc pl-5 text-sm">{room.features.map(feature => <li key={feature}>{tr(feature)}</li>)}</ul>
-                </details>
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  className="mb-3 cursor-pointer self-start py-1 text-sm font-semibold text-[#003b71] underline"
+                  onClick={() => setSelected(room)}
+                >
+                  {en ? "View room details" : "Ver detalles de la habitación"}
+                </button>
                 <ul className="mb-4 grid grid-cols-2 gap-x-4 gap-y-1 pl-4 text-sm text-[#52616f]">{highlights.map(feature => <li className="list-disc wrap-break-word" key={feature}>{feature}</li>)}</ul>
                 <a className="mt-auto block rounded bg-[#003b71] px-3 py-3 text-center text-sm font-bold text-white! hover:bg-[#002b55]" href={whatsapp} target="_blank" rel="noopener noreferrer">{en ? "Check availability" : "Consultar disponibilidad"}</a>
               </div>
@@ -91,5 +104,6 @@ export default function RoomsCatalog({ language = "es" }: { language?: "es" | "e
       </div>
     </section>
     <footer className="section-wrap blue-rooms-footer"><a href={mapsUrl} target="_blank" rel="noopener noreferrer">{en ? "View Hotel BlueThree On Google Maps ↗" : "Ver Hotel BlueThree En Google Maps ↗"}</a></footer>
+    {selected && <RoomDetailsDialog room={selected} language={language} onClose={() => setSelected(null)} />}
   </main>;
 }
