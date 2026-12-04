@@ -66,7 +66,7 @@ export function GalleryViewer({
   const copy = labels[locale];
   const photos = category === "all"
     ? allPhotos
-    : allPhotos.filter((photo) => category === "decorated" ? photo.decorated : photo.category === category);
+    : allPhotos.filter((photo) => category === "decorated" ? photo.decorated : photo.category === category || photo.additionalCategory === category);
   const selectedPhoto = selected === null ? undefined : photos[selected];
 
   useEffect(() => {

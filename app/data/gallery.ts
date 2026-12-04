@@ -5,10 +5,11 @@ export type GalleryPhoto = {
   name: string;
   category: GalleryCategory;
   decorated?: boolean;
+  additionalCategory?: GalleryCategory;
 };
 
 type Locale = "es" | "en";
-type CaptionedPhoto = [file: string, category: GalleryCategory, es: string, en: string];
+type CaptionedPhoto = [file: string, category: GalleryCategory, es: string, en: string, additionalCategory?: GalleryCategory];
 
 const hotelPhotos: CaptionedPhoto[] = [
   ["rooms/shared-gallery/blue-accent-bedroom-booking-775018748.jpg", "rooms", "Habitación con detalles azules", "Blue accent bedroom"],
@@ -42,6 +43,7 @@ const hotelPhotos: CaptionedPhoto[] = [
   ["events/conference-with-banquet-tables-booking-775108838.jpg", "events", "Conferencia con mesas de banquete", "Conference with banquet tables"],
   ["events/uniformed-group-in-event-hall-booking-775108869.jpg", "events", "Grupo uniformado en el salón de eventos", "Uniformed group in event hall"],
   ["dining/bluethree-breakfast-tray.jpg", "dining", "Bandeja de desayuno BlueThree", "BlueThree breakfast tray"],
+  ["dining/celebration-tray-with-balloon-booking-775109995.jpg", "dining", "Bandeja de celebración con un globo sobre la cama", "Celebration tray with a balloon on the bed"],
   ["views/town-plaza-panorama-booking-775114048.jpg", "hotel", "Vista panorámica de la plaza", "Town plaza panorama"],
   ["rooms/shared-gallery/bedroom-wall-art-booking-775114051.jpg", "rooms", "Cuadro decorativo en la habitación", "Bedroom wall art"],
   ["views/balcony-railing-and-open-landscape-booking-775114177.jpg", "hotel", "Baranda del balcón y paisaje", "Balcony railing and open landscape"],
@@ -49,7 +51,7 @@ const hotelPhotos: CaptionedPhoto[] = [
   ["rooms/shared-gallery/two-beds-with-blue-runners-booking-786986045.jpg", "rooms", "Dos camas con pieceras azules", "Two beds with blue runners"],
   ["rooms/shared-gallery/blue-bedroom-with-seating-and-plants-booking-786986062.jpg", "rooms", "Habitación azul con asientos y plantas", "Blue bedroom with seating and plants"],
   ["bathrooms/round-tub-and-marble-wall-booking-794349690.jpg", "rooms", "Tina redonda y pared de mármol", "Round tub and marble wall"],
-  ["rooms/shared-gallery/window-side-banquette-and-table-booking-794349691.jpg", "rooms", "Banco y mesa junto a la ventana", "Window side banquette and table"],
+  ["rooms/shared-gallery/window-side-banquette-and-table-booking-794349691.jpg", "rooms", "Banco y mesa junto a la ventana", "Window side banquette and table", "amenities"],
   ["rooms/shared-gallery/bedroom-with-ring-pendant-booking-794349692.jpg", "rooms", "Habitación con lámpara de aros", "Bedroom with ring pendant"],
   ["rooms/shared-gallery/blue-bedroom-with-mirrored-wardrobe-booking-794349708.jpg", "rooms", "Habitación azul con armario de espejo", "Blue bedroom with mirrored wardrobe"],
   ["bathrooms/glass-shower-and-chrome-fixtures-booking-794349820.jpg", "rooms", "Ducha de vidrio y grifería cromada", "Glass shower and chrome fixtures"],
@@ -80,9 +82,10 @@ const roomCollageFiles = new Set([
 ]);
 
 export function getGallery(locale: Locale, rooms: { src: string; name: string }[]): GalleryPhoto[] {
-  const photos = hotelPhotos.map(([file, category, es, en]) => ({
+  const photos = hotelPhotos.map(([file, category, es, en, additionalCategory]) => ({
     src: `/organized_photos/${file}`,
     category,
+    additionalCategory,
     decorated: category === "decorated",
     name: locale === "es" ? es : en,
   }));
