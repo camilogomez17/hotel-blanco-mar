@@ -65,22 +65,34 @@ const hotelPhotos: CaptionedPhoto[] = [
   ["rooms/shared-gallery/blue-bedroom-at-sunset-tripadvisor-2b-cd-df-3d.jpg", "rooms", "Habitación azul al atardecer", "Blue bedroom at sunset"],
   ["rooms/shared-gallery/blue-bed-under-ring-pendant-tripadvisor-2b-cd-df-42.jpg", "rooms", "Cama azul bajo una lámpara de aros", "Blue bed under ring pendant"],
   ["rooms/shared-gallery/blue-bedroom-with-illuminated-wall-tripadvisor-2e-4a-8e-39.jpg", "rooms", "Habitación azul con pared iluminada", "Blue bedroom with illuminated wall"],
-  ["promotional/hotel-and-chancay-promo-collage-tripadvisor-2e-5d-cd-35.jpg", "hotel", "Collage del hotel y Chancay", "Hotel and Chancay promo collage"],
 ];
 
-const legacyPhotos: CaptionedPhoto[] = [
-  ["amenities/Amenities.jpeg", "amenities", "Instalaciones", "Hotel facilities"],
+const additionalPhotos: CaptionedPhoto[] = [
   ["dining/FoodMenu.jpeg", "dining", "Menú de la cafetería", "Café menu"],
-  ["events/CorporateEvents.jpeg", "events", "Eventos corporativos", "Corporate events"],
-  ["events/LoveorAnniversaryOrBirthdayDecorationServices.jpeg", "events", "Celebraciones", "Celebrations"],
+  ["rooms/shared-gallery/bed-with-decorative-petal-arrangement-tripadvisor-23-7f-e9-57.jpg", "decorated", "Cama decorada con pétalos", "Bed decorated with petals"],
 ];
+
+const roomCollageFiles = new Set([
+  "StandardRoom.jpeg",
+  "JuniorSuite.jpeg",
+  "DeluxeJuniorSuite.jpeg",
+  "DeluxeSuiteTwoBed.jpeg",
+  "DoubleBedRoomJacuzziBalconyPanoramicView.jpeg",
+  "GardenViewRoomWithJacuzzi.jpeg",
+  "JacuzziBalconyGardenViewSuite.jpeg",
+  "JacuzziBalconyRoomPanoramicView.jpeg",
+  "JacuzziRoomGardenView.jpeg",
+]);
 
 export function getGallery(locale: Locale, rooms: { src: string; name: string }[]): GalleryPhoto[] {
-  const photos = [...hotelPhotos, ...legacyPhotos].map(([file, category, es, en]) => ({
+  const photos = [...hotelPhotos, ...additionalPhotos].map(([file, category, es, en]) => ({
     src: `/organized_photos/${file}`,
     category,
-    decorated: /LoveorAnniversaryOrBirthdayDecorationServices/.test(file),
+    decorated: category === "decorated",
     name: locale === "es" ? es : en,
   }));
-  return [...photos, ...rooms.map(({ src, name }): GalleryPhoto => ({ src, name, category: "rooms" }))];
+  const roomPhotos = rooms
+    .filter(({ src }) => !roomCollageFiles.has(src.slice(src.lastIndexOf("/") + 1)))
+    .map(({ src, name }): GalleryPhoto => ({ src, name, category: "rooms" }));
+  return [...photos, ...roomPhotos];
 }
