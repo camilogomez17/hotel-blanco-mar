@@ -1,5 +1,7 @@
 "use client";
 
+import { tantricGardenTwoBedsCover } from "@/app/data/hotel";
+
 import BlueThreeBenefits from "@/app/components/BlueThreeBenefits";
 import HomeDiningFeature from "@/app/components/HomeDiningFeature";
 import HomeFaq from "@/app/components/HomeFaq";
@@ -13,6 +15,11 @@ import HomeRoomCards from "@/app/components/HomeRoomCards";
 import Image from 'next/image'
 
 const photos = [
+  {
+    src: "/organized_photos/promotional/hotel-and-chancay-promo-collage-tripadvisor-2e-5d-cd-35.jpg",
+    alt: "Collage del hotel y Chancay",
+    title: "Hotel BlueThree y Chancay",
+  },
   {
     src: "/organized_photos/rooms/jacuzzi-balcony-panoramic/jacuzzi_panorama_balcon5.jpeg",
     alt: "Dormitorio con cama azul y ventanales panorámicos",
@@ -67,6 +74,11 @@ const photos = [
     src: "/organized_photos/promotional/dog.jpeg",
     alt: "Perro junto a un pastel de cumpleaños",
     title: "Cumpleaños perruno",
+  },
+  {
+    src: tantricGardenTwoBedsCover.src,
+    alt: tantricGardenTwoBedsCover.es,
+    title: "Jacuzzi tántrica con dos camas y vista al jardín",
   },
 ];
 

@@ -2,6 +2,12 @@ export const expediaUrl = "https://www.expedia.com/Chancay-Hotels-Blue-Three.h89
 export const hotelsUrl = "https://www.hotels.com/ho2872444864/blue-three-chancay-peru/";
 export const whatsapp = "https://wa.me/message/IPFK3E5CKTNGK1";
 export const tripAdvisor = "https://www.tripadvisor.com/Hotel_Review-g2336594-d24005682-Reviews-Hotel_BlueThree_Chancay-Chancay_Lima_Region.html";
+export const tantricGardenTwoBedsCover = {
+  src: "/organized_photos/rooms/jacuzzi-tantric-garden-view-two-beds/tantric_jacuzzi_room_with_two_beds_and_garden_view.png",
+  es: "Habitación con dos camas, jacuzzi y vista al jardín",
+  en: "Room with two beds, a jacuzzi and a garden view",
+};
+
 const tantricGardenGallery = [
   { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view/jacuzzi_tantrica_vista_jardin5.jpeg", es: "Cama azul junto al jacuzzi de la habitación", en: "Blue bed beside the in-room jacuzzi" },
   { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view/jacuzzi_tantrica_vista_jardin2.jpeg", es: "Dormitorio con cabecera azul y jacuzzi al fondo", en: "Bedroom with a blue headboard and jacuzzi in the background" },
@@ -140,10 +146,10 @@ export const rooms = [
     ]
   },
   {
-    "src": "/organized_photos/rooms/jacuzzi-balcony-panoramic-two-beds/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg",
+    "src": tantricGardenTwoBedsCover.src,
     "quantity": 2,
     "name": "Jacuzzi tántrica con dos camas vista jardín",
-    "gallery": tantricGardenGallery,
+    "gallery": [tantricGardenTwoBedsCover, tantricGardenGallery[0], ...tantricGardenGallery.slice(2)],
     "description": "Habitación con dos camas de distinto tamaño, jacuzzi, balcón y vista panorámica.",
     "features": [
       "2 Adultos + 1 niño. (menores de 18 años)",
