@@ -2,6 +2,11 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import roomPhoto from "../../public/blanco-mar-gallery/hotel_bedroom_white_bed.jpg";
+import receptionPhoto from "../../public/blanco-mar-gallery/hotel_reception_front_desk.jpg";
+import entrancePhoto from "../../public/blanco-mar-gallery/hotel_entrance_leveled.jpg";
+import loungePhoto from "../../public/blanco-mar-gallery/hotel_waiting_room_window.jpg";
 
 export default function FeaturedAmenities({ language }: { language: "es" | "en" }) {
   const es = language === "es";
@@ -9,11 +14,10 @@ export default function FeaturedAmenities({ language }: { language: "es" | "en" 
   const [showAll, setShowAll] = useState(false);
   const [open, setOpen] = useState(false);
   const items = [
-    { title: "Jacuzzi", image: "/organized_photos/bathrooms/whirlpool-tub-and-glass-shower-booking-775018766.jpg", href: es ? "/habitaciones" : "/en/rooms" },
-    { title: es ? "Decoración de habitaciones" : "Room decoration", image: "/organized_photos/promotional/hotel_decorations2.jpg", href: es ? "/eventos" : "/en/events" },
-    { title: es ? "Cafetería" : "Cafeteria", image: "/organized_photos/dining/bluethree-breakfast-tray.jpg", href: es ? "/gastronomia" : "/en/dining" },
-    { title: es ? "Transporte privado" : "Private transport", image: "/organized_photos/airport/_aeropuerto-jorge-chavez-desktop.jpg", href: es ? "/contacto" : "/en/contact" },
-    { title: es ? "Salón de eventos" : "Event hall", image: "/organized_photos/events/seminar-audience-booking-775108835.jpg", href: es ? "/eventos" : "/en/events" },
+    { title: es ? "Habitaciones" : "Rooms", image: roomPhoto, href: es ? "/habitaciones" : "/en/rooms" },
+    { title: es ? "Recepción 24 horas" : "24-hour front desk", image: receptionPhoto, href: es ? "/informacion-del-hotel" : "/en/hotel-information" },
+    { title: es ? "Contacto" : "Contact", image: entrancePhoto, href: es ? "/contacto" : "/en/contact" },
+    { title: es ? "Servicios del hotel" : "Hotel amenities", image: loungePhoto, href: es ? "/informacion-del-hotel" : "/en/hotel-information" },
   ];
   const move = (offset: number) => setActive(current => (current + offset + items.length) % items.length);
   useEffect(() => {
@@ -31,7 +35,7 @@ export default function FeaturedAmenities({ language }: { language: "es" | "en" 
           {[-1, 0, 1].map(offset => {
             const photo = items[(active + offset + items.length) % items.length];
             return <button key={offset} type="button" className={offset === 0 ? "filmstrip-slide is-current" : "filmstrip-slide"} onClick={() => offset === 0 ? setOpen(true) : move(offset)} aria-label={photo.title}>
-              {photo.image ? <Image src={photo.image} alt={photo.title} width={1200} height={800} /> : <span className="featured-service-placeholder"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="m5 11 2-6h10l2 6M3 11h18v7H3zM5 18v2m14-2v2M6 14h2m8 0h2"/></svg></span>}
+              <Image src={photo.image} alt="" sizes="(max-width: 600px) 86vw, (max-width: 1097px) 70vw, 768px" />
               <span className="featured-amenity-shade"><strong>{photo.title}</strong></span>
             </button>;
           })}
@@ -40,12 +44,20 @@ export default function FeaturedAmenities({ language }: { language: "es" | "en" 
         <button className="filmstrip-arrow filmstrip-next" type="button" onClick={() => move(1)} aria-label={es ? "Siguiente" : "Next"}>›</button>
         <button className="filmstrip-count" type="button" onClick={() => setShowAll(!showAll)} aria-expanded={showAll}>{active + 1}/{items.length}</button>
       </div>
-      {showAll && <div className="filmstrip-thumbnails">{items.map((photo, index) => <button key={photo.title} type="button" className={active === index ? "filmstrip-thumb is-active" : "filmstrip-thumb"} onClick={() => setActive(index)} aria-label={photo.title}>{photo.image ? <Image src={photo.image} alt={photo.title} width={1200} height={800} /> : photo.title}</button>)}</div>}
+      {showAll && (
+        <div className="filmstrip-thumbnails">
+          {items.map((photo, index) => (
+            <button key={photo.title} type="button" className={active === index ? "filmstrip-thumb is-active" : "filmstrip-thumb"} onClick={() => setActive(index)} aria-label={photo.title}>
+              <Image src={photo.image} alt="" sizes="(max-width: 600px) 50vw, 225px" />
+            </button>
+          ))}
+        </div>
+      )}
       {open && <div className="featured-amenity-backdrop" onClick={() => setOpen(false)}>
-        <div role="dialog" aria-modal="true" aria-label={item.title} className={`featured-amenity-dialog${active === 2 || active === 4 ? " featured-amenity-dialog--menu" : ""}`} onClick={event => event.stopPropagation()}>
+        <div role="dialog" aria-modal="true" aria-label={item.title} className="featured-amenity-dialog" onClick={event => event.stopPropagation()}>
           <button type="button" className="featured-amenity-close" onClick={() => setOpen(false)} aria-label={es ? "Cerrar" : "Close"}>×</button>
-          {item.image && <Image src={item.image} alt={item.title} width={active === 2 || active === 4 ? 800 : 1200} height={active === 2 || active === 4 ? 1200 : 800} />}
-          <h3>{item.title}</h3><a className="button button-dark" href={item.href}>{es ? "Ver más" : "Learn more"}</a>
+          <Image src={item.image} alt="" sizes="(max-width: 800px) 100vw, 800px" />
+          <h3>{item.title}</h3><Link className="button button-dark" href={item.href}>{es ? "Ver más" : "Learn more"}</Link>
         </div>
       </div>}
     </section>

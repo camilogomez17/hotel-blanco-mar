@@ -1,27 +1,11 @@
-import { phoneDisplay, phoneHref, whatsapp } from "@/app/data/contact";
+import { emailHref, phoneDisplay, phoneHref } from "@/app/data/contact";
+import { tripAdvisor, whatsapp } from "../data/hotel";
+
 
 const socialLinks = [
-  {
-    name: "Instagram",
-    href: "https://www.instagram.com/hotelbluethreechancay/",
-    icon: (
-      <g fill="none" stroke="currentColor" strokeWidth="1.8">
-        <rect x="3" y="3" width="18" height="18" rx="5" />
-        <circle cx="12" cy="12" r="4" />
-        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-      </g>
-    ),
-  },
-  {
-    name: "Facebook",
-    href: "https://www.facebook.com/Hotelesenchancayhuaral/",
-    icon: <path d="M14 22v-9h3l.5-3.5H14V7.3c0-1 .3-1.8 1.8-1.8H18V2.3a22 22 0 0 0-3-.3c-3 0-5 1.8-5 5v2.5H7V13h3v9z" />,
-  },
-  {
-    name: "TikTok",
-    href: "https://www.tiktok.com/@hotelbluethreechancay",
-    icon: <path d="M16 2h-3.5v13.4a2.8 2.8 0 1 1-2-2.7V9.1a6.3 6.3 0 1 0 5.5 6.3V8.6a8.4 8.4 0 0 0 4.8 1.5V6.6A4.8 4.8 0 0 1 16 2z" />,
-  },
+  { name: "Booking.com", href: tripAdvisor, icon: <path d="M4 5h8a3 3 0 0 1 2 1 3 3 0 0 1 2-1h4v14h-4a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4V5Zm2 2v10h6V7H6Zm10 0v10h2V7h-2Z" /> },
+  { name: "Email", href: emailHref, icon: <path d="M2 5h20v14H2V5Zm2 2 8 6 8-6H4Zm16 10V9l-8 6-8-6v8h16Z" /> },
+  { name: "Google Maps", href: "https://www.google.com/maps/dir/?api=1&destination=11.195237,-74.226814", icon: <path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7Zm0 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" /> },
 ];
 
 export default function HotelInformationContact({ language }: { language: "es" | "en" }) {

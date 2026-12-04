@@ -1,15 +1,20 @@
+import type { Metadata } from "next";
 import AdditionalPolicies from "../../components/AdditionalPolicies";
 import HotelAmenities from "../../components/HotelAmenities";
 import ForYourStay from "../../components/ForYourStay";
 import FeaturedAmenities from "../../components/FeaturedAmenities";
 import { ServicesGrid } from "../components/ServicesGrid";
 
+export const metadata: Metadata = {
+  title: "Hotel Information | Blanco Mar Hotel",
+  description: "Blanco Mar Hotel in El Rodadero, Santa Marta. Find rooms, amenities and contact details.",
+};
 
 export default function HotelInformationPage() {
   return <main className="services-page">
     <div className="services-page-banner">
       <h1>Hotel Information</h1>
-      <p>Discover the amenities and services available during your stay in Hotel BlueThree.</p>
+      <p>Discover the amenities and services available during your stay in Blanco Mar Hotel.</p>
     </div>
     <section className="section-wrap hotel-policies-page">
       <HotelAmenities language="en" />

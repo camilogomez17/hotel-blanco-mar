@@ -1,14 +1,19 @@
+import type { Metadata } from "next";
 import PolicyTabs from "../../components/PolicyTabs";
 import HotelAmenities from "../../components/HotelAmenities";
 import FeaturedAmenities from "../../components/FeaturedAmenities";
 import ForYourStay from "../../components/ForYourStay";
 import AdditionalPolicies from "../../components/AdditionalPolicies";
 
+export const metadata: Metadata = {
+  title: "Hotel policies | Blanco Mar Hotel",
+  description: "Review hotel policies for fees, children, parking, pets, smoking and Wi-Fi.",
+};
 
 export default function Politicas() {
   return <main className="template-page">
     <section className="template-page-hero">
-      <p className="eyebrow">HOTEL BLUETHREE CHANCAY</p>
+      <p className="eyebrow">BLANCO MAR HOTEL</p>
       <h1>Hotel policies</h1>
       <p>Review the conditions for your stay.</p>
     </section>

@@ -2,26 +2,26 @@ import Link from "next/link";
 
 const questions = {
   es: [
-    ["¿Se admiten mascotas?", "Sí, Hotel BlueThree admite mascotas."],
+    ["¿Se admiten mascotas?", "No se admiten mascotas."],
     ["¿Cuál es la política de cancelación?", "Las condiciones pueden variar según la tarifa y las fechas. Consulta la confirmación de tu reserva para conocer las condiciones aplicables."],
-    ["¿Hay estacionamiento?", "Sí, el hotel ofrece estacionamiento propio gratuito."],
+    ["¿Hay estacionamiento?", "Consulta disponibilidad con recepción."],
     ["¿Se puede fumar en las habitaciones?", "Las habitaciones son libres de humo. Puede aplicarse una penalidad por fumar en ellas."],
     ["¿Hay habitaciones accesibles?", "Las habitaciones adaptadas para personas con movilidad reducida no están disponibles. Consulta con recepción sobre otras opciones de accesibilidad."],
-    ["¿Hay una cafetería en el hotel?", "Sí, la Cafetería BlueThree ofrece desayunos, jugos naturales y bebidas."],
-    ["¿El Wi-Fi es gratuito?", "Sí, hay Wi-Fi gratuito en las habitaciones y en el vestíbulo."],
-    ["¿A qué hora es el check-in?", "El check-in es a las 2:00 p. m."],
-    ["¿A qué hora es el check-out?", "El check-out es a las 11:00 a. m."],
+    ["¿Hay una cafetería en el hotel?", "Consulta con recepción."],
+    ["¿El Wi-Fi es gratuito?", "Sí, hay Wi-Fi gratuito en zonas comunes."],
+    ["¿A qué hora es el check-in?", "El check-in es a las 3:00 p. m."],
+    ["¿A qué hora es el check-out?", "El check-out es a las 1:00 p. m."],
   ],
   en: [
-    ["Are pets allowed?", "Yes, Hotel BlueThree welcomes pets."],
+    ["Are pets allowed?", "Pets are not allowed."],
     ["What is the cancellation policy?", "Cancellation terms may vary by rate and reservation dates. Check your booking confirmation for the terms that apply."],
-    ["Is parking available?", "Yes, the hotel offers free self-parking."],
+    ["Is parking available?", "Check availability with reception."],
     ["Is smoking allowed in guest rooms?", "Guest rooms are smoke-free. A penalty may apply for smoking in a room."],
     ["Are accessible guest rooms available?", "Rooms adapted for guests with limited mobility are unavailable. Contact reception about other accessibility options."],
-    ["Is there on-site dining?", "Yes, BlueThree Café serves breakfast, fresh juices, and drinks."],
-    ["Is Wi-Fi free?", "Yes, free Wi-Fi is available in guest rooms and the lobby."],
-    ["What time is check-in?", "Check-in is at 2:00 p.m."],
-    ["What time is check-out?", "Check-out is at 11:00 a.m."],
+    ["Is there on-site dining?", "Please check with reception."],
+    ["Is Wi-Fi free?", "Yes, free Wi-Fi is available in public areas."],
+    ["What time is check-in?", "Check-in is at 3:00 p.m."],
+    ["What time is check-out?", "Check-out is at 1:00 p.m."],
   ],
 } as const;
 
