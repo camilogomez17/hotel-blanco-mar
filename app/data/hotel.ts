@@ -135,13 +135,7 @@ export const rooms = [
     "src": "/organized_photos/rooms/jacuzzi-balcony-panoramic-two-beds/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg",
     "quantity": 2,
     "name": "Jacuzzi tántrica con dos camas vista jardín",
-    "gallery": [
-      { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view-two-beds/jacuzzi_tantrica_con_dos_camas_vista_jardin_5.jpeg", es: "Dos camas con detalles azules junto a los ventanales", en: "Two beds with blue accents beside the windows" },
-      { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view-two-beds/jacuzzi_tantrica_con_dos_camas_vista_jardin_3.jpeg", es: "Vista de las dos camas hacia el balcón", en: "View of both beds looking toward the balcony" },
-      { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view-two-beds/jacuzzi_tantrica_con_dos_camas_vista_jardin_1.jpeg", es: "Camas y zona de estar con banco azul", en: "Beds and sitting area with a blue bench" },
-      { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view-two-beds/jacuzzi_tantrica_con_dos_camas_vista_jardin_2.jpeg", es: "Cama doble y cama individual vistas desde la zona de estar", en: "Double and single beds viewed from the sitting area" },
-      { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view-two-beds/jacuzzi_tantrica_con_dos_camas_vista_jardin_4.jpeg", es: "Aire acondicionado con control remoto", en: "Air conditioning with a remote control" },
-    ],
+    "gallery": tantricGardenGallery,
     "description": "Habitación con dos camas de distinto tamaño, jacuzzi, balcón y vista panorámica.",
     "features": [
       "2 Adultos + 1 niño. (menores de 18 años)",
