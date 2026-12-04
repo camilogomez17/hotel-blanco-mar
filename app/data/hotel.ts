@@ -64,6 +64,12 @@ export const rooms = [
     "src": "/organized_photos/rooms/DeluxeSuiteTwoBed.jpeg",
     "quantity": 1,
     "name": "Suite deluxe",
+    "gallery": [
+      { src: "/organized_photos/rooms/suite_deluxe4.jpeg", es: "Cama con cabecera azul junto al baño de la suite", en: "Bed with a blue headboard beside the suite bathroom" },
+      { src: "/organized_photos/rooms/suite_deluxe1.jpeg", es: "Dormitorio con televisión y espejo", en: "Bedroom with a TV and mirror" },
+      { src: "/organized_photos/rooms/suite_deluxe3.jpeg", es: "Baño de la suite con ducha de vidrio", en: "Suite bathroom with a glass shower" },
+      { src: "/organized_photos/rooms/suite_deluxe2.png", es: "Minibar, caja fuerte, hervidor y plancha", en: "Minibar, safe, kettle and iron" },
+    ],
     "description": "Suite deluxe con cama de 2 plazas, Smart TV de 42 pulgadas, minibar y caja fuerte.",
     "features": [
       "1 cama de 2 plazas",
