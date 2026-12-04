@@ -14,6 +14,21 @@ import Image from 'next/image'
 
 const photos = [
   {
+    src: "/organized_photos/rooms/jacuzzi-balcony-panoramic/jacuzzi_panorama_balcon5.jpeg",
+    alt: "Bedroom with a blue bed and panoramic windows",
+    title: "Panoramic-view room",
+  },
+  {
+    src: "https://images.trvl-media.com/lodging/90000000/89740000/89732700/89732652/8b6c1da2.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575",
+    alt: "Room with sunset view",
+    title: "Views",
+  },
+  {
+    src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_cama_vista_ventana.jpeg",
+    alt: "Bedroom with a blue bed and full-height balcony windows",
+    title: "Jacuzzi room with garden-view balcony",
+  },
+  {
     src: "https://images.trvl-media.com/lodging/90000000/89740000/89732700/89732652/c6474fe1.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575",
     alt: "Hotel BlueThree and Chancay attractions",
     title: "Discover Chancay",
@@ -29,19 +44,9 @@ const photos = [
     title: "Spaces to unwind",
   },
   {
-    src: "https://images.trvl-media.com/lodging/90000000/89740000/89732700/89732652/8b6c1da2.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575",
-    alt: "Room with sunset view",
-    title: "Views",
-  },
-  {
     src: "/organized_photos/promotional/hotel_decorations2.jpg",
     alt: "Guest room decorated with red balloons and rose petals",
     title: "Room decorations",
-  },
-  {
-    src: "/organized_photos/rooms/jacuzzi-balcony-panoramic/jacuzzi_panorama_balcon5.jpeg",
-    alt: "Bedroom with a blue bed and panoramic windows",
-    title: "Panoramic-view room",
   },
   {
     src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_baño2.jpeg",

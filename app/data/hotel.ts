@@ -109,6 +109,11 @@ export const rooms = [
     "name": "Jacuzzi con dos camas, balcón y vista panorámica",
     "gallery": [
       { src: "/organized_photos/rooms/jacuzzi-balcony-panoramic-two-beds/jacuzzi_con_dos_camas_balcon_y_vista_panoramica.jpeg", es: "Habitación con dos camas y cabecera azul", en: "Room with two beds and a blue headboard" },
+      { src: "/organized_photos/rooms/jacuzzi-balcony-panoramic-two-beds/jacuzzi_doble_cama_panoramica1.jpeg", es: "Vista de los campos desde el balcón", en: "View of the fields from the balcony" },
+      { src: "/organized_photos/rooms/jacuzzi-balcony-panoramic-two-beds/jacuzzi_doble_cama_panoramica5.jpeg", es: "Atardecer desde los ventanales del dormitorio", en: "Sunset through the bedroom windows" },
+      { src: "/organized_photos/rooms/jacuzzi-balcony-panoramic-two-beds/jacuzzi_doble_cama_panoramica4.jpeg", es: "Balcón junto al dormitorio con vista al jardín", en: "Garden-view balcony beside the bedroom" },
+      { src: "/organized_photos/rooms/jacuzzi-balcony-panoramic-two-beds/jacuzzi_doble_cama_panoramica2.jpeg", es: "Armario con batas, minibar y caja fuerte", en: "Wardrobe with robes, minibar and safe" },
+      { src: "/organized_photos/rooms/jacuzzi-balcony-panoramic-two-beds/jacuzzi_doble_cama_panoramica3.jpeg", es: "Baño con jacuzzi y ducha de vidrio", en: "Bathroom with jacuzzi and glass shower" },
     ],
     "description": "Habitación con dos camas de distinto tamaño, jacuzzi, balcón y vista panorámica.",
     "features": [

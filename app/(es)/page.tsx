@@ -14,6 +14,21 @@ import Image from 'next/image'
 
 const photos = [
   {
+    src: "/organized_photos/rooms/jacuzzi-balcony-panoramic/jacuzzi_panorama_balcon5.jpeg",
+    alt: "Dormitorio con cama azul y ventanales panorámicos",
+    title: "Habitación con vista panorámica",
+  },
+  {
+    src: "https://images.trvl-media.com/lodging/90000000/89740000/89732700/89732652/8b6c1da2.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575",
+    alt: "Habitación con vista al atardecer",
+    title: "Vistas",
+  },
+  {
+    src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_cama_vista_ventana.jpeg",
+    alt: "Dormitorio con cama azul y ventanales al balcón",
+    title: "Jacuzzi y balcón con vista al jardín",
+  },
+  {
     src: "https://images.trvl-media.com/lodging/90000000/89740000/89732700/89732652/c6474fe1.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575",
     alt: "Hotel BlueThree y atractivos de Chancay",
     title: "Descubre Chancay",
@@ -29,19 +44,9 @@ const photos = [
     title: "Espacios para descansar",
   },
   {
-    src: "https://images.trvl-media.com/lodging/90000000/89740000/89732700/89732652/8b6c1da2.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575",
-    alt: "Habitación con vista al atardecer",
-    title: "Vistas",
-  },
-  {
     src: "/organized_photos/promotional/hotel_decorations2.jpg",
     alt: "Habitación decorada con globos rojos y pétalos de rosa",
     title: "Decoración de habitaciones",
-  },
-  {
-    src: "/organized_photos/rooms/jacuzzi-balcony-panoramic/jacuzzi_panorama_balcon5.jpeg",
-    alt: "Dormitorio con cama azul y ventanales panorámicos",
-    title: "Habitación con vista panorámica",
   },
   {
     src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_baño2.jpeg",
