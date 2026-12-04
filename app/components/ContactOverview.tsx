@@ -1,10 +1,10 @@
+import { email, emailHref, phoneDisplay, phoneHref, whatsapp } from "@/app/data/contact";
 import Image from "next/image";
-import { expediaUrl, hotelsUrl, tripAdvisor, whatsapp } from "../data/hotel";
+import { expediaUrl, hotelsUrl, tripAdvisor } from "../data/hotel";
 
 const mapsUrl = "https://www.google.com/maps?cid=8309586758402896382";
 const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=-11.5453985%2C-77.2588947";
 const bookingUrl = "https://www.booking.com/hotel/pe/tres-arboles-azules.html";
-const email = "bluethreechancay@gmail.com";
 
 const copy = {
   es: {
@@ -77,7 +77,7 @@ export default function ContactOverview({ language }: { language: "es" | "en" })
             <p>{t.intro}</p>
             <div className="contact-actions">
               <ExternalLink href={whatsapp} className="button button-dark">{t.message}</ExternalLink>
-              <a href="tel:+51914046710" className="button button-outline">{t.call}</a>
+              <a href={phoneHref} className="button button-outline">{t.call}</a>
             </div>
           </div>
           <div className="contact-hero-photo">
@@ -90,8 +90,8 @@ export default function ContactOverview({ language }: { language: "es" | "en" })
         <h2 id="contact-channels">{t.channels}</h2>
         <div className="contact-channel-grid contact-provider-links">
           <ExternalLink href={whatsapp}>WhatsApp</ExternalLink>
-          <a href="tel:+51914046710">{t.phone} <span aria-hidden="true">↗</span></a>
-          <a href={`mailto:${email}`}>{t.email} <span aria-hidden="true">↗</span></a>
+          <a href={phoneHref}>{t.phone} · {phoneDisplay} <span aria-hidden="true">↗</span></a>
+          <a href={emailHref}>{t.email} · {email} <span aria-hidden="true">↗</span></a>
         </div>
       </section>
       <div className="contact-map-band">

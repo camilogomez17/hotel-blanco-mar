@@ -89,7 +89,9 @@ export function GalleryViewer({
   return (
     <>
       <div id="decorated" className="content-gallery-filters" role="group" aria-label={copy.filters}>
-        {categories.filter((id) => id !== "decorated" || hasDecoratedPhotos).map((id) => (
+        {categories.filter((id) => id === "all" || allPhotos.some((photo) =>
+          id === "decorated" ? photo.decorated : photo.category === id || photo.additionalCategory === id
+        )).map((id) => (
           <button
             key={id}
             type="button"

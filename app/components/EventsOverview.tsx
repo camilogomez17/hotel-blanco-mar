@@ -59,33 +59,6 @@ export default function EventsOverview({ language }: { language: keyof typeof co
   const es = language === "es";
   const gallery = getGallery(language, []);
   const photos = gallery.filter(photo => photo.category === "events" && !photo.decorated);
-  const celebrationPhotos = [
-    {
-      src: "/organized_photos/promotional/hotel_decorations.jpg",
-      name: es ? "Habitación con globos rojos y pétalos en el piso" : "Room with red balloons and petals on the floor",
-    },
-    {
-      src: "/organized_photos/promotional/hotel_decorations1.jpg",
-      name: es ? "Decoración de cumpleaños con globos morados y dorados" : "Birthday decorations with purple and gold balloons",
-    },
-    {
-      src: "/organized_photos/promotional/hotel_decorations2.jpg",
-      name: es ? "Habitación con globos rojos y un corazón de pétalos" : "Room with red balloons and a heart made of petals",
-    },
-    {
-      src: "/organized_photos/promotional/hotel_decorations3.jpg",
-      name: es ? "Globos rojos y pétalos junto a los ventanales" : "Red balloons and petals beside the windows",
-    },
-    {
-      src: "/organized_photos/promotional/hotel_decorations4.jpg",
-      name: es ? "Decoración romántica con globos y un letrero de Te quiero" : "Romantic decorations with balloons and a Te quiero sign",
-    },
-  ];
-  const [activeCelebration, setActiveCelebration] = useState(0);
-  const celebrationPhoto = celebrationPhotos[activeCelebration];
-  const moveCelebration = (offset: number) => setActiveCelebration(current =>
-    (current + offset + celebrationPhotos.length) % celebrationPhotos.length
-  );
   const [activePhoto, setActivePhoto] = useState(0);
   const [areaUnit, setAreaUnit] = useState<"m²" | "ft²">("m²");
   const photo = photos[activePhoto];
@@ -95,14 +68,14 @@ export default function EventsOverview({ language }: { language: keyof typeof co
 
   return (
     <main className="template-page events-page">
-      <div className="section-wrap events-hero-wrap">
+      {photo && <div className="section-wrap events-hero-wrap">
         <section className="events-hero" aria-label={es ? "Fotografías de eventos" : "Event photos"}>
           <Image key={photo.src} src={photo.src} alt={photo.name} fill sizes="(max-width: 1200px) 100vw, 1200px" loading="eager" />
           <button className="events-carousel-button events-carousel-prev" type="button" onClick={() => movePhoto(-1)} aria-label={es ? "Foto anterior" : "Previous photo"}>‹</button>
           <button className="events-carousel-button events-carousel-next" type="button" onClick={() => movePhoto(1)} aria-label={es ? "Foto siguiente" : "Next photo"}>›</button>
           <span className="events-carousel-count" aria-live="polite">{activePhoto + 1} / {photos.length}<span className="sr-only"> · {photo.name}</span></span>
         </section>
-      </div>
+      </div>}
       <section className="section-wrap events-intro" aria-labelledby="events-title">
         <h1 id="events-title">{text.title}</h1>
         <p>{text.intro}</p>
@@ -154,17 +127,6 @@ export default function EventsOverview({ language }: { language: keyof typeof co
       </section>
       <section className="events-celebration" aria-labelledby="events-celebration-title">
         <div className="section-wrap events-celebration-inner">
-          <div className="events-celebration-carousel" role="group" aria-label={es ? "Fotos de celebraciones" : "Celebration photos"}>
-            <div className="events-celebration-photo">
-              <Image key={celebrationPhoto.src} src={celebrationPhoto.src} alt={celebrationPhoto.name} fill
-                sizes="(max-width: 432px) 100vw, 360px" />
-            </div>
-            <div className="events-celebration-controls">
-              <button type="button" onClick={() => moveCelebration(-1)} aria-label={es ? "Foto anterior de celebraciones" : "Previous celebration photo"}>‹</button>
-              <span aria-live="polite">{activeCelebration + 1} / {celebrationPhotos.length}<span className="sr-only"> · {celebrationPhoto.name}</span></span>
-              <button type="button" onClick={() => moveCelebration(1)} aria-label={es ? "Siguiente foto de celebraciones" : "Next celebration photo"}>›</button>
-            </div>
-          </div>
           <div className="events-celebration-copy">
             <h2 id="events-celebration-title">{text.celebration.title}</h2>
             <p>{text.celebration.description}</p>

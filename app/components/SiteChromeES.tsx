@@ -1,4 +1,5 @@
 "use client";
+import { whatsapp } from "@/app/data/contact";
 import { AlternateLanguageLink, LanguageChooser } from "./LanguageChooser";
 import { findSiteRoute, siteRoutes } from "../data/site-routes";
 
@@ -61,7 +62,7 @@ export function SiteHeader() {
           </nav>
           <div className="header-actions">
             
-            <a className="header-cta" href="https://wa.me/message/IPFK3E5CKTNGK1" target="_blank" rel="noopener noreferrer">Reservar <span aria-hidden="true">↗</span></a>
+            <a className="header-cta" href={whatsapp} target="_blank" rel="noopener noreferrer">Reservar <span aria-hidden="true">↗</span></a>
             
           </div>
         </div>
@@ -75,7 +76,7 @@ export function SiteHeader() {
           </div>
           <form className="hotel-search-form" onSubmit={event=>{
             event.preventDefault();
-            if(validDates) window.open("https://wa.me/51914046710?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
+            if(validDates) window.open(`${whatsapp}?text=${encodeURIComponent(message)}`,"_blank","noopener,noreferrer");
           }}>
             <StayCalendar locale="es-PE" today={today} checkIn={checkIn} checkOut={checkOut} onCheckIn={date=>{
               setCheckIn(date);

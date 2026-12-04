@@ -1,3 +1,4 @@
+import { email, phoneNumber } from "@/app/data/contact";
 import { rooms } from "../data/hotel";
 import { roomTranslations } from "../data/roomTranslations";
 import { hotelName, siteRoutes, siteUrl, type Language, type SiteRoute } from "../data/site-routes";
@@ -17,8 +18,8 @@ export function HotelStructuredData({ language }: { language: Language }) {
     url: siteUrl + "/",
     logo: siteUrl + "/organized_photos/brand/logo2.jpeg",
     description: language === "en" ? "Hotel in Chancay, Peru, with rooms and suites." : "Hotel en Chancay, Perú, con habitaciones y suites.",
-    telephone: "+51 914 046 710",
-    email: "bluethreechancay@gmail.com",
+    telephone: phoneNumber,
+    email,
     address: {
       "@type": "PostalAddress",
       streetAddress: "Residencial Buena Vista – Las Tres Pirámides",

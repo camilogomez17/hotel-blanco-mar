@@ -1,5 +1,6 @@
 "use client";
 
+import { email, emailHref, phoneDisplay, phoneHref } from "@/app/data/contact";
 import { tantricGardenTwoBedsCover } from "@/app/data/hotel";
 
 import BlueThreeBenefits from "../components/BlueThreeBenefits";
@@ -15,11 +16,6 @@ import HomeRoomCards from "../components/HomeRoomCards";
 import Image from 'next/image'
 
 const photos = [
-  {
-    src: "/organized_photos/promotional/hotel-and-chancay-promo-collage-tripadvisor-2e-5d-cd-35.jpg",
-    alt: "Hotel and Chancay promo collage",
-    title: "Hotel BlueThree and Chancay",
-  },
   {
     src: "/organized_photos/rooms/jacuzzi-balcony-panoramic/jacuzzi_panorama_balcon5.jpeg",
     alt: "Bedroom with a blue bed and panoramic windows",
@@ -51,11 +47,6 @@ const photos = [
     title: "Spaces to unwind",
   },
   {
-    src: "/organized_photos/promotional/hotel_decorations2.jpg",
-    alt: "Guest room decorated with red balloons and rose petals",
-    title: "Room decorations",
-  },
-  {
     src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_baño2.jpeg",
     alt: "Bathroom with jacuzzi and glass shower",
     title: "Jacuzzi bathroom",
@@ -64,11 +55,6 @@ const photos = [
     src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_cama.jpeg",
     alt: "Bed and sitting area",
     title: "Garden-view room",
-  },
-  {
-    src: "/organized_photos/dining/celebration-tray-with-balloon-booking-775109995.jpg",
-    alt: "Celebration tray with a balloon on the bed",
-    title: "Celebration tray",
   },
   {
     src: "/organized_photos/promotional/dog.jpeg",
@@ -135,8 +121,8 @@ export default function Home() {
             <a href={tripAdvisor} target="_blank" rel="noopener noreferrer">Read reviews ↗</a>
           </div>
           <div className="utility-contact">
-            <div><strong>Call</strong><a href="tel:+51914046710">+51 914 046 710</a></div>
-            <div><strong>Email</strong><a href="mailto:bluethreechancay@gmail.com">bluethreechancay@gmail.com</a></div>
+            <div><strong>Call</strong><a href={phoneHref}>{phoneDisplay}</a></div>
+            <div><strong>Email</strong><a href={emailHref}>{email}</a></div>
           </div>
           <div className="utility-times">
             <div><strong>Check-in</strong><span>2:00 p. m.</span></div>
@@ -156,7 +142,7 @@ export default function Home() {
           <div className="utility-mobile-reviews"><strong>Tripadvisor</strong><span className="tripadvisor-circles" aria-label="Displayed rating: 4.9 out of 5"><i/><i/><i/><i/><i/></span><strong>4.9</strong><a href={tripAdvisor} target="_blank" rel="noopener noreferrer">Read reviews ↗</a></div>
         </div>
         <div className="hotel-utility-panel" id="utility-panel-contact" role="tabpanel" aria-labelledby="utility-tab-contact" hidden={utilityTab !== "contact"}>
-          <div className="utility-mobile-contact"><a href="tel:+51914046710">Call: +51 914 046 710</a><a href="mailto:bluethreechancay@gmail.com">bluethreechancay@gmail.com</a></div>
+          <div className="utility-mobile-contact"><a href={phoneHref}>Call: {phoneDisplay}</a><a href={emailHref}>{email}</a></div>
         </div>
         <div className="hotel-utility-panel" id="utility-panel-arrival" role="tabpanel" aria-labelledby="utility-tab-arrival" hidden={utilityTab !== "arrival"}>
           <div className="utility-mobile-times"><span><strong>Check-in</strong> 2:00 p. m.</span><span aria-hidden="true">→</span><span><strong>Check-out</strong> 11:00 a. m.</span></div>

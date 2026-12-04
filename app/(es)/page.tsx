@@ -1,5 +1,6 @@
 "use client";
 
+import { email, emailHref, phoneDisplay, phoneHref } from "@/app/data/contact";
 import { tantricGardenTwoBedsCover } from "@/app/data/hotel";
 
 import BlueThreeBenefits from "@/app/components/BlueThreeBenefits";
@@ -15,11 +16,6 @@ import HomeRoomCards from "@/app/components/HomeRoomCards";
 import Image from 'next/image'
 
 const photos = [
-  {
-    src: "/organized_photos/promotional/hotel-and-chancay-promo-collage-tripadvisor-2e-5d-cd-35.jpg",
-    alt: "Collage del hotel y Chancay",
-    title: "Hotel BlueThree y Chancay",
-  },
   {
     src: "/organized_photos/rooms/jacuzzi-balcony-panoramic/jacuzzi_panorama_balcon5.jpeg",
     alt: "Dormitorio con cama azul y ventanales panorámicos",
@@ -51,11 +47,6 @@ const photos = [
     title: "Espacios para descansar",
   },
   {
-    src: "/organized_photos/promotional/hotel_decorations2.jpg",
-    alt: "Habitación decorada con globos rojos y pétalos de rosa",
-    title: "Decoración de habitaciones",
-  },
-  {
     src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_baño2.jpeg",
     alt: "Baño con jacuzzi y ducha de vidrio",
     title: "Baño con jacuzzi",
@@ -64,11 +55,6 @@ const photos = [
     src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_cama.jpeg",
     alt: "Cama y zona de estar de la habitación",
     title: "Habitación con vista al jardín",
-  },
-  {
-    src: "/organized_photos/dining/celebration-tray-with-balloon-booking-775109995.jpg",
-    alt: "Bandeja de celebración con un globo sobre la cama",
-    title: "Bandeja de celebración",
   },
   {
     src: "/organized_photos/promotional/dog.jpeg",
@@ -134,8 +120,8 @@ export default function Home() {
             <a href={tripAdvisor} target="_blank" rel="noopener noreferrer">Leer opiniones ↗</a>
           </div>
           <div className="utility-contact">
-            <div><strong>Llamar</strong><a href="tel:+51914046710">+51 914 046 710</a></div>
-            <div><strong>Email</strong><a href="mailto:bluethreechancay@gmail.com">bluethreechancay@gmail.com</a></div>
+            <div><strong>Llamar</strong><a href={phoneHref}>{phoneDisplay}</a></div>
+            <div><strong>Email</strong><a href={emailHref}>{email}</a></div>
           </div>
           <div className="utility-times">
             <div><strong>Check-in</strong><span>2:00 p. m.</span></div>
@@ -155,7 +141,7 @@ export default function Home() {
           <div className="utility-mobile-reviews"><strong>Tripadvisor</strong><span className="tripadvisor-circles" aria-label="Calificación mostrada: 4.9 de 5"><i/><i/><i/><i/><i/></span><strong>4.9</strong><a href={tripAdvisor} target="_blank" rel="noopener noreferrer">Leer opiniones ↗</a></div>
         </div>
         <div className="hotel-utility-panel" id="utility-panel-contact" role="tabpanel" aria-labelledby="utility-tab-contact" hidden={utilityTab !== "contact"}>
-          <div className="utility-mobile-contact"><a href="tel:+51914046710">Llamar: +51 914 046 710</a><a href="mailto:bluethreechancay@gmail.com">bluethreechancay@gmail.com</a></div>
+          <div className="utility-mobile-contact"><a href={phoneHref}>Llamar: {phoneDisplay}</a><a href={emailHref}>{email}</a></div>
         </div>
         <div className="hotel-utility-panel" id="utility-panel-arrival" role="tabpanel" aria-labelledby="utility-tab-arrival" hidden={utilityTab !== "arrival"}>
           <div className="utility-mobile-times"><span><strong>Check-in</strong> 2:00 p. m.</span><span aria-hidden="true">→</span><span><strong>Check-out</strong> 11:00 a. m.</span></div>

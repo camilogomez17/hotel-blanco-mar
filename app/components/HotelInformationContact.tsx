@@ -1,6 +1,4 @@
-import { whatsapp } from "../data/hotel";
-
-const phoneHref = "tel:+51914046710";
+import { phoneDisplay, phoneHref, whatsapp } from "@/app/data/contact";
 
 const socialLinks = [
   {
@@ -33,7 +31,7 @@ export default function HotelInformationContact({ language }: { language: "es" |
     <section className="services-page-contact" aria-label={es ? "Contacto del hotel" : "Hotel contact"}>
       <div className="section-wrap hotel-information-contact">
         <div className="hotel-information-contact-channels">
-          <a className="hotel-information-phone" href={phoneHref}>+51 914 046 710</a>
+          <a className="hotel-information-phone" href={phoneHref}>{phoneDisplay}</a>
           <ul className="hotel-information-socials">
             {socialLinks.map(({ name, href, icon }) => (
               <li key={name}>
