@@ -58,6 +58,11 @@ const photos = [
     alt: "Bandeja de celebración con un globo sobre la cama",
     title: "Bandeja de celebración",
   },
+  {
+    src: "/organized_photos/promotional/dog.jpeg",
+    alt: "Perro junto a un pastel de cumpleaños",
+    title: "Cumpleaños perruno",
+  },
 ];
 
 const tripAdvisor = "https://www.tripadvisor.com/Hotel_Review-g2336594-d24005682-Reviews-Hotel_BlueThree_Chancay-Chancay_Lima_Region.html";
