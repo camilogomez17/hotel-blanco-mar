@@ -4,19 +4,12 @@ import ForYourStay from "@/app/components/ForYourStay";
 import FeaturedAmenities from "@/app/components/FeaturedAmenities";
 import { ServicesGrid } from "@/app/components/ServicesGrid";
 
-<<<<<<< HEAD:app/informacion-del-hotel/page.tsx
-export const metadata: Metadata = {
-  title: "Información de Hotel | Blanco Mar Hotel",
-  description: "Blanco Mar Hotel en El Rodadero, Santa Marta. Consulta habitaciones, servicios y datos de contacto.",
-};
-=======
->>>>>>> eae27b5b89568facc4fbd4c2430a0d167ff90354:app/(es)/informacion-del-hotel/page.tsx
 
 export default function HotelInformationPage() {
   return <main className="services-page">
     <div className="services-page-banner">
       <h1>Información de Hotel</h1>
-      <p>Descubre las comodidades y opciones de atención para tu estadía en Blanco Mar Hotel.</p>
+      <p>Descubre las comodidades y opciones de atención para tu estadía en Hotel BlueThree.</p>
     </div>
     <section className="section-wrap hotel-policies-page">
       <HotelAmenities language="es" />

@@ -12,17 +12,3 @@
 .bluethree-popup .leaflet-popup-tip-container{display:none}
 .bluethree-popup .leaflet-popup-content-wrapper{position:relative;overflow:visible;background:#fff}
 .bluethree-popup .leaflet-popup-content-wrapper::after{content:"";position:absolute;left:50%;top:calc(100% - 2px);transform:translateX(-50%);width:24px;height:14px;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none}
-
-.tourist-number {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border: 2px solid white;
-  border-radius: 50%;
-  color: white;
-  font: 700 14px/1 system-ui, sans-serif;
-}
-.tourist-marker .tourist-number {
-  box-shadow: 0 1px 4px #001e3966;
-}

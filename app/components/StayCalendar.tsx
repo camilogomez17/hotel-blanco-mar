@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-type Props = { locale: "es-CO" | "en-US"; today: string; checkIn: string; checkOut: string; onCheckIn: (date: string) => void; onCheckOut: (date: string) => void };
+type Props = { locale: "es-PE" | "en-US"; today: string; checkIn: string; checkOut: string; onCheckIn: (date: string) => void; onCheckOut: (date: string) => void };
 const iso = (date: Date) => date.toISOString().slice(0,10);
 const parse = (date: string) => new Date(date+"T00:00:00Z");
 const shiftMonth = (date: string, offset: number) => {
@@ -9,7 +9,7 @@ const shiftMonth = (date: string, offset: number) => {
   return iso(new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+offset,1)));
 };
 export default function StayCalendar({locale,today,checkIn,checkOut,onCheckIn,onCheckOut}:Props){
-  const es=locale==="es-CO";
+  const es=locale==="es-PE";
   const [active,setActive]=useState<"in"|"out"|null>(null);
   const [month,setMonth]=useState("");
   const root=useRef<HTMLDivElement>(null);

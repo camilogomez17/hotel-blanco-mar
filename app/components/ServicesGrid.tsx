@@ -1,51 +1,21 @@
 import Link from "next/link";
 
 export const services = [
-  {
-    "name": "Wi-Fi gratuito",
-    "icon": "wifi",
-    "detail": "Disponible en zonas comunes."
-  },
-  {
-    "name": "Estacionamiento",
-    "icon": "parking",
-    "detail": "Consulta la disponibilidad con el hotel."
-  },
-  {
-    "name": "Aire acondicionado",
-    "icon": "air",
-    "detail": "Disponible en las habitaciones."
-  },
-  {
-    "name": "Recepción 24 horas",
-    "icon": "clock",
-    "detail": "Atención durante toda tu estadía."
-  },
-  {
-    "name": "Guardaequipaje",
-    "icon": "service",
-    "detail": "Consulta con recepción."
-  },
-  {
-    "name": "Servicio de limpieza",
-    "icon": "service",
-    "detail": "Disponible durante tu estadía."
-  },
-  {
-    "name": "Baño privado",
-    "icon": "bath",
-    "detail": "Las habitaciones cuentan con baño privado."
-  },
-  {
-    "name": "Acceso con llave",
-    "icon": "key",
-    "detail": "Acceso con llave."
-  },
-  {
-    "name": "Información local",
-    "icon": "map",
-    "detail": "Explora El Rodadero en Santa Marta."
-  }
+  { name: "Wi-Fi", icon: "wifi", detail: "Consulta la conectividad disponible durante tu estadía." },
+  { name: "Estacionamiento", icon: "parking", detail: "Confirma disponibilidad y condiciones." },
+  { name: "Aire acondicionado", icon: "air", detail: "Disponible en todas las habitaciones." },
+  { name: "Cafetería", icon: "dining", detail: "Alimentos y bebidas de la carta de la cafetería." },
+  { name: "Desayuno", icon: "breakfast", detail: "Consulta opciones incluidas y horarios." },
+  { name: "Recepción 24 horas", icon: "clock", detail: "Atención durante tu estadía." },
+  { name: "Servicio a la habitación", icon: "service", detail: "Confirma las opciones disponibles con recepción." },
+  { name: "Habitaciones con jacuzzi", icon: "bath", detail: "Disponibles en categorías seleccionadas." },
+  { name: "Lavandería", icon: "laundry", detail: "Consulta disponibilidad y posibles cargos." },
+  { name: "Eventos y reuniones", icon: "meeting", detail: "Consulta espacios y condiciones." },
+  { name: "Información local", icon: "map", detail: "Consulta información para conocer Chancay." },
+  { name: "Traslados al aeropuerto y locales", icon: "map", detail: "Servicio a solicitud con costo adicional; confirma rutas y tarifas." },
+  { name: "Decoración de habitaciones", icon: "meeting", detail: "Aniversarios, cumpleaños, días festivos y bodas. Consulta paquetes y precios." },
+  { name: "Pet friendly", icon: "pets", detail: "Las mascotas son bienvenidas." },
+  { name: "Llaves digitales", icon: "key", detail: "Llaves digitales disponibles." },
 ];
 
 const paths: Record<string, string[]> = {
@@ -73,7 +43,7 @@ export function ServiceIcon({ icon }: { icon: string }) {
 
 export function ServicesGrid({ full = false }: { full?: boolean }) {
   return <div className={full ? "amenities-content amenities-full" : "amenities-content"}>
-    <h2 className="amenities-heading">{full ? "Servicios de Blanco Mar Hotel" : "Nuestros servicios"}</h2>
+    <h2 className="amenities-heading">{full ? "Servicios de Hotel BlueThree" : "Nuestros servicios"}</h2>
     <ul className="hotel-amenity-grid">
       {services.map((service) => <li key={service.name} id={service.icon === "key" ? "digital-key" : /decoraci|decoration/i.test(service.name) ? "room-decoration" : undefined} className="hotel-amenity-item">
         <ServiceIcon icon={service.icon} />

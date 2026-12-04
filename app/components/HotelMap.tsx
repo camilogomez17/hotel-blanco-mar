@@ -1,14 +1,20 @@
 "use client";
 
 import { useEffect } from "react";
+import Image from "next/image";
 import L from "leaflet";
 import { MapContainer, TileLayer, Marker, Popup, ZoomControl, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import "./HotelMap.css";
-import { numberedMapIcon } from "./numberedMapIcon";
-import { hotelDirections, hotelMarkerColor, hotelPosition } from "../data/touristGuide";
 
-const hotelIcon = numberedMapIcon(1, hotelMarkerColor);
+const position: L.LatLngTuple = [-11.5453985, -77.2588947];
+const pin = L.divIcon({
+  className: "bluethree-map-pin",
+  html: '<svg viewBox="0 0 26 37" width="26" height="37" aria-hidden="true"><path d="M13 36C10 29 1 20 1 13a12 12 0 0 1 24 0c0 7-9 16-12 23Z" fill="#d93025" stroke="#a9221b"/><circle cx="13" cy="13" r="4.5" fill="white"/></svg>',
+  iconSize: [26, 37],
+  iconAnchor: [13, 37],
+  popupAnchor: [0, -37],
+});
 
 function Fullscreen({ en }: { en: boolean }) {
   const map = useMap();
@@ -44,17 +50,18 @@ function Fullscreen({ en }: { en: boolean }) {
 export default function HotelMap({ language = "es" }: { language?: "es" | "en" }) {
   const en = language === "en";
   return (
-    <MapContainer className="bluethree-leaflet" center={hotelPosition} zoom={16} zoomControl={false} scrollWheelZoom={false}>
+    <MapContainer className="bluethree-leaflet" center={position} zoom={16} zoomControl={false} scrollWheelZoom={false}>
       <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' />
       <ZoomControl position="bottomright" />
       <Fullscreen en={en} />
-      <Marker position={hotelPosition} icon={hotelIcon} title="1. Blanco Mar Hotel" />
-        <Popup position={hotelPosition} offset={[0, -14]} className="bluethree-popup" closeButton={false} closeOnClick={false} closeOnEscapeKey={false} autoClose={false} autoPan={false} maxWidth={300} minWidth={180}>
+      <Marker position={position} icon={pin} title="Hotel BlueThree Chancay" />
+        <Popup position={position} offset={[0, -37]} className="bluethree-popup" closeButton={false} closeOnClick={false} closeOnEscapeKey={false} autoClose={false} autoPan={false} maxWidth={300} minWidth={180}>
           <div className="bluethree-popup-content">
+            <Image src="/organized_photos/brand/logo2.jpeg" alt="Hotel BlueThree" width={48} height={48} />
             <div>
-              <strong>1. Blanco Mar Hotel</strong>
-              <span>Carrera 3 No. 18-113, El Rodadero, Santa Marta, Colombia</span>
-              <a href={hotelDirections} target="_blank" rel="noopener noreferrer">{en ? "Get directions ↗" : "Cómo llegar ↗"}</a>
+              <strong>Hotel BlueThree Chancay</strong>
+              <span>Residencial Buena Vista – Las Tres Pirámides, Chancay 15130, Perú</span>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=-11.5453985,-77.2588947" target="_blank" rel="noopener noreferrer">{en ? "Directions ↗" : "Cómo llegar ↗"}</a>
             </div>
           </div>
         </Popup>

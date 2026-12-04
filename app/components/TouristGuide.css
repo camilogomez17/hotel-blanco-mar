@@ -49,6 +49,9 @@
   margin-block: 4px;
   font-size: .9rem;
 }
+.tourist-details {
+  font-weight: 700;
+}
 .tourist-stop :is(a, button) {
   display: inline-block;
   padding-block: 6px;
@@ -58,6 +61,26 @@
   font-weight: 700;
   text-decoration: underline;
   cursor: pointer;
+}
+.tourist-number {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid white;
+  border-radius: 50%;
+  color: white;
+  font: 700 14px/1 system-ui, sans-serif;
+}
+.tourist-marker .tourist-number {
+  box-shadow: 0 1px 4px #001e3966;
+}
+.tourist-marker .is-approximate {
+  border-style: dashed;
+}
+.tourist-guide-note {
+  margin-top: 16px;
+  font-size: .875rem;
 }
 @media (min-width: 800px) {
   .tourist-guide--home .tourist-stop-list {
@@ -80,6 +103,7 @@
     align-self: stretch;
   }
   .tourist-guide--location :is(.tourist-map-panel .tourist-map, .tourist-map-loading) {
+    /* Let the list size the grid row, then fill the map column. */
     position: absolute;
     inset: 0;
     height: 100%;

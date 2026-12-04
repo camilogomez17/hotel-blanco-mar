@@ -10,12 +10,12 @@ export default function AdditionalPolicies({ language }: { language: "es" | "en"
           <div className="hotel-policy-accordion-content">
             <p>
               {es
-                ? "Consulta al hotel sobre posibles cargos. "
-                : "For questions about potential charges, contact the hotel. "}
+                ? "Habitaciones sujetas a normas de inspección de limpieza, se cobrara cargos extras si se llega encontrar las ropa de cama con sangre o otro tipo de liquido. "
+                : "Rooms are subject to cleaning inspections. Extra charges apply if blood or another liquid is found on the bed linens. "}
               <strong>{es ? "IMPORTANTE:" : "IMPORTANT:"}</strong>{" "}
               {es
-                ? "Confirma las políticas con recepción."
-                : "Confirm hotel policies with reception."}
+                ? "En caso de daños y/o perjuicios a las instalaciones y suministros de BlueThree, se le cobrará el 100% del costo del daño."
+                : "If BlueThree’s facilities or supplies are damaged, you will be charged 100% of the cost of the damage."}
             </p>
           </div>
         </details>
@@ -31,10 +31,10 @@ export default function AdditionalPolicies({ language }: { language: "es" | "en"
           <div className="hotel-policy-accordion-content">
             <dl className="hotel-policy-accordion-rows">
               <div><dt>{es ? "Edad mínima para registrarse" : "Minimum age to register"}</dt><dd>{es ? "18 años" : "18"}</dd></div>
-              <div><dt>{es ? "Horario de entrada" : "Check-in time"}</dt><dd>{es ? "3:00 p. m." : "3:00 p.m."}</dd></div>
-              <div><dt>{es ? "Horario de salida" : "Check-out time"}</dt><dd>{es ? "1:00 p. m." : "1:00 p.m."}</dd></div>
-              <div><dt>{es ? "Cargo por salida anticipada" : "Early checkout fee"}</dt><dd>{es ? "Consulta con recepción." : "Check with reception."}</dd></div>
-              <div><dt>{es ? "Cargo por salida tardía" : "Late checkout fee"}</dt><dd>{es ? "Consulta con recepción." : "Confirm with reception."}</dd></div>
+              <div><dt>{es ? "Horario de entrada" : "Check-in time"}</dt><dd>{es ? "2:00 p. m." : "2:00 p.m."}</dd></div>
+              <div><dt>{es ? "Horario de salida" : "Check-out time"}</dt><dd>{es ? "11:00 a. m." : "11:00 a.m."}</dd></div>
+              <div><dt>{es ? "Cargo por salida anticipada" : "Early checkout fee"}</dt><dd>0</dd></div>
+              <div><dt>{es ? "Cargo por salida tardía" : "Late checkout fee"}</dt><dd>{es ? "Antes de 4 horas, 50 %. Después de 4 horas, 99 %." : "Before 4 hours, 50%. After 4 hours, 99%."}</dd></div>
             </dl>
           </div>
         </details>
@@ -46,8 +46,8 @@ export default function AdditionalPolicies({ language }: { language: "es" | "en"
                 <dt>{es ? "Moneda" : "Currency"}</dt>
                 <dd>
                   <ul className="m-0 flex list-none flex-col gap-2 p-0" role="list">
-                    <li>{es ? "Pesos colombianos" : "Colombian pesos"}</li>
-                    <li>{es ? "Consulta la moneda de pago" : "Confirm payment currency"}</li>
+                    <li>{es ? "Soles" : "Peruvian soles"}</li>
+                    <li>{es ? "Dólares estadounidenses" : "U.S. dollars"}</li>
                   </ul>
                 </dd>
               </div>
@@ -55,9 +55,9 @@ export default function AdditionalPolicies({ language }: { language: "es" | "en"
                 <dt>{es ? "Métodos de pago aceptados" : "Accepted payment methods"}</dt>
                 <dd>
                   <ul className="m-0 flex list-none flex-col gap-2 p-0" role="list">
-                    <li>{es ? "Consulta medios de pago con el hotel." : "Confirm payment methods with the hotel."}</li>
-
-
+                    <li>Visa</li>
+                    <li>Mastercard</li>
+                    <li>{es ? "Depósito bancario" : "Bank deposit"}</li>
                     <li>{es ? "Efectivo" : "Cash"}</li>
                   </ul>
                 </dd>

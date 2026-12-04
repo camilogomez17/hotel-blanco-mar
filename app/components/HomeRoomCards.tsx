@@ -19,6 +19,11 @@ export default function HomeRoomCards({ language = "es" }: { language?: "es" | "
   }, [selected]);
 
   const orderedRooms = [...rooms].reverse();
+  const balcony = orderedRooms.findIndex(room => room.src.endsWith('/JacuzziBalconyGardenViewSuite.jpeg'));
+  const tantric = orderedRooms.findIndex(room => room.src.endsWith('/JacuzziRoomGardenView.jpeg'));
+  if (balcony >= 0 && tantric >= 0) {
+    [orderedRooms[balcony], orderedRooms[tantric]] = [orderedRooms[tantric], orderedRooms[balcony]];
+  }
 
   return (
     <>
@@ -38,12 +43,7 @@ export default function HomeRoomCards({ language = "es" }: { language?: "es" | "
               <h3 className="flex min-h-[76px] shrink-0 items-center px-4 py-3" style={{ margin: 0 }}>{name}</h3>
               <Image width={1200} height={800} src={room.src} alt={name} loading="lazy" />
               <div className="room-card-content">
-<<<<<<< HEAD
-                <h3>{name}</h3>
-                <p className="text-sm text-[#52616f]">{room.features[0]}</p>
-=======
                 <p className="text-sm text-[#52616f]">{room.quantity} {en ? (room.quantity === 1 ? "unit" : "units") : (room.quantity === 1 ? "unidad" : "unidades")}</p>
->>>>>>> eae27b5b89568facc4fbd4c2430a0d167ff90354
                 {en ? <Link className="room-details-link" href={roomPath}>View room details</Link> : (
                   <button type="button" className="room-details-link" onClick={() => setSelected(rooms.indexOf(room))}>Ver detalles de la habitación</button>
                 )}
