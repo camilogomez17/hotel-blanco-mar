@@ -63,6 +63,11 @@ const photos = [
     alt: "Perro junto a un pastel de cumpleaños",
     title: "Cumpleaños perruno",
   },
+  {
+    src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_cama_vista_ventana.jpeg",
+    alt: "Dormitorio con cama azul y ventanales al balcón",
+    title: "Jacuzzi y balcón con vista al jardín",
+  },
 ];
 
 const tripAdvisor = "https://www.tripadvisor.com/Hotel_Review-g2336594-d24005682-Reviews-Hotel_BlueThree_Chancay-Chancay_Lima_Region.html";
