@@ -11,7 +11,7 @@ export default function RoomPhotos({ room, name, language }: {
 }) {
   const [active, setActive] = useState(0);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
-  const photos = room.gallery ?? [{ src: room.src, es: name, en: name }];
+  const photos = room.gallery?.length ? room.gallery : [{ src: room.src, es: name, en: name }];
   const photo = photos[active];
   const en = language === "en";
   const image = (

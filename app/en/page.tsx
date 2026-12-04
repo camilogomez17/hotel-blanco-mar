@@ -39,17 +39,17 @@ const photos = [
     title: "Room decorations",
   },
   {
-    src: "/organized_photos/rooms/jacuzzi_panorama_balcon5.jpeg",
+    src: "/organized_photos/rooms/jacuzzi-balcony-panoramic/jacuzzi_panorama_balcon5.jpeg",
     alt: "Bedroom with a blue bed and panoramic windows",
     title: "Panoramic-view room",
   },
   {
-    src: "/organized_photos/rooms/jacuzzi_balcon_vista_jardin_baño2.jpeg",
+    src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_baño2.jpeg",
     alt: "Bathroom with jacuzzi and glass shower",
     title: "Jacuzzi bathroom",
   },
   {
-    src: "/organized_photos/rooms/jacuzzi_balcon_vista_jardin_cama.jpeg",
+    src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_cama.jpeg",
     alt: "Bed and sitting area",
     title: "Garden-view room",
   },

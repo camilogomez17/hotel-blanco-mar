@@ -3,19 +3,20 @@ export const hotelsUrl = "https://www.hotels.com/ho2872444864/blue-three-chancay
 export const whatsapp = "https://wa.me/message/IPFK3E5CKTNGK1";
 export const tripAdvisor = "https://www.tripadvisor.com/Hotel_Review-g2336594-d24005682-Reviews-Hotel_BlueThree_Chancay-Chancay_Lima_Region.html";
 const tantricGardenGallery = [
-  { src: "/organized_photos/rooms/jacuzzi_tantrica_vista_jardin5.jpeg", es: "Cama azul junto al jacuzzi de la habitación", en: "Blue bed beside the in-room jacuzzi" },
-  { src: "/organized_photos/rooms/jacuzzi_tantrica_vista_jardin2.jpeg", es: "Dormitorio con cabecera azul y jacuzzi al fondo", en: "Bedroom with a blue headboard and jacuzzi in the background" },
-  { src: "/organized_photos/rooms/jacuzzi_tantrica_vista_jardin3.jpeg", es: "Vista del dormitorio hacia los ventanales", en: "View across the bedroom toward the windows" },
-  { src: "/organized_photos/rooms/jacuzzi_tantrica_vista_jardin6.jpeg", es: "Zona de estar junto a los ventanales", en: "Sitting area beside the windows" },
-  { src: "/organized_photos/rooms/jacuzzi_tantrica_vista_jardin1.jpeg", es: "Jacuzzi esquinero bajo la lámpara", en: "Corner jacuzzi beneath the pendant light" },
-  { src: "/organized_photos/rooms/jacuzzi_tantrica_vista_jardin4.jpeg", es: "Baño con ducha de vidrio", en: "Bathroom with a glass shower" },
+  { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view/jacuzzi_tantrica_vista_jardin5.jpeg", es: "Cama azul junto al jacuzzi de la habitación", en: "Blue bed beside the in-room jacuzzi" },
+  { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view/jacuzzi_tantrica_vista_jardin2.jpeg", es: "Dormitorio con cabecera azul y jacuzzi al fondo", en: "Bedroom with a blue headboard and jacuzzi in the background" },
+  { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view/jacuzzi_tantrica_vista_jardin3.jpeg", es: "Vista del dormitorio hacia los ventanales", en: "View across the bedroom toward the windows" },
+  { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view/jacuzzi_tantrica_vista_jardin6.jpeg", es: "Zona de estar junto a los ventanales", en: "Sitting area beside the windows" },
+  { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view/jacuzzi_tantrica_vista_jardin1.jpeg", es: "Jacuzzi esquinero bajo la lámpara", en: "Corner jacuzzi beneath the pendant light" },
+  { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view/jacuzzi_tantrica_vista_jardin4.jpeg", es: "Baño con ducha de vidrio", en: "Bathroom with a glass shower" },
 ];
 
 export const rooms = [
   {
-    "src": "/organized_photos/rooms/JuniorSuite.jpeg",
+    "src": "/organized_photos/rooms/suite-junior/JuniorSuite.jpeg",
     "quantity": 4,
     "name": "Suite junior",
+    "gallery": [],
     "description": "Suite junior para dos personas con escritorio, minibar y Smart TV de 32 pulgadas.",
     "features": [
       "1 cama de 2 plazas",
@@ -37,9 +38,10 @@ export const rooms = [
     ]
   },
   {
-    "src": "/organized_photos/rooms/DeluxeJuniorSuite.jpeg",
+    "src": "/organized_photos/rooms/deluxe-junior/DeluxeJuniorSuite.jpeg",
     "quantity": 4,
     "name": "Deluxe Junior",
+    "gallery": [],
     "description": "Deluxe Junior con escritorio, minibar, aire acondicionado y Smart TV de 32 pulgadas.",
     "features": [
       "1 cama de 2 plazas",
@@ -61,14 +63,14 @@ export const rooms = [
     ]
   },
   {
-    "src": "/organized_photos/rooms/DeluxeSuiteTwoBed.jpeg",
+    "src": "/organized_photos/rooms/suite-deluxe/DeluxeSuiteTwoBed.jpeg",
     "quantity": 1,
     "name": "Suite deluxe",
     "gallery": [
-      { src: "/organized_photos/rooms/suite_deluxe4.jpeg", es: "Cama con cabecera azul junto al baño de la suite", en: "Bed with a blue headboard beside the suite bathroom" },
-      { src: "/organized_photos/rooms/suite_deluxe1.jpeg", es: "Dormitorio con televisión y espejo", en: "Bedroom with a TV and mirror" },
-      { src: "/organized_photos/rooms/suite_deluxe3.jpeg", es: "Baño de la suite con ducha de vidrio", en: "Suite bathroom with a glass shower" },
-      { src: "/organized_photos/rooms/suite_deluxe2.png", es: "Minibar, caja fuerte, hervidor y plancha", en: "Minibar, safe, kettle and iron" },
+      { src: "/organized_photos/rooms/suite-deluxe/suite_deluxe4.jpeg", es: "Cama con cabecera azul junto al baño de la suite", en: "Bed with a blue headboard beside the suite bathroom" },
+      { src: "/organized_photos/rooms/suite-deluxe/suite_deluxe1.jpeg", es: "Dormitorio con televisión y espejo", en: "Bedroom with a TV and mirror" },
+      { src: "/organized_photos/rooms/suite-deluxe/suite_deluxe3.jpeg", es: "Baño de la suite con ducha de vidrio", en: "Suite bathroom with a glass shower" },
+      { src: "/organized_photos/rooms/suite-deluxe/suite_deluxe2.png", es: "Minibar, caja fuerte, hervidor y plancha", en: "Minibar, safe, kettle and iron" },
     ],
     "description": "Suite deluxe con cama de 2 plazas, Smart TV de 42 pulgadas, minibar y caja fuerte.",
     "features": [
@@ -91,7 +93,7 @@ export const rooms = [
     ]
   },
   {
-    "src": "/organized_photos/rooms/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg",
+    "src": "/organized_photos/rooms/jacuzzi-balcony-panoramic-two-beds/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg",
     "quantity": 3,
     "name": "Jacuzzi con dos camas, balcón y vista panorámica",
     "description": "Habitación con dos camas de distinto tamaño, jacuzzi, balcón y vista panorámica.",
@@ -119,15 +121,15 @@ export const rooms = [
     ]
   },
   {
-    "src": "/organized_photos/rooms/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg",
+    "src": "/organized_photos/rooms/jacuzzi-balcony-panoramic-two-beds/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg",
     "quantity": 2,
     "name": "Jacuzzi tántrica con dos camas vista jardín",
     "gallery": [
-      { src: "/organized_photos/rooms/jacuzzi_tantrica_con_dos_camas_vista_jardin_5.jpeg", es: "Dos camas con detalles azules junto a los ventanales", en: "Two beds with blue accents beside the windows" },
-      { src: "/organized_photos/rooms/jacuzzi_tantrica_con_dos_camas_vista_jardin_3.jpeg", es: "Vista de las dos camas hacia el balcón", en: "View of both beds looking toward the balcony" },
-      { src: "/organized_photos/rooms/jacuzzi_tantrica_con_dos_camas_vista_jardin_1.jpeg", es: "Camas y zona de estar con banco azul", en: "Beds and sitting area with a blue bench" },
-      { src: "/organized_photos/rooms/jacuzzi_tantrica_con_dos_camas_vista_jardin_2.jpeg", es: "Cama doble y cama individual vistas desde la zona de estar", en: "Double and single beds viewed from the sitting area" },
-      { src: "/organized_photos/rooms/jacuzzi_tantrica_con_dos_camas_vista_jardin_4.jpeg", es: "Aire acondicionado con control remoto", en: "Air conditioning with a remote control" },
+      { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view-two-beds/jacuzzi_tantrica_con_dos_camas_vista_jardin_5.jpeg", es: "Dos camas con detalles azules junto a los ventanales", en: "Two beds with blue accents beside the windows" },
+      { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view-two-beds/jacuzzi_tantrica_con_dos_camas_vista_jardin_3.jpeg", es: "Vista de las dos camas hacia el balcón", en: "View of both beds looking toward the balcony" },
+      { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view-two-beds/jacuzzi_tantrica_con_dos_camas_vista_jardin_1.jpeg", es: "Camas y zona de estar con banco azul", en: "Beds and sitting area with a blue bench" },
+      { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view-two-beds/jacuzzi_tantrica_con_dos_camas_vista_jardin_2.jpeg", es: "Cama doble y cama individual vistas desde la zona de estar", en: "Double and single beds viewed from the sitting area" },
+      { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view-two-beds/jacuzzi_tantrica_con_dos_camas_vista_jardin_4.jpeg", es: "Aire acondicionado con control remoto", en: "Air conditioning with a remote control" },
     ],
     "description": "Habitación con dos camas de distinto tamaño, jacuzzi, balcón y vista panorámica.",
     "features": [
@@ -154,7 +156,7 @@ export const rooms = [
     ]
   },
   {
-    "src": "/organized_photos/rooms/GardenViewRoomWithJacuzzi.jpeg",
+    "src": "/organized_photos/rooms/jacuzzi-tantric-garden-view/GardenViewRoomWithJacuzzi.jpeg",
     "gallery": tantricGardenGallery,
     "quantity": 1,
     "name": "Jacuzzi tántrica con vista al jardín",
@@ -182,13 +184,13 @@ export const rooms = [
     ]
   },
   {
-    "src": "/organized_photos/rooms/JacuzziBalconyGardenViewSuite.jpeg",
+    "src": "/organized_photos/rooms/jacuzzi-balcony-garden-view/JacuzziBalconyGardenViewSuite.jpeg",
     "gallery": [
-      { src: "/organized_photos/rooms/jacuzzi_balcon_vista_jardin_cama_vista_ventana.jpeg", es: "Dormitorio con cama azul y ventanales al balcón", en: "Bedroom with a blue bed and full-height balcony windows" },
-      { src: "/organized_photos/rooms/jacuzzi_balcon_vista_jardin_cama.jpeg", es: "Cama y zona de estar de la habitación", en: "Bed and sitting area" },
-      { src: "/organized_photos/rooms/jacuzzi_balcon_vista_jardin_balcon.jpeg", es: "Vista desde el balcón junto al dormitorio", en: "View from the balcony beside the bedroom" },
-      { src: "/organized_photos/rooms/jacuzzi_balcon_vista_jardin_baño.jpeg", es: "Primer plano del jacuzzi", en: "Close-up of the jacuzzi" },
-      { src: "/organized_photos/rooms/jacuzzi_balcon_vista_jardin_baño2.jpeg", es: "Baño con jacuzzi y ducha de vidrio", en: "Bathroom with jacuzzi and glass shower" },
+      { src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_cama_vista_ventana.jpeg", es: "Dormitorio con cama azul y ventanales al balcón", en: "Bedroom with a blue bed and full-height balcony windows" },
+      { src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_cama.jpeg", es: "Cama y zona de estar de la habitación", en: "Bed and sitting area" },
+      { src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_balcon.jpeg", es: "Vista desde el balcón junto al dormitorio", en: "View from the balcony beside the bedroom" },
+      { src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_baño.jpeg", es: "Primer plano del jacuzzi", en: "Close-up of the jacuzzi" },
+      { src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_baño2.jpeg", es: "Baño con jacuzzi y ducha de vidrio", en: "Bathroom with jacuzzi and glass shower" },
     ],
     "quantity": 1,
     "name": "Jacuzzi y balcón con vista al jardín",
@@ -215,13 +217,13 @@ export const rooms = [
     ]
   },
   {
-    "src": "/organized_photos/rooms/JacuzziBalconyRoomPanoramicView.jpeg",
+    "src": "/organized_photos/rooms/jacuzzi-balcony-panoramic/JacuzziBalconyRoomPanoramicView.jpeg",
     "gallery": [
-      { src: "/organized_photos/rooms/jacuzzi_panorama_balcon5.jpeg", es: "Dormitorio con cama azul y ventanales panorámicos", en: "Bedroom with a blue bed and panoramic windows" },
-      { src: "/organized_photos/rooms/jacuzzi_panorama_balcon2.jpeg", es: "Vista desde el balcón hacia los campos", en: "View from the balcony across the fields" },
-      { src: "/organized_photos/rooms/jacuzzi_panorama_balcon3.jpeg", es: "Dormitorio con vista al atardecer", en: "Bedroom with a sunset view" },
-      { src: "/organized_photos/rooms/jacuzzi_panorama_balcon1.jpeg", es: "Cama y zona de estar de la habitación", en: "Bed and sitting area" },
-      { src: "/organized_photos/rooms/jacuzzi_panorama_balcon4.jpeg", es: "Baño con jacuzzi y ducha de vidrio", en: "Bathroom with jacuzzi and glass shower" },
+      { src: "/organized_photos/rooms/jacuzzi-balcony-panoramic/jacuzzi_panorama_balcon5.jpeg", es: "Dormitorio con cama azul y ventanales panorámicos", en: "Bedroom with a blue bed and panoramic windows" },
+      { src: "/organized_photos/rooms/jacuzzi-balcony-panoramic/jacuzzi_panorama_balcon2.jpeg", es: "Vista desde el balcón hacia los campos", en: "View from the balcony across the fields" },
+      { src: "/organized_photos/rooms/jacuzzi-balcony-panoramic/jacuzzi_panorama_balcon3.jpeg", es: "Dormitorio con vista al atardecer", en: "Bedroom with a sunset view" },
+      { src: "/organized_photos/rooms/jacuzzi-balcony-panoramic/jacuzzi_panorama_balcon1.jpeg", es: "Cama y zona de estar de la habitación", en: "Bed and sitting area" },
+      { src: "/organized_photos/rooms/jacuzzi-balcony-panoramic/jacuzzi_panorama_balcon4.jpeg", es: "Baño con jacuzzi y ducha de vidrio", en: "Bathroom with jacuzzi and glass shower" },
     ],
     "quantity": 2,
     "name": "Jacuzzi y balcón con vista panorámica",
@@ -248,7 +250,7 @@ export const rooms = [
     ]
   },
   {
-    "src": "/organized_photos/rooms/JacuzziRoomGardenView.jpeg",
+    "src": "/organized_photos/rooms/jacuzzi-tantric-garden-view/JacuzziRoomGardenView.jpeg",
     "gallery": tantricGardenGallery,
     "quantity": 1,
     "name": "Jacuzzi tántrica con vista al jardín",

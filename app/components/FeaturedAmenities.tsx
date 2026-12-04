@@ -10,7 +10,7 @@ export default function FeaturedAmenities({ language }: { language: "es" | "en" 
   const [open, setOpen] = useState(false);
   const items = [
     { title: "Jacuzzi", image: "/organized_photos/bathrooms/whirlpool-tub-and-glass-shower-booking-775018766.jpg", href: es ? "/habitaciones" : "/en/rooms" },
-    { title: es ? "Decoración de habitaciones" : "Room decoration", image: "/organized_photos/rooms/bed-with-decorative-petal-arrangement-tripadvisor-23-7f-e9-57.jpg", href: es ? "/eventos" : "/en/events" },
+    { title: es ? "Decoración de habitaciones" : "Room decoration", image: "/organized_photos/rooms/shared-gallery/bed-with-decorative-petal-arrangement-tripadvisor-23-7f-e9-57.jpg", href: es ? "/eventos" : "/en/events" },
     { title: es ? "Cafetería" : "Cafeteria", image: "/organized_photos/dining/FoodMenu.jpeg", href: es ? "/gastronomia" : "/en/dining" },
     { title: es ? "Transporte privado" : "Private transport", image: null, href: es ? "/contacto" : "/en/contact" },
     { title: es ? "Salón de eventos" : "Event hall", image: "/organized_photos/events/CorporateEvents.jpeg", href: es ? "/eventos" : "/en/events" },
