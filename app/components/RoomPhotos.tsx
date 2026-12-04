@@ -4,12 +4,10 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import type { rooms } from "../data/hotel";
 
-export default function RoomPhotos({ room, name, language, eager = false, sizes = "(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" }: {
+export default function RoomPhotos({ room, name, language }: {
   room: (typeof rooms)[number];
   name: string;
   language: "es" | "en";
-  eager?: boolean;
-  sizes?: string;
 }) {
   const [active, setActive] = useState(0);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
@@ -23,8 +21,7 @@ export default function RoomPhotos({ room, name, language, eager = false, sizes 
       className="block aspect-7/4 w-full shrink-0 object-cover"
       src={photo.src}
       alt={photo[language]}
-      sizes={sizes}
-      loading={eager || active > 0 ? "eager" : "lazy"}
+      sizes="(max-width: 682px) calc(100vw - 4rem), 602px"
     />
   );
 

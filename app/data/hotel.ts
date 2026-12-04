@@ -2,6 +2,15 @@ export const expediaUrl = "https://www.expedia.com/Chancay-Hotels-Blue-Three.h89
 export const hotelsUrl = "https://www.hotels.com/ho2872444864/blue-three-chancay-peru/";
 export const whatsapp = "https://wa.me/message/IPFK3E5CKTNGK1";
 export const tripAdvisor = "https://www.tripadvisor.com/Hotel_Review-g2336594-d24005682-Reviews-Hotel_BlueThree_Chancay-Chancay_Lima_Region.html";
+const tantricGardenGallery = [
+  { src: "/organized_photos/rooms/jacuzzi_tantrica_vista_jardin5.jpeg", es: "Cama azul junto al jacuzzi de la habitación", en: "Blue bed beside the in-room jacuzzi" },
+  { src: "/organized_photos/rooms/jacuzzi_tantrica_vista_jardin2.jpeg", es: "Dormitorio con cabecera azul y jacuzzi al fondo", en: "Bedroom with a blue headboard and jacuzzi in the background" },
+  { src: "/organized_photos/rooms/jacuzzi_tantrica_vista_jardin3.jpeg", es: "Vista del dormitorio hacia los ventanales", en: "View across the bedroom toward the windows" },
+  { src: "/organized_photos/rooms/jacuzzi_tantrica_vista_jardin6.jpeg", es: "Zona de estar junto a los ventanales", en: "Sitting area beside the windows" },
+  { src: "/organized_photos/rooms/jacuzzi_tantrica_vista_jardin1.jpeg", es: "Jacuzzi esquinero bajo la lámpara", en: "Corner jacuzzi beneath the pendant light" },
+  { src: "/organized_photos/rooms/jacuzzi_tantrica_vista_jardin4.jpeg", es: "Baño con ducha de vidrio", en: "Bathroom with a glass shower" },
+];
+
 export const rooms = [
   {
     "src": "/organized_photos/rooms/JuniorSuite.jpeg",
@@ -133,6 +142,7 @@ export const rooms = [
   },
   {
     "src": "/organized_photos/rooms/GardenViewRoomWithJacuzzi.jpeg",
+    "gallery": tantricGardenGallery,
     "quantity": 1,
     "name": "Jacuzzi tántrica con vista al jardín",
     "description": "Habitación para dos personas con jacuzzi, silla tántrica y vista al jardín.",
@@ -226,6 +236,7 @@ export const rooms = [
   },
   {
     "src": "/organized_photos/rooms/JacuzziRoomGardenView.jpeg",
+    "gallery": tantricGardenGallery,
     "quantity": 1,
     "name": "Jacuzzi tántrica con vista al jardín",
     "description": "Habitación para dos personas con jacuzzi, silla tántrica y vista al jardín.",
