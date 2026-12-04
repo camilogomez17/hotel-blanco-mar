@@ -193,6 +193,13 @@ export const rooms = [
   },
   {
     "src": "/organized_photos/rooms/JacuzziBalconyRoomPanoramicView.jpeg",
+    "gallery": [
+      { src: "/organized_photos/rooms/jacuzzi_panorama_balcon5.jpeg", es: "Dormitorio con cama azul y ventanales panorámicos", en: "Bedroom with a blue bed and panoramic windows" },
+      { src: "/organized_photos/rooms/jacuzzi_panorama_balcon2.jpeg", es: "Vista desde el balcón hacia los campos", en: "View from the balcony across the fields" },
+      { src: "/organized_photos/rooms/jacuzzi_panorama_balcon3.jpeg", es: "Dormitorio con vista al atardecer", en: "Bedroom with a sunset view" },
+      { src: "/organized_photos/rooms/jacuzzi_panorama_balcon1.jpeg", es: "Cama y zona de estar de la habitación", en: "Bed and sitting area" },
+      { src: "/organized_photos/rooms/jacuzzi_panorama_balcon4.jpeg", es: "Baño con jacuzzi y ducha de vidrio", en: "Bathroom with jacuzzi and glass shower" },
+    ],
     "quantity": 2,
     "name": "Jacuzzi y balcón con vista panorámica",
     "description": "Habitación para dos personas con jacuzzi, balcón panorámico y Smart TV de 42 pulgadas.",
