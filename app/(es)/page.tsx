@@ -33,6 +33,11 @@ const photos = [
     alt: "Habitación con vista al atardecer",
     title: "Vistas",
   },
+  {
+    src: "/organized_photos/promotional/hotel_decorations2.jpg",
+    alt: "Habitación decorada con globos rojos y pétalos de rosa",
+    title: "Decoración de habitaciones",
+  },
 ];
 
 const tripAdvisor = "https://www.tripadvisor.com/Hotel_Review-g2336594-d24005682-Reviews-Hotel_BlueThree_Chancay-Chancay_Lima_Region.html";
