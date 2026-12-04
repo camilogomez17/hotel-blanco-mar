@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { rooms, whatsapp } from "../data/hotel";
 import { roomTranslations } from "../data/roomTranslations";
 import Link from "next/link";
-import Image from 'next/image'
+import Image from "next/image";
+import RoomPhotos from "./RoomPhotos";
 
 export default function HomeRoomCards({ language = "es" }: { language?: "es" | "en" }) {
   const en = language === "en";
@@ -41,7 +42,12 @@ export default function HomeRoomCards({ language = "es" }: { language?: "es" | "
           return (
             <article className="room-card" key={room.name + room.src}>
               <h3 className="flex min-h-[76px] shrink-0 items-center px-4 py-3" style={{ margin: 0 }}>{name}</h3>
-              <Image width={1200} height={800} src={room.src} alt={name} loading="lazy" />
+              <RoomPhotos
+                room={room}
+                name={name}
+                language={language}
+                sizes="(max-width: 767px) 88vw, (max-width: 1100px) 42vw, (max-width: 1200px) 33vw, 25vw"
+              />
               <div className="room-card-content">
                 <p className="text-sm text-[#52616f]">{room.quantity} {en ? (room.quantity === 1 ? "unit" : "units") : (room.quantity === 1 ? "unidad" : "unidades")}</p>
                 {en ? <Link className="room-details-link" href={roomPath}>View room details</Link> : (
@@ -66,7 +72,7 @@ export default function HomeRoomCards({ language = "es" }: { language?: "es" | "
         <div className="home-room-modal-backdrop" onClick={() => setSelected(null)}>
           <div className="home-room-modal" role="dialog" aria-modal="true" aria-label={rooms[selected].name} onClick={(event) => event.stopPropagation()}>
             <button type="button" className="home-room-modal-close" onClick={() => setSelected(null)} aria-label="Cerrar">×</button>
-            <Image width={1200} height={800} src={rooms[selected].src} alt={rooms[selected].name} />
+            <Image width={1200} height={800} src={rooms[selected].gallery?.[0]?.src ?? rooms[selected].src} alt={rooms[selected].gallery?.[0]?.es ?? rooms[selected].name} />
             <h3>{rooms[selected].name}</h3>
             <p>{rooms[selected].description}</p>
             <h4>Características de la habitación</h4>
