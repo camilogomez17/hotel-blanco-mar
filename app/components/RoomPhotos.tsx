@@ -82,7 +82,7 @@ export default function RoomPhotos({ room, name, language, eager = false, sizes 
           </svg>
         </button>
       ))}
-      <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 rounded-full bg-black/80 px-1">
+      <div className="absolute bottom-2 left-1/2 hidden -translate-x-1/2 rounded-full bg-black/80 px-1 md:flex">
         {photos.map(({ src }, index) => (
           <button
             key={src}
