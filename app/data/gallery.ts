@@ -60,7 +60,6 @@ const hotelPhotos: CaptionedPhoto[] = [
   ["common-areas/illuminated-stairwell-tripadvisor-23-26-7a-28.jpg", "hotel", "Escalera iluminada", "Illuminated stairwell"],
   ["exterior/hotel-facade-from-below-tripadvisor-23-26-7b-b4.jpg", "hotel", "Fachada del hotel vista desde abajo", "Hotel facade from below"],
   ["exterior/hotel-facade-across-park-tripadvisor-23-4e-ab-b1.jpg", "hotel", "Fachada del hotel desde el parque", "Hotel facade across park"],
-  ["rooms/bed-with-decorative-petal-arrangement-tripadvisor-23-7f-e9-57.jpg", "rooms", "Cama con decoración de pétalos", "Bed with decorative petal arrangement"],
   ["rooms/blue-bed-beside-balcony-tripadvisor-2a-96-9c-6a.jpg", "rooms", "Cama azul junto al balcón", "Blue bed beside balcony"],
   ["rooms/blue-bedroom-with-open-wardrobe-tripadvisor-2a-96-9d-e5.jpg", "rooms", "Habitación azul con armario abierto", "Blue bedroom with open wardrobe"],
   ["rooms/blue-bed-by-floor-to-ceiling-windows-tripadvisor-2a-96-9d-ec.jpg", "rooms", "Cama azul junto a ventanales", "Blue bed by floor-to-ceiling windows"],
@@ -82,7 +81,7 @@ export function getGallery(locale: Locale, rooms: { src: string; name: string }[
   const photos = [...hotelPhotos, ...legacyPhotos].map(([file, category, es, en]) => ({
     src: `/organized_photos/${file}`,
     category,
-    decorated: /bed-with-decorative-petal-arrangement|LoveorAnniversaryOrBirthdayDecorationServices/.test(file),
+    decorated: /LoveorAnniversaryOrBirthdayDecorationServices/.test(file),
     name: locale === "es" ? es : en,
   }));
   return [...photos, ...rooms.map(({ src, name }): GalleryPhoto => ({ src, name, category: "rooms" }))];
