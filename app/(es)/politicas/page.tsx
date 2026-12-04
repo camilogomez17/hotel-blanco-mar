@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
-import PolicyTabs from "../components/PolicyTabs";
-import HotelAmenities from "../components/HotelAmenities";
-import FeaturedAmenities from "../components/FeaturedAmenities";
-import ForYourStay from "../components/ForYourStay";
-import AdditionalPolicies from "../components/AdditionalPolicies";
+import PolicyTabs from "@/app/components/PolicyTabs";
+import HotelAmenities from "@/app/components/HotelAmenities";
+import FeaturedAmenities from "@/app/components/FeaturedAmenities";
+import ForYourStay from "@/app/components/ForYourStay";
+import AdditionalPolicies from "@/app/components/AdditionalPolicies";
 
+<<<<<<< HEAD:app/politicas/page.tsx
 export const metadata: Metadata = {
   title: "Políticas del hotel | Blanco Mar Hotel",
   description: "Consulta las políticas de tarifas, niños, estacionamiento, mascotas, fumar y Wi-Fi.",
 };
+=======
+>>>>>>> eae27b5b89568facc4fbd4c2430a0d167ff90354:app/(es)/politicas/page.tsx
 
 export default function Politicas() {
   return <main className="template-page">

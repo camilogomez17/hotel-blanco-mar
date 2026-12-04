@@ -63,6 +63,7 @@ export default function RoomsCatalog({ language = "es" }: { language?: "es" | "e
         <p className="mb-4 text-sm" aria-live="polite">{en ? "Room options: " : "Opciones de alojamiento: "}{visibleRooms.length}</p>
         {visibleRooms.length === 0 && <p className="py-8 text-center">{en ? "No rooms in this category." : "No hay habitaciones en esta categoría."}</p>}
         <ul className="blue-rooms-list grid! grid-cols-1! gap-4! p-0! md:grid-cols-2! lg:grid-cols-3! xl:grid-cols-4!">
+<<<<<<< HEAD
           {visibleRooms.map((room, index) => (
             <li key={room.name + room.src} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-[#d7e0e8] bg-white">
               <Image width={room.width} height={room.height} sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="aspect-7/4 w-full object-cover" src={room.src} alt="" loading={index < 2 ? "eager" : "lazy"} />
@@ -81,6 +82,19 @@ export default function RoomsCatalog({ language = "es" }: { language?: "es" | "e
                   <ul className="mt-2 list-disc pl-5 text-sm">
                     {room.features.slice(1).map(feature => <li key={feature}>{tr(feature)}</li>)}
                   </ul>
+=======
+          {visibleRooms.map((room, index) => {
+            const highlights = [room.features.filter(f => /cama/i.test(f)).map(tr).join(" + "), ...room.features.filter(f => /personas|adultos|Aire acondicionado|Minibar/i.test(f) && !(room.src.includes("DoubleBedRoomJacuzzi") && f === "Minibar")).map(tr)].filter(Boolean);
+            return <li key={room.name + room.src} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-[#d7e0e8] bg-white">
+              <h3 className="flex min-h-[76px] shrink-0 items-center px-4 py-3 text-lg leading-snug font-bold">{tr(room.name)}</h3>
+              <Image width={1200} height={800} className="aspect-7/4 w-full shrink-0 object-cover" src={room.src} alt={tr(room.name)} sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" loading={index < 2 ? "eager" : "lazy"} />
+              <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
+                <p className="text-sm text-[#52616f]">{room.quantity} {en ? (room.quantity === 1 ? "unit" : "units") : (room.quantity === 1 ? "unidad" : "unidades")}</p>
+                <details className="mb-3">
+                  <summary className="cursor-pointer py-1 text-sm font-semibold text-[#003b71] underline">{en ? "View room details" : "Ver detalles de la habitación"}</summary>
+                  <p className="my-2 text-sm">{en ? tr(room.name) : room.description}</p>
+                  <ul className="list-disc pl-5 text-sm">{room.features.map(feature => <li key={feature}>{tr(feature)}</li>)}</ul>
+>>>>>>> eae27b5b89568facc4fbd4c2430a0d167ff90354
                 </details>
                 <a className="mt-auto block rounded bg-[#003b71] px-3 py-3 text-center text-sm font-bold text-white! hover:bg-[#002b55]" href={tripAdvisor} target="_blank" rel="noopener noreferrer">{en ? "Check rates and availability" : "Consultar tarifas y disponibilidad"}</a>
               </div>

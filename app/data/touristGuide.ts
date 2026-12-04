@@ -7,10 +7,83 @@ export const hotelPosition: LatLngTuple = [11.19582, -74.22559];
 
 const hotelDestination = "Blanco Mar Hotel, Carrera 3 #18-113, El Rodadero, Santa Marta, Colombia";
 
+<<<<<<< HEAD
 function directionsTo(destination: string, origin?: string) {
   const params = new URLSearchParams({ api: "1", destination });
   if (origin) params.set("origin", origin);
   return `https://www.google.com/maps/dir/?${params}`;
+=======
+// Plaza: MINCETUR inventory 10299 via https://chancayhoy.com/chancay/atractivos/r10299-plaza-de-armas-de-chancay/
+// Museum: OpenStreetMap node 6020088008; confirms the catalog's location across from the plaza.
+// Castle: official visitor address, https://castillodechancay.com/ (Av. Primero de Mayo 1224).
+// Huando: catalog coordinates cross-checked against the mapped estate.
+// Eco Truly: OpenStreetMap node 2280248959, consistent with MINCETUR inventory 5572.
+// Margareth: rounded area reference, https://sg.trip.com/travel-guide/attraction/huaral-province/lomas-de-margareth-138214023
+// (HQQP+MXC), consistent with the map embedded in La República's November 19, 2023 visitor guide.
+// Lachay: road turnoff at km 105 per SERNANP; coordinates https://avesdeperu.org/reserva-nacional-lomas-de-lachay/
+const attractionLocations: LatLngTuple[] = [
+  [-11.56271, -77.26996],
+  [-11.56296, -77.27049],
+  [-11.5737898, -77.2715225],
+  [-11.63805, -77.21655],
+  [-11.48611, -77.18147],
+  [-11.411, -77.213],
+  [-11.41037, -77.38866],
+];
+
+// E1 short-stay parking at the current terminal, OpenStreetMap way 1309877712.
+const airportPosition: LatLngTuple = [-12.03136, -77.11443];
+
+const colors = ["#253a92", "#ac460b", "#6724a0", "#886000", "#426a20", "#006796", "#9a317d", "#b32530"];
+
+export function getTouristStops(language: "es" | "en") {
+  const en = language === "en";
+  const hotel = {
+    number: 1,
+    name: "Hotel BlueThree Chancay",
+    description: en ? "Your starting point in Residencial Buena Vista, near Las Tres Pirámides." : "Punto de partida en la residencial Buena Vista, cerca de Las Tres Pirámides.",
+    details: en ? "Reference room rate · S/ 100–180" : "Tarifa referencial por habitación · S/ 100–180",
+    position: hotelPosition,
+    color: colors[0],
+    mapNote: null,
+    directions: "https://www.google.com/maps/dir/?api=1&destination=" + hotelPosition.join(","),
+  };
+
+  const airport = {
+    number: attractions.length + 2,
+    name: en ? "Jorge Chávez International Airport (LIM)" : "Aeropuerto Internacional Jorge Chávez (LIM)",
+    description: en ? "Access the passenger terminal in Callao via Avenida Morales Duárez." : "Acceso al terminal de pasajeros en el Callao por la avenida Morales Duárez.",
+    details: en ? `About ${formatDrivingDistance(airportDistance, language)} by road` : `Aproximadamente ${formatDrivingDistance(airportDistance, language)} por carretera`,
+    position: airportPosition,
+    color: "#245653",
+    mapNote: en ? "Marker shows the E1 passenger parking area." : "El marcador indica el estacionamiento E1 del terminal.",
+    directions: `https://www.google.com/maps/dir/?api=1&origin=${hotelPosition.join(",")}&destination=${airportPosition.join(",")}&travelmode=driving`,
+  };
+
+  return [hotel, ...attractions.map(([esName, enName, esDescription, enDescription, route, esPrice, enPrice], index) => {
+    const position = attractionLocations[index];
+    const approximate = esName === "Loma de Margareth";
+    const lachay = esName === "Reserva Nacional de Lachay";
+    const price = en ? enPrice : esPrice;
+    const details = route
+      ? `${formatDrivingDistance(route.distance, language)} · ${route.minutes} ${en ? "min drive" : "min en auto"} · ${price}`
+      : (en ? `Catalog estimate · 23 km · 49 min drive · ${price}` : `Estimación del catálogo · 23 km · 49 min en auto · ${price}`);
+    return {
+      number: index + 2,
+      name: en ? enName : esName,
+      description: en ? enDescription : esDescription,
+      details,
+      position,
+      color: colors[index + 1],
+      mapNote: approximate
+        ? (en ? "Approximate area. Confirm trail access locally." : "Zona aproximada. Confirme el acceso al sendero en la zona.")
+        : lachay
+          ? (en ? "Marker shows the Panamericana Norte turnoff." : "El marcador indica el desvío de la Panamericana Norte.")
+          : null,
+      directions: `https://www.google.com/maps/dir/?api=1&origin=${hotelPosition.join(",")}&destination=${position.join(",")}&travelmode=driving`,
+    };
+  }), airport];
+>>>>>>> eae27b5b89568facc4fbd4c2430a0d167ff90354
 }
 
 export const hotelDirections = directionsTo(hotelDestination);

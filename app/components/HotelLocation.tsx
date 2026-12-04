@@ -3,6 +3,7 @@ import { formatDrivingDistance, locationDescription, nearbyRoutes } from "../dat
 import HotelMap from './HotelMapLoader'
 
 import TouristGuide from "./TouristGuide";
+import { hotelPosition } from "../data/touristGuide";
 
 export default function HotelLocation({ language = "es" }: { language?: "es" | "en" }) {
   const en = language === "en";
@@ -54,8 +55,13 @@ export default function HotelLocation({ language = "es" }: { language?: "es" | "
             <ul className="hotel-location-facts hotel-location-nearby">
               {nearbyRoutes.map(({ name, distance }) => (
                 <li key={name}>
+<<<<<<< HEAD
                   <strong>{name}</strong>
                   <span>{formatDrivingDistance(distance, language)}</span>
+=======
+                  <div><strong>{name}</strong><a className="hotel-nearby-directions" href={`https://www.google.com/maps/dir/?api=1&origin=${hotelPosition.join(",")}&destination=${encodeURIComponent(name + ", Lima, Perú")}&travelmode=driving`} target="_blank" rel="noopener noreferrer">{en ? "Directions ↗" : "Cómo llegar ↗"}</a></div>
+                  <span>{formatDrivingDistance(distance, language)} · {minutes} {en ? "min drive" : "min en auto"}</span>
+>>>>>>> eae27b5b89568facc4fbd4c2430a0d167ff90354
                 </li>
               ))}
             </ul>

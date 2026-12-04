@@ -268,7 +268,7 @@ a{color:inherit;text-decoration:none}
 .hotel-search-widget{position:relative;z-index:30;background:#fff;border-bottom:1px solid #e5e5e5;padding:24px 32px 17px}
 .hotel-search-inner{max-width:1280px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:32px}
 .hotel-search-identity{min-width:240px;flex:1 1 310px}
-.hotel-search-identity h1{font-family:var(--site-font);font-weight:700;color:#003b71;font-size:clamp(23px,2vw,30px);line-height:1.25;margin:0 0 10px}
+.hotel-search-identity .hotel-search-name{font-family:var(--site-font);font-weight:700;color:#003b71;font-size:clamp(23px,2vw,30px);line-height:1.25;margin:0 0 10px}
 .hotel-search-identity a{font-size:13px;color:#003b71;text-decoration:underline;text-underline-offset:3px;line-height:1.5}
 .hotel-search-form{display:flex;align-items:end;justify-content:flex-end;flex-wrap:wrap;gap:10px;flex:2 1 750px}
 .hotel-date-fields,.hotel-search-selects{display:flex;gap:8px}
@@ -283,7 +283,7 @@ a{color:inherit;text-decoration:none}
 .hotel-search-submit:hover{background:#00264e}
 .hotel-search-disclaimer{max-width:1280px;margin:9px auto 0;color:#697584;font-size:10px;line-height:1.4;text-align:right}
 @media(max-width:1200px){.hotel-search-inner{flex-direction:column;align-items:stretch;gap:20px}.hotel-search-identity{flex:auto;text-align:center}.hotel-search-form{flex:auto;justify-content:center}.hotel-search-disclaimer{text-align:center}}
-@media(max-width:760px){.hotel-search-widget{padding:22px 18px 16px}.hotel-search-identity h1{font-size:24px}.hotel-search-identity a{font-size:12px}.hotel-search-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hotel-date-fields,.hotel-search-selects{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}.hotel-date-fields input,.hotel-search-selects select,.hotel-rate-field select{width:100%}.hotel-rate-field{grid-column:1/-1}.hotel-search-submit{grid-column:1/-1;width:100%}.hotel-search-disclaimer{margin-top:12px}}
+@media(max-width:760px){.hotel-search-widget{padding:22px 18px 16px}.hotel-search-identity .hotel-search-name{font-size:24px}.hotel-search-identity a{font-size:12px}.hotel-search-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hotel-date-fields,.hotel-search-selects{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}.hotel-date-fields input,.hotel-search-selects select,.hotel-rate-field select{width:100%}.hotel-rate-field{grid-column:1/-1}.hotel-search-submit{grid-column:1/-1;width:100%}.hotel-search-disclaimer{margin-top:12px}}
 
 
 .filmstrip-hero{position:relative;margin:0 0 48px;overflow:hidden}
@@ -1713,10 +1713,19 @@ main.events-page :is(h1,h2,h3) {
   .events-celebration-inner {
     grid-template-columns: 1fr;
   }
+  .events-celebration-inner {
+    justify-items: center;
+    text-align: center;
+  }
+  .events-celebration-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 }
 
 /* Shared display typography for the homepage and guest information pages. */
-body:has(main:is(.hotel-home,.blue-rooms-page,.services-page,.hotel-location-page), .content-gallery-grid) .hotel-search-identity h1,
+body:has(main:is(.hotel-home,.blue-rooms-page,.services-page,.hotel-location-page), .content-gallery-grid) .hotel-search-identity .hotel-search-name,
 main.hotel-home :is(section,.hotel-overview-split) :is(h1,h2),
 main.blue-rooms-page .section-wrap :is(h1,h2),
 main.services-page :is(h1,h2,.hotel-amenities-category h3,.for-your-stay-tile h3),
@@ -2001,6 +2010,35 @@ main.contact-page :is(h1,h2) {
   .contact-hero-photo {
     aspect-ratio: 16 / 10;
   }
+  .contact-page {
+    text-align: center;
+  }
+  .contact-page :is(.contact-page-hero, .contact-channel-grid, .contact-page-arrival, .contact-page-resources) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contact-page .contact-hero-copy > p,
+  .contact-page .contact-page-arrival address {
+    margin-inline: auto;
+  }
+  .contact-page :is(.contact-actions, .contact-provider-links) {
+    justify-content: center;
+  }
+  .contact-page :is(.contact-actions .button, .contact-page-arrival .button, .contact-provider-links a) {
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    max-width: 100%;
+  }
+  .contact-page .contact-channel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "detail" "arrow";
+    justify-items: center;
+    text-align: center;
+  }
+  .contact-page .contact-channel small {
+    min-width: 0;
+    max-width: 100%;
+  }
 }
 
 /* Keep guest controls within the viewport on phones and narrow tablets. */
@@ -2046,16 +2084,25 @@ main.contact-page :is(h1,h2) {
   }
 
   .content-gallery-filters {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    max-width: 100%;
+    min-width: 0;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
     scroll-margin-top: 0;
   }
 
   .content-gallery-filter {
+    flex: 0 0 auto;
     min-width: 0;
-    padding-inline: 4px;
-    white-space: normal;
-    overflow-wrap: anywhere;
+    padding-inline: 14px;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    scroll-snap-align: start;
   }
 
   .content-gallery-item img {
@@ -2206,5 +2253,144 @@ main.hotel-home section.home-room-showcase .section-heading h2 {
   }
   .home-room-showcase .room-more {
     margin-top: 8px;
+  }
+}
+
+/* Homepage client styling revisions */
+main.hotel-home .home-room-showcase .section-heading {
+  display: block;
+  text-align: center;
+}
+main.hotel-home .home-room-showcase .section-heading > p {
+  margin-inline: auto;
+}
+main.hotel-home #home-room-heading { text-align: center; }
+main.hotel-home #bluethree-benefits-title { color: #fff; }
+main.hotel-home #home-faq-heading,
+main.hotel-home .home-faq .hotel-policy-accordion summary,
+main.hotel-home .home-faq .hotel-policy-accordion-content { color: #000; }
+main.hotel-home > :is(section, .hotel-overview-split, .hotel-utility-rail, .hotel-utility-mobile) {
+  border-bottom: 1px solid #d7e2eb;
+}
+
+/* Swipeable mobile benefits list; desktop and tablet layouts unchanged. */
+@media (max-width: 767px) {
+  .bluethree-benefits .bluethree-benefits-list {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(145px, 46%);
+    justify-content: start;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+    padding-block: 8px 16px;
+  }
+  .bluethree-benefits .bluethree-benefits-list li {
+    scroll-snap-align: start;
+  }
+  .bluethree-benefits .bluethree-benefits-list li a {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+}
+
+/* Homepage policy categories: swipe horizontally on mobile. */
+@media (max-width: 767px) {
+  .home-policies-section .policy-tabs-list {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(125px, 42%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+  }
+  .home-policies-section .policy-tab {
+    scroll-snap-align: start;
+    min-height: 112px;
+  }
+}
+
+/* Shared headline typography, based on the Hilton design tokens. */
+:root {
+  --font-headline: "Stag Bold", var(--font-hotel-display), Georgia, serif;
+  --font-headline-weight: 500;
+}
+body :is(h1, h2, h3, h4, h5) {
+  font-family: var(--font-headline) !important;
+  font-weight: var(--font-headline-weight) !important;
+}
+
+/* Consistent heading capitalization across both language versions. */
+h1, h2, h3, h4, h5 {
+  text-transform: capitalize !important;
+}
+
+/* Shared heading scale and color, preserving contrast on dark sections. */
+:root {
+  --heading-color: #003b71;
+}
+body :is(h1,h2,h3,h4,h5) {
+  color: var(--heading-color) !important;
+  line-height: 1.25 !important;
+  letter-spacing: normal !important;
+}
+body h1 { font-size: clamp(30px, 4vw, 44px) !important; }
+body h2 { font-size: clamp(24px, 3vw, 32px) !important; }
+body h3 { font-size: clamp(19px, 2vw, 24px) !important; }
+body h4 { font-size: 18px !important; }
+body h5 { font-size: 16px !important; }
+body #bluethree-benefits-title,
+body .bluethree-benefits :is(h1,h2,h3,h4,h5),
+body .hero :is(h1,h2,h3,h4,h5),
+body .site-footer :is(h1,h2,h3,h4,h5) {
+  color: #fff !important;
+}
+body #home-faq-heading { color: #000 !important; }
+
+/* Discreet, accessible footer legal notices */
+.site-footer .footer-legal { padding: 12px 20px 18px; max-width: 1200px; margin: 0 auto; font-size: 12px; line-height: 1.6; text-align: center; color: #c5cbd2; }
+.site-footer .footer-legal-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 4px 18px; }
+.site-footer .footer-legal details { max-width: 100%; min-width: 0; }
+.site-footer .footer-legal summary, .site-footer .footer-legal a { color: inherit; font-size: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.site-footer .footer-legal summary { list-style: none; }
+.site-footer .footer-legal summary::-webkit-details-marker { display: none; }
+.site-footer .footer-legal summary:focus-visible, .site-footer .footer-legal a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.site-footer .footer-legal-copy { max-width: 680px; padding: 12px 0; text-align: start; overflow-wrap: anywhere; }
+.site-footer .footer-legal p { margin: 8px 0 0; font-size: inherit; color: inherit; }
+
+/* Mobile hotel information amenities and nearby directions */
+@media(max-width:600px){
+  .hotel-policies-page .hotel-amenities-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+  .hotel-policies-page .hotel-amenities-category{flex-direction:column;gap:8px;overflow-wrap:anywhere}
+  .hotel-policies-page .hotel-amenities-category h3{font-size:15px}
+  .hotel-policies-page .hotel-amenities-category li{font-size:14px}
+}
+.hotel-nearby-directions{display:block;margin-top:5px;color:var(--blue);text-decoration:underline;font-size:13px}
+
+/* Keep café service labels within the mobile viewport. */
+@media (max-width: 767px) {
+  .cafe-page .cafe-overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cafe-page .cafe-overview-grid ul {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .cafe-page .cafe-overview-grid li {
+    min-width: 0;
+    max-width: 100%;
+    flex-direction: column;
+    text-align: center;
+  }
+  .cafe-page .cafe-overview-grid li span {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }

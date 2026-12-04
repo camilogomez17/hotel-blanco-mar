@@ -36,8 +36,13 @@ export default function TouristGuide({ language, variant = "location" }: {
 
   return (
     <section className={`section-wrap tourist-guide tourist-guide--${variant}`} aria-labelledby={headingId}>
+<<<<<<< HEAD
       <h2 id={headingId} className={home ? "text-center" : undefined}>{heading}</h2>
       <p className={home ? "text-center" : undefined}>{description}</p>
+=======
+      <h2 id={headingId} style={home ? { textAlign: "center" } : undefined}>{heading}</h2>
+      <p>{description}</p>
+>>>>>>> eae27b5b89568facc4fbd4c2430a0d167ff90354
       <div className="tourist-guide-layout">
         <div className="tourist-map-panel" role="region" aria-label={en ? "Interactive map of El Rodadero" : "Mapa interactivo de El Rodadero"}>
           <TouristMap stops={stops} en={en} requested={requested} onSelect={setActive} />
@@ -61,7 +66,17 @@ export default function TouristGuide({ language, variant = "location" }: {
           ))}
         </ol>}
       </div>
+<<<<<<< HEAD
       {home && <div className="mt-6 flex justify-center"><a className="button button-dark" href={en ? "/en/location" : "/ubicacion"}>{en ? "Find attractions in Santa Marta" : "Descubre lugares turísticos en Santa Marta"}</a></div>}
+=======
+      {home ? <div style={{ textAlign: "center", marginTop: 24 }}>
+        <a className="button button-dark" href={en ? "/en/location#tourist-attractions" : "/ubicacion#tourist-attractions"}>
+          {en ? "Find Attractions in Chancay" : "Descubre los atractivos de Chancay"}
+        </a>
+      </div> : <p className="tourist-guide-note">{en
+        ? "Driving distances and times are approximate. Prices are from the catalog. Confirm opening hours and prices before visiting."
+        : "Las distancias y los tiempos en auto son aproximados. Los precios son del catálogo. Confirme los horarios y precios antes de su visita."}</p>}
+>>>>>>> eae27b5b89568facc4fbd4c2430a0d167ff90354
     </section>
   );
 }

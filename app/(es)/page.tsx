@@ -1,13 +1,20 @@
 "use client";
 
+<<<<<<< HEAD:app/page.tsx
 import BlueThreeBenefits from "./components/BlueThreeBenefits";
 import HomeFaq from "./components/HomeFaq";
 import TouristGuide from "./components/TouristGuide";
+=======
+import BlueThreeBenefits from "@/app/components/BlueThreeBenefits";
+import HomeDiningFeature from "@/app/components/HomeDiningFeature";
+import HomeFaq from "@/app/components/HomeFaq";
+import TouristGuide from "@/app/components/TouristGuide";
+>>>>>>> eae27b5b89568facc4fbd4c2430a0d167ff90354:app/(es)/page.tsx
 
 import { useState } from "react";
-import { ServicesGrid } from "./components/ServicesGrid";
-import PolicyTabs from "./components/PolicyTabs";
-import HomeRoomCards from "./components/HomeRoomCards";
+import { ServicesGrid } from "@/app/components/ServicesGrid";
+import PolicyTabs from "@/app/components/PolicyTabs";
+import HomeRoomCards from "@/app/components/HomeRoomCards";
 
 import Image from "next/image";
 import { getHomePhotos } from "./data/gallery";
@@ -31,8 +38,13 @@ export default function Home() {
             {[-1, 0, 1].map((offset) => {
               const index = (active + offset + photos.length) % photos.length;
               const photo = photos[index];
+<<<<<<< HEAD:app/page.tsx
               return <button key={offset} type="button" className={offset === 0 ? "filmstrip-slide is-current" : "filmstrip-slide"} onClick={() => offset < 0 ? previous() : offset > 0 ? next() : setShowAll(!showAll)} aria-label={offset === 0 ? `Mostrar fotos destacadas: ${photo.name}` : `Ver fotografía: ${photo.name}`}>
                <Image width={photo.width} height={photo.height} src={photo.src} alt="" sizes="(max-width: 480px) 86vw, (max-width: 800px) 78vw, (max-width: 1097px) 70vw, 768px" loading={offset === 0 ? "eager" : "lazy"} />
+=======
+              return <button key={offset} type="button" className={offset === 0 ? "filmstrip-slide is-current" : "filmstrip-slide"} onClick={() => offset < 0 ? previous() : offset > 0 ? next() : setShowAll(!showAll)} aria-label={offset === 0 ? "Ver todas las fotos" : `Ver fotografía: ${photo.title}`}>
+               <Image width={1200} height={800} src={photo.src} alt={photo.alt} sizes="(max-width: 480px) 86vw, (max-width: 800px) 78vw, (max-width: 1097px) 70vw, 768px" fetchPriority={active === 0 && offset === 0 ? "high" : undefined} loading={offset === 0 ? "eager" : "lazy"} />
+>>>>>>> eae27b5b89568facc4fbd4c2430a0d167ff90354:app/(es)/page.tsx
               </button>;
             })}
           </div>
@@ -41,7 +53,11 @@ export default function Home() {
           <button className="filmstrip-count" type="button" onClick={() => setShowAll(!showAll)} aria-label="Mostrar fotos destacadas">{active + 1}/{photos.length}</button>
         </div>
         {showAll && <div className="filmstrip-thumbnails" aria-label="Todas las fotografías">
+<<<<<<< HEAD:app/page.tsx
           {photos.map((photo, index) => <button key={photo.src} type="button" className={active === index ? "filmstrip-thumb is-active" : "filmstrip-thumb"} onClick={() => setActive(index)} aria-label={`Seleccionar ${photo.name}`}><Image width={photo.width} height={photo.height} src={photo.src} alt="" sizes="(max-width: 800px) 50vw, 270px" loading="lazy" /></button>)}
+=======
+          {photos.map((photo, index) => <button key={photo.src} type="button" className={active === index ? "filmstrip-thumb is-active" : "filmstrip-thumb"} onClick={() => setActive(index)} aria-label={`Seleccionar ${photo.title}`}><Image width={1200} height={800} src={photo.src} alt="" sizes="(max-width: 800px) 50vw, (max-width: 1120px) 25vw, 270px" loading="lazy" /></button>)}
+>>>>>>> eae27b5b89568facc4fbd4c2430a0d167ff90354:app/(es)/page.tsx
         </div>}
       </section>
 

@@ -16,12 +16,15 @@ const photos = getHomePhotos("en");
 
 const tripAdvisor = "https://www.booking.com/hotel/co/caribe-mar.html"
 
+<<<<<<< HEAD
 function BookingLinks({ compact = false }: { compact?: boolean }) {
   return <div className={compact ? "booking-links compact" : "booking-links"}>
     <a className="button button-dark" href={tripAdvisor} target="_blank" rel="noreferrer">Book on Booking.com <span>↗</span></a>
     <a className="button button-outline" href={"https://www.booking.com/hotel/co/caribe-mar.html"} target="_blank" rel="noreferrer">Contact the hotel <span>↗</span></a>
   </div>;
 }
+=======
+>>>>>>> eae27b5b89568facc4fbd4c2430a0d167ff90354
 
 export default function Home() {
   const [active, setActive] = useState(0);
@@ -38,8 +41,13 @@ export default function Home() {
             {[-1, 0, 1].map((offset) => {
               const index = (active + offset + photos.length) % photos.length;
               const photo = photos[index];
+<<<<<<< HEAD
               return <button key={offset} type="button" className={offset === 0 ? "filmstrip-slide is-current" : "filmstrip-slide"} onClick={() => offset < 0 ? previous() : offset > 0 ? next() : setShowAll(!showAll)} aria-label={offset === 0 ? `Show featured photos: ${photo.name}` : `View photo: ${photo.name}`}>
                 <Image width={photo.width} height={photo.height} src={photo.src} alt="" sizes="(max-width: 480px) 86vw, (max-width: 800px) 78vw, (max-width: 1097px) 70vw, 768px" loading={offset === 0 ? "eager" : "lazy"} />
+=======
+              return <button key={offset} type="button" className={offset === 0 ? "filmstrip-slide is-current" : "filmstrip-slide"} onClick={() => offset < 0 ? previous() : offset > 0 ? next() : setShowAll(!showAll)} aria-label={offset === 0 ? "View all photos" : `View photo: ${photo.title}`}>
+                <Image width={1200} height={800} src={photo.src} alt={photo.alt} sizes="(max-width: 480px) 86vw, (max-width: 800px) 78vw, (max-width: 1097px) 70vw, 768px" fetchPriority={active === 0 && offset === 0 ? "high" : undefined} loading={offset === 0 ? "eager" : "lazy"} />
+>>>>>>> eae27b5b89568facc4fbd4c2430a0d167ff90354
               </button>;
             })}
           </div>
@@ -48,15 +56,24 @@ export default function Home() {
           <button className="filmstrip-count" type="button" onClick={() => setShowAll(!showAll)} aria-label="Show featured photos">{active + 1}/{photos.length}</button>
         </div>
         {showAll && <div className="filmstrip-thumbnails" aria-label="All photos">
+<<<<<<< HEAD
           {photos.map((photo, index) => <button key={photo.src} type="button" className={active === index ? "filmstrip-thumb is-active" : "filmstrip-thumb"} onClick={() => setActive(index)} aria-label={`Seleccionar ${photo.name}`}><Image width={photo.width} height={photo.height} src={photo.src} alt="" sizes="(max-width: 800px) 50vw, 270px" loading="lazy" /></button>)}
+=======
+          {photos.map((photo, index) => <button key={photo.src} type="button" className={active === index ? "filmstrip-thumb is-active" : "filmstrip-thumb"} onClick={() => setActive(index)} aria-label={`Select ${photo.title}`}><Image width={1200} height={800} src={photo.src} alt="" sizes="(max-width: 800px) 50vw, (max-width: 1120px) 25vw, 270px" loading="lazy" /></button>)}
+>>>>>>> eae27b5b89568facc4fbd4c2430a0d167ff90354
         </div>}
       </section>
 
       <aside className="hotel-utility-rail" aria-label="Hotel information and contact">
         <div className="hotel-utility-inner">
           <div className="utility-reviews">
+<<<<<<< HEAD
             <div className="tripadvisor-brand" aria-label="Booking.com">
               <svg className="tripadvisor-owl" viewBox="0 0 48 32" role="img" aria-label="Logotipo de Booking.com">
+=======
+            <div className="tripadvisor-brand" aria-label="Tripadvisor">
+              <svg className="tripadvisor-owl" viewBox="0 0 48 32" role="img" aria-label="Tripadvisor logo">
+>>>>>>> eae27b5b89568facc4fbd4c2430a0d167ff90354
                 <path d="M6 9 1 6l9-1C17 1 31 1 38 5l9 1-5 3c2 3 3 6 3 10a12 12 0 0 1-21 8A12 12 0 0 1 3 19c0-4 1-7 3-10Z" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round"/>
                 <circle cx="15" cy="18" r="7" fill="#fff" stroke="currentColor" strokeWidth="2"/>
                 <circle cx="33" cy="18" r="7" fill="#fff" stroke="currentColor" strokeWidth="2"/>
@@ -112,6 +129,7 @@ export default function Home() {
       <section className="services-section" id="servicios"><ServicesGrid /></section>
       </div>
 
+<<<<<<< HEAD
       <section className="intro section-wrap">
         <div className="intro-label"><span className="rule" /> BLANCO MAR HOTEL</div>
         <div className="intro-copy">
@@ -129,6 +147,8 @@ export default function Home() {
           <div><span>BOOKINGS</span><strong><a href={tripAdvisor} target="_blank" rel="noreferrer">Booking.com ↗</a></strong></div>
         </div>
       </section>
+=======
+>>>>>>> eae27b5b89568facc4fbd4c2430a0d167ff90354
 
       <HomeRoomCards language="en" />
 
