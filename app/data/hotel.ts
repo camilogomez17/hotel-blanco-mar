@@ -16,7 +16,13 @@ export const rooms = [
     "src": "/organized_photos/rooms/suite-junior/JuniorSuite.jpeg",
     "quantity": 4,
     "name": "Suite junior",
-    "gallery": [],
+    "gallery": [
+      { src: "/organized_photos/rooms/suite-junior/suite_junior_5.jpeg", es: "Cama azul y minibar de la suite", en: "Blue bed and suite minibar" },
+      { src: "/organized_photos/rooms/suite-junior/suite_junior_3.jpeg", es: "Vista de la cama con cabecera azul", en: "View of the bed with its blue headboard" },
+      { src: "/organized_photos/rooms/suite-junior/suite_junior_1.jpeg", es: "Televisor, minibar y aire acondicionado", en: "TV, minibar and air conditioning" },
+      { src: "/organized_photos/rooms/suite-junior/suite_junior_2.jpeg", es: "Escritorio y televisor de la habitación", en: "Guest room desk and TV" },
+      { src: "/organized_photos/rooms/suite-junior/suite_junior_4.jpeg", es: "Baño privado con ducha de vidrio", en: "Private bathroom with a glass shower" },
+    ],
     "description": "Suite junior para dos personas con escritorio, minibar y Smart TV de 32 pulgadas.",
     "features": [
       "1 cama de 2 plazas",
@@ -129,13 +135,7 @@ export const rooms = [
     "src": "/organized_photos/rooms/jacuzzi-balcony-panoramic-two-beds/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg",
     "quantity": 2,
     "name": "Jacuzzi tántrica con dos camas vista jardín",
-    "gallery": [
-      { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view-two-beds/jacuzzi_tantrica_con_dos_camas_vista_jardin_5.jpeg", es: "Dos camas con detalles azules junto a los ventanales", en: "Two beds with blue accents beside the windows" },
-      { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view-two-beds/jacuzzi_tantrica_con_dos_camas_vista_jardin_3.jpeg", es: "Vista de las dos camas hacia el balcón", en: "View of both beds looking toward the balcony" },
-      { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view-two-beds/jacuzzi_tantrica_con_dos_camas_vista_jardin_1.jpeg", es: "Camas y zona de estar con banco azul", en: "Beds and sitting area with a blue bench" },
-      { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view-two-beds/jacuzzi_tantrica_con_dos_camas_vista_jardin_2.jpeg", es: "Cama doble y cama individual vistas desde la zona de estar", en: "Double and single beds viewed from the sitting area" },
-      { src: "/organized_photos/rooms/jacuzzi-tantric-garden-view-two-beds/jacuzzi_tantrica_con_dos_camas_vista_jardin_4.jpeg", es: "Aire acondicionado con control remoto", en: "Air conditioning with a remote control" },
-    ],
+    "gallery": tantricGardenGallery,
     "description": "Habitación con dos camas de distinto tamaño, jacuzzi, balcón y vista panorámica.",
     "features": [
       "2 Adultos + 1 niño. (menores de 18 años)",
