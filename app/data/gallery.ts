@@ -67,11 +67,6 @@ const hotelPhotos: CaptionedPhoto[] = [
   ["rooms/shared-gallery/blue-bedroom-with-illuminated-wall-tripadvisor-2e-4a-8e-39.jpg", "rooms", "Habitación azul con pared iluminada", "Blue bedroom with illuminated wall"],
 ];
 
-const additionalPhotos: CaptionedPhoto[] = [
-  ["dining/FoodMenu.jpeg", "dining", "Menú de la cafetería", "Café menu"],
-  ["rooms/shared-gallery/bed-with-decorative-petal-arrangement-tripadvisor-23-7f-e9-57.jpg", "decorated", "Cama decorada con pétalos", "Bed decorated with petals"],
-];
-
 const roomCollageFiles = new Set([
   "StandardRoom.jpeg",
   "JuniorSuite.jpeg",
@@ -85,7 +80,7 @@ const roomCollageFiles = new Set([
 ]);
 
 export function getGallery(locale: Locale, rooms: { src: string; name: string }[]): GalleryPhoto[] {
-  const photos = [...hotelPhotos, ...additionalPhotos].map(([file, category, es, en]) => ({
+  const photos = hotelPhotos.map(([file, category, es, en]) => ({
     src: `/organized_photos/${file}`,
     category,
     decorated: category === "decorated",

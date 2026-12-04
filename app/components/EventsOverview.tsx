@@ -59,7 +59,10 @@ export default function EventsOverview({ language }: { language: keyof typeof co
   const es = language === "es";
   const gallery = getGallery(language, []);
   const photos = gallery.filter(photo => photo.category === "events" && !photo.decorated);
-  const celebrationPhotos = gallery.filter(photo => photo.decorated).reverse();
+  const celebrationPhotos = [{
+    src: "/organized_photos/rooms/shared-gallery/bed-with-decorative-petal-arrangement-tripadvisor-23-7f-e9-57.jpg",
+    name: es ? "Cama decorada con pétalos" : "Bed decorated with petals",
+  }];
   const [activeCelebration, setActiveCelebration] = useState(0);
   const celebrationPhoto = celebrationPhotos[activeCelebration];
   const moveCelebration = (offset: number) => setActiveCelebration(current =>
