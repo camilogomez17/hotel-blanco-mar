@@ -13,8 +13,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_
 const hotelSchema = {
   "@context": "https://schema.org",
   "@type": "Hotel",
-  name: "Hotel Blanco Mar",
-  description: "Hotel Blanco Mar en El Rodadero, Santa Marta. Consulta habitaciones, servicios y datos de contacto.",
+  name: "Blanco Mar Hotel",
+  description: "Blanco Mar Hotel en El Rodadero, Santa Marta. Consulta habitaciones, servicios y datos de contacto.",
   telephone: "+57 312 232 1441",
   email: "luchob53@gmail.com",
   address: { "@type": "PostalAddress", streetAddress: "Carrera 3 No. 18-113, El Rodadero", addressLocality: "Santa Marta", addressRegion: "Magdalena", postalCode: "470006", addressCountry: "CO" },
@@ -24,17 +24,17 @@ const hotelSchema = {
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
-  title: "Hotel Blanco Mar | Habitaciones y Suites en Santa Marta",
-  keywords: ["Hotel Blanco Mar", "El Rodadero", "Santa Marta"],
+  title: "Blanco Mar Hotel | Habitaciones y Suites en Santa Marta",
+  keywords: ["Blanco Mar Hotel", "El Rodadero", "Santa Marta"],
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }], shortcut: "/favicon.svg" },
-  description: "Hotel Blanco Mar en El Rodadero, Santa Marta. Consulta habitaciones, servicios y datos de contacto.",
+  description: "Blanco Mar Hotel en El Rodadero, Santa Marta. Consulta habitaciones, servicios y datos de contacto.",
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Hotel Blanco Mar",
-    description: "Hotel Blanco Mar en El Rodadero, Santa Marta. Consulta habitaciones, servicios y datos de contacto.",
+    title: "Blanco Mar Hotel",
+    description: "Blanco Mar Hotel en El Rodadero, Santa Marta. Consulta habitaciones, servicios y datos de contacto.",
     type: "website",
     locale: "es_CO",
-    siteName: "Hotel Blanco Mar",
+    siteName: "Blanco Mar Hotel",
   },
 };
 

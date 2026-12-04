@@ -48,11 +48,11 @@ export default function HotelMap({ language = "es" }: { language?: "es" | "en" }
       <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' />
       <ZoomControl position="bottomright" />
       <Fullscreen en={en} />
-      <Marker position={hotelPosition} icon={hotelIcon} title="1. Hotel Blanco Mar" />
+      <Marker position={hotelPosition} icon={hotelIcon} title="1. Blanco Mar Hotel" />
         <Popup position={hotelPosition} offset={[0, -14]} className="bluethree-popup" closeButton={false} closeOnClick={false} closeOnEscapeKey={false} autoClose={false} autoPan={false} maxWidth={300} minWidth={180}>
           <div className="bluethree-popup-content">
             <div>
-              <strong>1. Hotel Blanco Mar</strong>
+              <strong>1. Blanco Mar Hotel</strong>
               <span>Carrera 3 No. 18-113, El Rodadero, Santa Marta, Colombia</span>
               <a href={hotelDirections} target="_blank" rel="noopener noreferrer">{en ? "Get directions ↗" : "Cómo llegar ↗"}</a>
             </div>

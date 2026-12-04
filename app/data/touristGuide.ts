@@ -5,7 +5,7 @@ export const hotelMarkerColor = "#253a92";
 // https://www.openstreetmap.org/node/10124000172
 export const hotelPosition: LatLngTuple = [11.19582, -74.22559];
 
-const hotelDestination = "Hotel Blanco Mar, Carrera 3 #18-113, El Rodadero, Santa Marta, Colombia";
+const hotelDestination = "Blanco Mar Hotel, Carrera 3 #18-113, El Rodadero, Santa Marta, Colombia";
 
 function directionsTo(destination: string, origin?: string) {
   const params = new URLSearchParams({ api: "1", destination });
@@ -93,7 +93,7 @@ export type TouristStop = {
 export function getTouristStops(language: Language, includeNearby: boolean): TouristStop[] {
   const hotel = {
     number: 1,
-    name: "Hotel Blanco Mar",
+    name: "Blanco Mar Hotel",
     description: locationDescription[language],
     position: hotelPosition,
     color: hotelMarkerColor,

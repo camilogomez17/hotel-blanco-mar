@@ -11,7 +11,7 @@ export type GalleryPhoto = {
 type Locale = "es" | "en";
 
 const photos = [
-  { file: "hotel_entrance_leveled.jpg", category: "hotel", width: 1024, height: 511, es: "Fachada y entrada de Hotel Blanco Mar", en: "Hotel Blanco Mar facade and entrance" },
+  { file: "hotel_entrance_leveled.jpg", category: "hotel", width: 1024, height: 511, es: "Fachada y entrada de Blanco Mar Hotel", en: "Blanco Mar Hotel facade and entrance" },
   { file: "hotel_bedroom_white_bed.jpg", category: "rooms", width: 947, height: 768, es: "Habitación con cama doble y colcha a cuadros", en: "Guest room with a double bed and checkered cover" },
   { file: "hotel_reception_hall.jpg", category: "hotel", width: 1024, height: 768, es: "Vestíbulo y escalera del hotel", en: "Hotel lobby and staircase" },
   { file: "hotel_waiting_room_window.jpg", category: "hotel", width: 1024, height: 768, es: "Sala de espera junto a la ventana", en: "Window-side lounge" },

@@ -103,9 +103,9 @@ export default function Home() {
 
       <div className="hotel-overview-split">
       <div className="hotel-overview-info">
-      <section className="filmstrip-intro" aria-label="About Hotel Blanco Mar">
-        <h2>Hotel Blanco Mar</h2>
-        <p>Hotel Blanco Mar is near the beach in El Rodadero, Santa Marta. Rooms have air conditioning, a private bathroom, and a flat-screen TV.</p><div className="home-intro-actions"><a className="button button-dark" href="/en/rooms">Explore rooms</a><a className="button button-outline" href="/en/location">View location</a></div>
+      <section className="filmstrip-intro" aria-label="About Blanco Mar Hotel">
+        <h2>Blanco Mar Hotel</h2>
+        <p>Blanco Mar Hotel is near the beach in El Rodadero, Santa Marta. Rooms have air conditioning, a private bathroom, and a flat-screen TV.</p><div className="home-intro-actions"><a className="button button-dark" href="/en/rooms">Explore rooms</a><a className="button button-outline" href="/en/location">View location</a></div>
       </section>
 
       </div>
@@ -113,12 +113,12 @@ export default function Home() {
       </div>
 
       <section className="intro section-wrap">
-        <div className="intro-label"><span className="rule" /> HOTEL BLANCO MAR</div>
+        <div className="intro-label"><span className="rule" /> BLANCO MAR HOTEL</div>
         <div className="intro-copy">
-          <h1>Discover El Rodadero.<br/><em>Relax</em> at Blanco Mar.</h1>
+          <h1>Discover El Rodadero.<br/><em>Relax</em> at Blanco Mar Hotel.</h1>
           <div>
             <p className="lead">Stay near the beach in El Rodadero, Santa Marta.</p>
-            <p>Hotel Blanco Mar is an ideal starting point for exploring the city and its surroundings. Discover our rooms and amenities, and contact the hotel directly to plan your stay.</p>
+            <p>Blanco Mar Hotel is an ideal starting point for exploring the city and its surroundings. Discover our rooms and amenities, and contact the hotel directly to plan your stay.</p>
             <BookingLinks />
           </div>
         </div>

@@ -94,6 +94,6 @@ export default function RoomsCatalog({ language = "es" }: { language?: "es" | "e
         </p>
       </div>
     </section>
-    <footer className="section-wrap blue-rooms-footer"><a href={hotelDirections} target="_blank" rel="noopener noreferrer">{en ? "View Hotel Blanco Mar On Google Maps ↗" : "Ver Hotel Blanco Mar En Google Maps ↗"}</a></footer>
+    <footer className="section-wrap blue-rooms-footer"><a href={hotelDirections} target="_blank" rel="noopener noreferrer">{en ? "View Blanco Mar Hotel On Google Maps ↗" : "Ver Blanco Mar Hotel En Google Maps ↗"}</a></footer>
   </main>;
 }

@@ -96,9 +96,9 @@ export default function Home() {
 
       <div className="hotel-overview-split">
       <div className="hotel-overview-info">
-      <section className="filmstrip-intro" aria-label="Presentación de Hotel Blanco Mar">
-        <h2>Hotel Blanco Mar</h2>
-        <p>Hotel Blanco Mar está en El Rodadero, Santa Marta, cerca de la playa. Ofrece habitaciones con aire acondicionado, baño privado y televisor de pantalla plana.</p><div className="home-intro-actions"><a className="button button-dark" href="/habitaciones">Explorar habitaciones</a><a className="button button-outline" href="/ubicacion">Ver ubicación</a></div>
+      <section className="filmstrip-intro" aria-label="Presentación de Blanco Mar Hotel">
+        <h2>Blanco Mar Hotel</h2>
+        <p>Blanco Mar Hotel está en El Rodadero, Santa Marta, cerca de la playa. Ofrece habitaciones con aire acondicionado, baño privado y televisor de pantalla plana.</p><div className="home-intro-actions"><a className="button button-dark" href="/habitaciones">Explorar habitaciones</a><a className="button button-outline" href="/ubicacion">Ver ubicación</a></div>
       </section>
 
       </div>

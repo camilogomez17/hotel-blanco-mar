@@ -28,7 +28,7 @@ export default function BlueThreeBenefits({language}:{language:"es"|"en"}) {
   ];
   return <section className="bluethree-benefits" aria-labelledby="bluethree-benefits-title">
     <div className="bluethree-benefits-inner">
-      <h2 id="bluethree-benefits-title">Hotel Blanco Mar</h2>
+      <h2 id="bluethree-benefits-title">Blanco Mar Hotel</h2>
       <ul className="bluethree-benefits-list">
         {items.map(([label,href],index)=><li key={href+label}>
           <Link href={href}>

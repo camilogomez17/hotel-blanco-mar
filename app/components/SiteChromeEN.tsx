@@ -1,5 +1,6 @@
 "use client";
 
+import brandLogo from "../../public/blanco-mar/brand.png";
 import { expediaUrl, hotelsUrl } from "../data/hotel";
 import StayCalendar from "./StayCalendar";
 import HotelInformationContact from "./HotelInformationContact";
@@ -63,8 +64,8 @@ export function SiteHeader() {
               <span></span><span></span><span></span>
             </button><LanguageChooser /></div>
         <div className="header-inner">
-          <a className="brand" href="/en/" aria-label="Hotel Blanco Mar, go to homepage" onClick={() => setMenuOpen(false)}>
-            <Image className="brand-logo" src="/blanco-mar/brand.png" alt="" width={88} height={88} onError={(event) => { event.currentTarget.style.display = "none"; event.currentTarget.nextElementSibling?.classList.remove("brand-fallback-hidden"); }} /><span className="brand-mark brand-fallback-hidden" aria-hidden="true">B<span>M</span></span>
+          <a className="brand" href="/en/" aria-label="Blanco Mar Hotel, go to homepage" onClick={() => setMenuOpen(false)}>
+            <Image className="brand-logo" src={brandLogo} alt="" width={88} height={88} onError={(event) => { event.currentTarget.style.display = "none"; event.currentTarget.nextElementSibling?.classList.remove("brand-fallback-hidden"); }} /><span className="brand-mark brand-fallback-hidden" aria-hidden="true">B<span>M</span></span>
             
           </a>
           <nav className={menuOpen ? "main-nav is-open" : "main-nav"} id="main-navigation" aria-label="Main navigation">
@@ -86,7 +87,7 @@ export function SiteHeader() {
       <section className="hotel-search-widget" aria-label="Stay inquiry">
         <div className="hotel-search-inner">
           <div className="hotel-search-identity">
-            <h1>Hotel Blanco Mar</h1>
+            <h1>Blanco Mar Hotel</h1>
             <a href={mapsUrl} target="_blank" rel="noopener noreferrer">{address} <span aria-hidden="true">↗</span></a>
           </div>
           <form className="hotel-search-form" onSubmit={event=>{
@@ -126,7 +127,7 @@ export function SiteFooter() {
               <li><a href="/en/location">Location</a></li>
               <li><span aria-hidden="true">/</span><a href="https://www.google.com/maps/dir/?api=1&destination=11.195237,-74.226814">Colombia</a></li>
               <li><span aria-hidden="true">/</span><a href="https://www.google.com/maps/dir/?api=1&destination=11.195237,-74.226814">Santa Marta</a></li>
-              <li><span aria-hidden="true">/</span><a href={home} aria-current={pathname === home ? "page" : undefined}>Hotel Blanco Mar</a></li>
+              <li><span aria-hidden="true">/</span><a href={home} aria-current={pathname === home ? "page" : undefined}>Blanco Mar Hotel</a></li>
               {pathname !== home && pageLabel && <li><span aria-hidden="true">/</span><span aria-current="page">{pageLabel}</span></li>}
             </ol>
           </nav>

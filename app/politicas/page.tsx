@@ -6,14 +6,14 @@ import ForYourStay from "../components/ForYourStay";
 import AdditionalPolicies from "../components/AdditionalPolicies";
 
 export const metadata: Metadata = {
-  title: "Políticas del hotel | Hotel Blanco Mar",
+  title: "Políticas del hotel | Blanco Mar Hotel",
   description: "Consulta las políticas de tarifas, niños, estacionamiento, mascotas, fumar y Wi-Fi.",
 };
 
 export default function Politicas() {
   return <main className="template-page">
     <section className="template-page-hero">
-      <p className="eyebrow">HOTEL BLANCO MAR</p>
+      <p className="eyebrow">BLANCO MAR HOTEL</p>
       <h1>Políticas del hotel</h1>
       <p>Consulta las condiciones de tu estadía.</p>
     </section>

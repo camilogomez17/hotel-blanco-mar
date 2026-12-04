@@ -73,7 +73,7 @@ export function ServiceIcon({ icon }: { icon: string }) {
 
 export function ServicesGrid({ full = false }: { full?: boolean }) {
   return <div className={full ? "amenities-content amenities-full" : "amenities-content"}>
-    <h2 className="amenities-heading">{full ? "Servicios de Hotel Blanco Mar" : "Nuestros servicios"}</h2>
+    <h2 className="amenities-heading">{full ? "Servicios de Blanco Mar Hotel" : "Nuestros servicios"}</h2>
     <ul className="hotel-amenity-grid">
       {services.map((service) => <li key={service.name} id={service.icon === "key" ? "digital-key" : /decoraci|decoration/i.test(service.name) ? "room-decoration" : undefined} className="hotel-amenity-item">
         <ServiceIcon icon={service.icon} />

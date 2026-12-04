@@ -1,5 +1,6 @@
 "use client";
 
+import brandLogo from "../../public/blanco-mar/brand.png";
 import { expediaUrl, hotelsUrl } from "../data/hotel";
 import StayCalendar from "./StayCalendar";
 import HotelInformationContact from "./HotelInformationContact";
@@ -62,8 +63,8 @@ export function SiteHeader() {
               <span></span><span></span><span></span>
             </button><LanguageChooser /></div>
         <div className="header-inner">
-          <Link className="brand" href="/" aria-label="Hotel Blanco Mar, ir al inicio" onClick={() => setMenuOpen(false)}>
-            <Image className="brand-logo" src="/blanco-mar/brand.png" alt="" width={88} height={88} onError={(event) => { event.currentTarget.style.display = "none"; event.currentTarget.nextElementSibling?.classList.remove("brand-fallback-hidden"); }} /><span className="brand-mark brand-fallback-hidden" aria-hidden="true">B<span>M</span></span>
+          <Link className="brand" href="/" aria-label="Blanco Mar Hotel, ir al inicio" onClick={() => setMenuOpen(false)}>
+            <Image className="brand-logo" src={brandLogo} alt="" width={88} height={88} onError={(event) => { event.currentTarget.style.display = "none"; event.currentTarget.nextElementSibling?.classList.remove("brand-fallback-hidden"); }} /><span className="brand-mark brand-fallback-hidden" aria-hidden="true">B<span>M</span></span>
           </Link>
           <nav className={menuOpen ? "main-nav is-open" : "main-nav"} id="main-navigation" aria-label="Navegación principal">
             <Link href="/" onClick={() => setMenuOpen(false)}>Inicio</Link>
@@ -84,7 +85,7 @@ export function SiteHeader() {
       <section className="hotel-search-widget" aria-label="Consulta de estadía">
         <div className="hotel-search-inner">
           <div className="hotel-search-identity">
-            <h1>Hotel Blanco Mar</h1>
+            <h1>Blanco Mar Hotel</h1>
             <a href={mapsUrl} target="_blank" rel="noopener noreferrer">{address} <span aria-hidden="true">↗</span></a>
           </div>
           <form className="hotel-search-form" onSubmit={event=>{
@@ -124,7 +125,7 @@ export function SiteFooter() {
               <li><a href="/ubicacion">Ubicación</a></li>
               <li><span aria-hidden="true">/</span><a href="https://www.google.com/maps/dir/?api=1&destination=11.195237,-74.226814">Colombia</a></li>
               <li><span aria-hidden="true">/</span><a href="https://www.google.com/maps/dir/?api=1&destination=11.195237,-74.226814">Santa Marta</a></li>
-              <li><span aria-hidden="true">/</span><Link href={home} aria-current={pathname === home ? "page" : undefined}>Hotel Blanco Mar</Link></li>
+              <li><span aria-hidden="true">/</span><Link href={home} aria-current={pathname === home ? "page" : undefined}>Blanco Mar Hotel</Link></li>
               {pathname !== home && pageLabel && <li><span aria-hidden="true">/</span><span aria-current="page">{pageLabel}</span></li>}
             </ol>
           </nav>

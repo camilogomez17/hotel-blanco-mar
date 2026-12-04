@@ -21,8 +21,8 @@ const copy = {
     arrival: "Cómo llegar",
     address: "Carrera 3 No. 18-113, El Rodadero, Santa Marta, Colombia.",
     directions: "Cómo llegar en Google Maps",
-    mapTitle: "Mapa de Hotel Blanco Mar",
-    photoAlt: "Fachada y entrada de Hotel Blanco Mar",
+    mapTitle: "Mapa de Blanco Mar Hotel",
+    photoAlt: "Fachada y entrada de Blanco Mar Hotel",
     booking: "Consulta tarifas y disponibilidad",
     bookingInfo: "Elige tus fechas en el sitio de reservas.",
     reviews: "Opiniones de huéspedes",
@@ -42,8 +42,8 @@ const copy = {
     arrival: "Getting here",
     address: "Carrera 3 No. 18-113, El Rodadero, Santa Marta, Colombia.",
     directions: "Get directions in Google Maps",
-    mapTitle: "Map of Hotel Blanco Mar",
-    photoAlt: "Hotel Blanco Mar facade and entrance",
+    mapTitle: "Map of Blanco Mar Hotel",
+    photoAlt: "Blanco Mar Hotel facade and entrance",
     booking: "Check rates and availability",
     bookingInfo: "Choose your dates on the booking site.",
     reviews: "Guest reviews",
@@ -69,14 +69,14 @@ function ExternalLink({ href, children, className }: { href: string; children: R
 
 export default function ContactOverview({ language }: { language: "es" | "en" }) {
   const t = copy[language];
-  const mapEmbed = `https://www.google.com/maps?q=Hotel+Blanco+Mar&ll=11.195237,-74.226814&z=17&hl=${language}&output=embed`;
+  const mapEmbed = `https://www.google.com/maps?q=Blanco+Mar+Hotel&ll=11.195237,-74.226814&z=17&hl=${language}&output=embed`;
 
   return (
     <main className="contact-page">
       <div className="contact-welcome">
         <section className="section-wrap contact-page-hero" aria-labelledby="contact-title">
           <div className="contact-hero-copy">
-            <p className="eyebrow">Hotel Blanco Mar</p>
+            <p className="eyebrow">Blanco Mar Hotel</p>
             <h1 id="contact-title">{t.title}</h1>
             <p>{t.intro}</p>
             <div className="contact-actions">
