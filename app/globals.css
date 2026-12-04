@@ -1616,9 +1616,6 @@ main.events-page :is(h1,h2,h3) {
   background: var(--blue-dark);
   color: #fff;
 }
-.events-celebration .events-celebration-copy h2 {
-  color: #fff;
-}
 .events-celebration .button-dark {
   color: var(--blue);
   background: #fff;
@@ -1874,7 +1871,7 @@ main.contact-page :is(h1,h2) {
   background: #d6e4ee;
 }
 .contact-hero-photo img {
-  object-fit: cover;
+  object-fit: contain;
 }
 .contact-page-channels,
 .contact-page-arrival,
@@ -1946,9 +1943,6 @@ main.contact-page :is(h1,h2) {
   .contact-page-arrival,
   .contact-page-resources {
     grid-template-columns: 1fr;
-  }
-  .contact-hero-photo {
-    aspect-ratio: 16 / 10;
   }
   .contact-page {
     text-align: center;
@@ -2282,6 +2276,7 @@ body h2 { font-size: clamp(24px, 3vw, 32px) !important; }
 body h3 { font-size: clamp(19px, 2vw, 24px) !important; }
 body h4 { font-size: 18px !important; }
 body h5 { font-size: 16px !important; }
+body #events-celebration-title,
 body #bluethree-benefits-title,
 body .bluethree-benefits :is(h1,h2,h3,h4,h5),
 body .hero :is(h1,h2,h3,h4,h5),
