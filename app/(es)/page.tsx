@@ -38,6 +38,26 @@ const photos = [
     alt: "Habitación decorada con globos rojos y pétalos de rosa",
     title: "Decoración de habitaciones",
   },
+  {
+    src: "/organized_photos/rooms/jacuzzi_panorama_balcon5.jpeg",
+    alt: "Dormitorio con cama azul y ventanales panorámicos",
+    title: "Habitación con vista panorámica",
+  },
+  {
+    src: "/organized_photos/rooms/jacuzzi_balcon_vista_jardin_baño2.jpeg",
+    alt: "Baño con jacuzzi y ducha de vidrio",
+    title: "Baño con jacuzzi",
+  },
+  {
+    src: "/organized_photos/rooms/jacuzzi_balcon_vista_jardin_cama.jpeg",
+    alt: "Cama y zona de estar de la habitación",
+    title: "Habitación con vista al jardín",
+  },
+  {
+    src: "/organized_photos/dining/celebration-tray-with-balloon-booking-775109995.jpg",
+    alt: "Bandeja de celebración con un globo sobre la cama",
+    title: "Bandeja de celebración",
+  },
 ];
 
 const tripAdvisor = "https://www.tripadvisor.com/Hotel_Review-g2336594-d24005682-Reviews-Hotel_BlueThree_Chancay-Chancay_Lima_Region.html";
