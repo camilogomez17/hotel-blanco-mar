@@ -107,6 +107,9 @@ export const rooms = [
     "src": "/organized_photos/rooms/jacuzzi-balcony-panoramic-two-beds/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg",
     "quantity": 3,
     "name": "Jacuzzi con dos camas, balcón y vista panorámica",
+    "gallery": [
+      { src: "/organized_photos/rooms/jacuzzi-balcony-panoramic-two-beds/jacuzzi_con_dos_camas_balcon_y_vista_panoramica.jpeg", es: "Habitación con dos camas y cabecera azul", en: "Room with two beds and a blue headboard" },
+    ],
     "description": "Habitación con dos camas de distinto tamaño, jacuzzi, balcón y vista panorámica.",
     "features": [
       "2 Adultos + 1 niño. (menores de 18 años)",
