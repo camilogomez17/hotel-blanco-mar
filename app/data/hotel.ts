@@ -16,7 +16,13 @@ export const rooms = [
     "src": "/organized_photos/rooms/suite-junior/JuniorSuite.jpeg",
     "quantity": 4,
     "name": "Suite junior",
-    "gallery": [],
+    "gallery": [
+      { src: "/organized_photos/rooms/suite-junior/suite_junior_5.jpeg", es: "Cama azul y minibar de la suite", en: "Blue bed and suite minibar" },
+      { src: "/organized_photos/rooms/suite-junior/suite_junior_3.jpeg", es: "Vista de la cama con cabecera azul", en: "View of the bed with its blue headboard" },
+      { src: "/organized_photos/rooms/suite-junior/suite_junior_1.jpeg", es: "Televisor, minibar y aire acondicionado", en: "TV, minibar and air conditioning" },
+      { src: "/organized_photos/rooms/suite-junior/suite_junior_2.jpeg", es: "Escritorio y televisor de la habitación", en: "Guest room desk and TV" },
+      { src: "/organized_photos/rooms/suite-junior/suite_junior_4.jpeg", es: "Baño privado con ducha de vidrio", en: "Private bathroom with a glass shower" },
+    ],
     "description": "Suite junior para dos personas con escritorio, minibar y Smart TV de 32 pulgadas.",
     "features": [
       "1 cama de 2 plazas",
