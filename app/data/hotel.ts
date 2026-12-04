@@ -41,7 +41,12 @@ export const rooms = [
     "src": "/organized_photos/rooms/deluxe-junior/DeluxeJuniorSuite.jpeg",
     "quantity": 4,
     "name": "Deluxe Junior",
-    "gallery": [],
+    "gallery": [
+      { src: "/organized_photos/rooms/deluxe-junior/deluxe_junior_2.jpeg", es: "Dormitorio con cama azul y escritorio", en: "Bedroom with a blue bed and desk" },
+      { src: "/organized_photos/rooms/deluxe-junior/deluxe_junior_4.jpeg", es: "Cama, escritorio y televisor de la habitación", en: "Guest room bed, desk and TV" },
+      { src: "/organized_photos/rooms/deluxe-junior/deluxe_junior_3.jpeg", es: "Cama azul y mural decorativo junto al espejo", en: "Blue bed and decorative mural beside the mirror" },
+      { src: "/organized_photos/rooms/deluxe-junior/deluxe_junior_1.jpeg", es: "Baño con lavabo y ducha de vidrio", en: "Bathroom with a basin and glass shower" },
+    ],
     "description": "Deluxe Junior con escritorio, minibar, aire acondicionado y Smart TV de 32 pulgadas.",
     "features": [
       "1 cama de 2 plazas",
