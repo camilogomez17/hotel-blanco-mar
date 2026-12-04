@@ -41,7 +41,7 @@ const hotelPhotos: CaptionedPhoto[] = [
   ["events/seminar-audience-booking-775108835.jpg", "events", "Público de un seminario", "Seminar audience"],
   ["events/conference-with-banquet-tables-booking-775108838.jpg", "events", "Conferencia con mesas de banquete", "Conference with banquet tables"],
   ["events/uniformed-group-in-event-hall-booking-775108869.jpg", "events", "Grupo uniformado en el salón de eventos", "Uniformed group in event hall"],
-  ["dining/eggs-toast-and-orange-juice-booking-775110956.jpg", "dining", "Huevos, tostadas y jugo de naranja", "Eggs toast and orange juice"],
+  ["dining/bluethree-breakfast-tray.jpg", "dining", "Bandeja de desayuno BlueThree", "BlueThree breakfast tray"],
   ["views/town-plaza-panorama-booking-775114048.jpg", "hotel", "Vista panorámica de la plaza", "Town plaza panorama"],
   ["rooms/shared-gallery/bedroom-wall-art-booking-775114051.jpg", "rooms", "Cuadro decorativo en la habitación", "Bedroom wall art"],
   ["views/balcony-railing-and-open-landscape-booking-775114177.jpg", "hotel", "Baranda del balcón y paisaje", "Balcony railing and open landscape"],
